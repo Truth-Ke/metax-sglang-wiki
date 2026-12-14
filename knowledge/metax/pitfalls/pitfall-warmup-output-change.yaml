@@ -1,0 +1,31 @@
+id: pitfall-warmup-output-change
+knowledge_scope: metax
+title: 'MX_ENABLE_WARMUP_OUTPUT 默认 True：改变 fake-PD warmup 首 token 并写日志'
+type: pitfall
+symptom: 'fake-PD warmup 的首 token 是真实采样值，不是确定性合成值；日志里会打印每个 DP rank 的 warmup 返回文本。依赖 warmup 首 token 复现性的对比/回归脚本会漂移。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: '`MX_ENABLE_WARMUP_OUTPUT` 默认 True（cr1 python/sglang/srt/environ.py:753，0522 :749），它同时控制两件事：(1) 把 warmup 响应文本写日志（http_server.py:2272-2275 的 per-DP 路径与 :2430-2431 的普通路径）；(2) 决定 fake transfer 请求的首 token：开启时取真实 `output_id[0]`，关闭时才调用 `_generate_fake_prefill_handoff_output_id`（decode.py:2443-2456，按 request id 哈希的确定性合成 token）。warmup 请求固定 `temperature: 0.0` 与固定 input_ids `[10,11,12,13]`（cr1 http_server.py:2266，0522 :2268），真实采样值通常可复现，但它不等于 rid 哈希合成值；按 rid 复现的脚本会漂移。'
+diagnosis:
+- '确认进程内 `envs.MX_ENABLE_WARMUP_OUTPUT.get()` 的值（默认 True）。'
+- '看启动日志是否出现 `warmup request returns:` 或 `[DPn] warmup request returns:`。'
+- '对同一 fake-PD 请求，对比 MX_ENABLE_WARMUP_OUTPUT=1/0 两种情况的首 token：1 为真实采样，0 为 rid 哈希值。'
+- '确认是否为 fake transfer（disaggregation/utils.py:237 的 `_is_fake_transfer`），非 fake-PD 请求不受影响。'
+fix: '需要 rid 哈希生成的确定性首 token（旧基线）时显式设 `MX_ENABLE_WARMUP_OUTPUT=0`。只想去掉日志、保留真实首 token 则没有单独开关，需要改代码把日志与首 token 两处解耦（目前共用同一个 env）。'
+verification:
+- 'cr1 environ.py:753 与 0522 :749 都是 EnvBool(True)。'
+- 'cr1 decode.py:2599-2605 与 0522 :2601 的分支一致；合成 token 函数在 decode.py:2443-2456。'
+- '设置 0 后启动日志不再打印 warmup 文本，fake-PD 首 token 回到确定性值。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-serving, topic-maca-pd-hicache, topic-maca-deploy-checklist]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

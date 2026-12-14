@@ -1,0 +1,107 @@
+id: recipe-dsv4-w4a8-tp8-pd
+knowledge_scope: metax
+title: 'DSV4.1-Flash W4A8 TP8 + PD 推荐部署'
+type: recipe
+status: recommended
+tags: [recipe, w4a8, deepseek-v41, cr1, c550, tp, pd-disaggregation, deepep, kv-cache, index-cache, dspark, hicache, serving, observability]
+scope:
+  engine: sglang-maca
+  branch: cr1
+  model: deepseek-v41-flash
+  hardware: [c550]
+workload: '长上下文前缀复用的 PD 分离：P 端承担前缀预填，D 端加载 DSpark draft 并做 verify；并发与上下文长度按部署容量决定。'
+topology:
+  pd: 'prefill 与 decode 各一组 TP8 实例；P 端不加载 draft 权重，但按 peer draft 数加宽 SWA 与 compress-state ring。'
+  gpus_per_instance: 8
+  tp: 8
+  pp: 1
+  dp: 1
+  hardware: 'MetaX C550-PL 64 GiB/卡'
+config:
+  - key: '--model-path'
+    value: '<checkpoint_dir>'
+    note: 'W4A8 checkpoint；hidden 5120、40 层、384 experts top-6、3 个 draft stage、dspark_block_size=5。'
+  - key: '--tp-size'
+    value: 8
+    note: '单实例 8 卡 TP8。'
+  - key: '--quantization'
+    value: 'compressed-tensors'
+    note: '量化代码按内部名 compressed_tensors 分派；CLI 只接受 compressed-tensors（下划线不是 CLI 拼写）。'
+  - key: '--moe-a2a-backend'
+    value: 'deepep'
+    note: 'W4A8 依赖 DeepEP；draft 默认继承 target 的 A2A 后端（clusters/dspark.md 条目 2）。'
+  - key: '--deepep-mode'
+    value: 'low_latency'
+    note: 'W4A8 的 DeepGEMM 路径必须走 masked 专家布局，且构造期 gate 是 strict is_low_latency：`auto` 与 `normal` 都会在 create_moe_runner 直接 ValueError，根本到不了 “auto prefill 走 normal”（compressed_tensors_w4a8_int8_moe.py:153-160）。normal 的 GroupedGemmRunner 只在 deprecate_flag=False 时走，与 masked 路径互斥（clusters/quant.md 条目 1）。'
+  - key: '--moe-runner-backend'
+    value: 'deep_gemm'
+    note: 'W4A8 masked LL 必须显式指定；默认 auto 落到 TRITON（W4A8 见 compressed_tensors_w4a8_int8_moe.py:147-152，W8A8 见 int8_utils.py:18-20），masked runner 不会启用；W4A8 EP 应显式走 DeepGEMM masked。'
+  - key: '--kv-cache-dtype'
+    value: 'bfloat16'
+    note: 'MACA 上 bf16 走快速 flash_mla；fp8 行是 584 B/token（bf16 为 1024 B/token），但 fp8 是否退回整段反量化需按目标模型实测。'
+  - key: 'SGLANG_DSV4_INDEX_CACHE_TYPE'
+    value: 'int8'
+    note: 'MACA 默认 int8 = 132 B/slot；fp8→fp4 的自动覆盖只对 quant_method==fp8 的 DSV4.1 生效，W4A8 checkpoint 不触发（overrides.py:923-945、deepseek_v4_memory_pool.py:57-63）。'
+  - key: '--speculative-algorithm'
+    value: 'DSPARK'
+    note: 'DSV4 家族只接受 EAGLE 或 DSPARK，EAGLE 还要求 topk=1（deepseek_v4_hook.py:117-127）。'
+  - key: '--speculative-dspark-block-size'
+    value: 5
+    note: 'checkpoint 的 dspark_block_size=5，draft 按 gamma=5 训练；降低会损失接受率。'
+  - key: '--speculative-num-draft-tokens'
+    value: 6
+    note: 'verify 窗口 = gamma+1；DSpark 显式值与 gamma+1 不一致会直接 ValueError（speculative_hook.py:753-765）。'
+  - key: 'SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS'
+    value: 6
+    note: 'P 端按 decode peer 的 draft 数加宽 ring，必须等于 decode 的 --speculative-num-draft-tokens（gamma+1）；默认值 5 会少一个 draft 槽并报 swa item length mismatch（environ.py:734、deepseek_v4_memory_pool.py:92-133）。'
+  - key: 'SGLANG_DSPARK_SEPARATE_EMBED_AND_LMHEAD'
+    value: 1
+    note: 'QuaRot/W4A8 checkpoint 必须开；checkpoint 含独立 mtp 词表而未开时会加载报错（clusters/dspark.md 条目 4）。'
+  - key: 'SGLANG_RAGGED_VERIFY_MODE'
+    value: 'static'
+    note: 'DSV4.1 DSpark PD 强制 static，并要求 Mooncake/NIXL、DCP=1、decode CP=1（deepseek_v4_hook.py:298-322）。'
+  - key: '--disaggregation-transfer-backend'
+    value: 'mooncake'
+    note: '同上；nixl 亦可。'
+  - key: '--disaggregation-mode'
+    value: 'prefill / decode'
+    note: 'P、D 两端分别取值；两端必须使用同一 block size 与 target/draft KV 布局（deepseek_v4_hook.py:318-322）。'
+  - key: '--enable-hierarchical-cache'
+    value: true
+    note: '启用 HiCache 才走 Mooncake 落盘；不启用时删掉下面两项 Mooncake 与 hicache 配置。'
+  - key: '--hicache-storage-backend'
+    value: 'mooncake'
+    note: 'Mooncake 作为 HiCache 的存储后端（arg_groups/fields/memory.py:145-153）。'
+  - key: '--hicache-size（或 --hicache-ratio）'
+    value: '按一次 retract + 一个接收页预留'
+    note: 'PD decode 重算 KV 的 host 预留下限；文档未给固定数值（clusters/pd.md 开关总表）。'
+  - key: 'MOONCAKE_ENABLE_SSD_OFFLOAD'
+    value: 1
+    note: 'Mooncake SSD 落盘开关（environ.py:862）。'
+  - key: 'MOONCAKE_OFFLOAD_FILE_STORAGE_PATH'
+    value: '/data/mooncake_ssd'
+    note: 'SSD 根目录；cr1 在 HiCache 路径会再拼 rank_{dp}_{tp}_{pp}_{attncp}，不同 rank 的最终叶子目录必须互不相同（mooncake_store.py:511-526）。'
+  - key: 'SGLANG_DSV41_ENGRAM_HOST_TABLE_LAYOUT'
+    value: 'per_rank'
+    note: '仅当启用 Engram host table 时需要；cr1+MACA 的 shared 会每 rank 分配整表 pinned 内存（clusters/memory.md 条目 1）。'
+baseline: '未实测基线：本页只记录配置约束与代码门控，不作为性能结论。'
+result: '未实测；仅为配置记录'
+limitations:
+  - 'W4A8 的 DeepGEMM 路径必须显式 low_latency；`auto` 在 create_moe_runner 就被 strict gate 拒绝，normal 的 GroupedGemmRunner 只在 deprecate_flag=False 时走。'
+  - 'PD + W4A8 + DSpark 的组合在 cr1 没有专门的集成验证记录；DSpark PD 的硬性前置是 static verify、Mooncake/NIXL、DCP=1、decode CP=1。'
+  - 'Mooncake 的 room TTL 与在建上限是裸 os.environ，未登记 environ.py，无法用 runtime override；超过 4096 个在建 room 会拒绝新房间。'
+  - 'HiCache page-first JIT load-back 要求 item 的 group_bytes % 16 == 0；该检查只在 MACA + page-first + 非默认 HostTensorAllocator 时升级为启动期 RuntimeError（memory_pool_host.py:350-359）。DSV4 强制 page_size=256，页级 item_bytes 已对齐，当前属潜在守卫。'
+  - 'index cache 的 fp4 68 B/slot 只在 V4.1 low-ratio 的 fp4 路径成立；W4A8 checkpoint 默认 int8 = 132 B/slot。'
+  - '同机 8 卡只能承载 PD 的一端；P、D 两组需 2×8 卡或两节点。'
+notes:
+  - '监控（启动）：Load weight begin avail mem、KV Cache is allocated、Capture target verify CUDA graph end ... mem usage、SWA 池字节数。'
+  - '监控（运行）：/get_server_info 的 memory_usage.graph；prefill 期间用 mx-smi 采样空闲显存。'
+  - 'PD/Mooncake：关注 Rejecting bootstrap room ... warning；decode 端要等 SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=300 才失败（clusters/pd.md 条目 2）。'
+verified_at: '2026-11-26'
+sources: [upstream-metax-dspark, upstream-metax-pd, upstream-metax-memory, upstream-metax-quant, doc-main-guide]
+related: [recipe-dspark-pd, recipe-hicache-mooncake, topic-maca-pd-hicache, topic-maca-kv-memory, topic-maca-quant, pitfall-mcoplib-import]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

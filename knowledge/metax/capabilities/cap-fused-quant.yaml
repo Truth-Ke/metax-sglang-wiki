@@ -1,0 +1,38 @@
+id: cap-fused-quant
+knowledge_scope: metax
+title: fused RMSNorm/SiLU 量化
+type: capability
+status: partially_supported
+public_api:
+- MX_ENABLE_FUSE_RMSNORM_QUANT
+- MX_ENABLE_FUSE_SILUMUL_QUANT
+- MX_DEEPEP_DISPATCH_PACK_ALIGN_SIZE
+internal_implementation: 'RMSNorm 融合一次产出 packed bf16、INT8 值与 FP32 scale（layernorm.py:594-614）；SiLU+mul 融合由 MX_ENABLE_FUSE_SILUMUL_QUANT 控制。DeepGEMM MoE 入口接收已量化输入，packed dispatch 宽度按 MX_DEEPEP_DISPATCH_PACK_ALIGN_SIZE=256 对齐。'
+model_support: 'DSV4/DSV4.1 与 MiMo v2 的 W8A8 INT8 MoE；cr1 覆盖 normal 与 MX masked 路径，W8A8 LL masked 接受已量化输入的补丁仅在 0522'
+hardware_support: 'MACA C500/C550/C600U（依赖 mcoplib）'
+constraints:
+- '两个融合开关默认 False（environ.py:745-746）'
+- 'RMSNorm 融合只量化到 int8，按文档口径只配 w8a8_int8；与 fp8 checkpoint 的组合未验证'
+- 'packed 输入宽度依赖 MX_DEEPEP_DISPATCH_PACK_ALIGN_SIZE=256（默认值）'
+- '0522 有 masked INT8 接受已 fused_quant 输入的补丁（0522 deep_gemm.py:484-498），cr1 没有；cr1 的 packed 路径返回 bf16 view（layernorm.py:97-107）；只有非 packed 的 int8 输出才触发 dtype 断言（deep_gemm.py:458）'
+- '需 SGLANG_ENABLE_JIT_DEEPGEMM；SBO 与 fused_quant 同开时共享专家必须拿已量化 tensor_scale_tuple（deepseek_v2.py:1551-1580）'
+source_paths:
+- python/sglang/srt/environ.py:745-747
+- python/sglang/srt/layers/layernorm.py:594-614
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:380
+- python/sglang/srt/models/deepseek_v2.py:334
+- python/sglang/srt/models/deepseek_v2.py:705
+- python/sglang/srt/models/deepseek_v4.py:942
+- python/sglang/kernels/ops/moe/ep_moe_kernels.py:122
+- python/sglang/kernels/ops/moe/ep_moe_kernels.py:2841
+- python/sglang/kernels/ops/moe/ep_moe_kernels.py:3155-3165
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-moe, upstream-metax-quant]
+related: [topic-maca-quant, topic-maca-moe, cap-w8a8-ll, cap-sbo-overlap]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

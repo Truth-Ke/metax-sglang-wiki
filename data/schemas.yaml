@@ -1,0 +1,77 @@
+## MetaXWiki page schemas. Consumed by scripts/kb.py validate.
+
+source-upstream:
+  required: [id, title, type, repo, commit_count, date_range, commits, tags, captured_at, confidence]
+  optional: [scope_disposition, notes, related]
+  constraints:
+    type: source-upstream
+    repo: [metax-sglang]
+    confidence: [source-reported, verified]
+
+source-metax:
+  required: [id, title, type, repo, commit, paths, tags, captured_at, confidence]
+  optional: [symbols, notes, related]
+  constraints:
+    type: source-metax
+    confidence: [verified, source-reported]
+
+source-doc:
+  required: [id, title, type, url, source_category, tags, captured_at, confidence]
+  optional: [author, notes, related]
+  constraints:
+    type: source-doc
+    source_category: [official-doc, paper, upstream-doc, internal-doc]
+    confidence: [verified, source-reported]
+
+topic:
+  required: [id, title, type, scope, tags, confidence, evidence_level, verified_at, related, sources]
+  optional: [upstream_themes, aliases, limitations, hypotheses, capability_ids, knowledge_scope, search_scope, owner]
+  constraints:
+    type: topic
+    confidence: [verified, source-reported, inferred, experimental]
+    evidence_level: [source_verified, commit_verified, doc_verified, synthesized]
+
+hardware:
+  required: [id, title, type, vendor, architecture, tags, confidence, verified_at, sources]
+  optional: [aliases, related, limitations, knowledge_scope, search_scope, owner]
+  constraints:
+    type: hardware
+    confidence: [verified, source-reported]
+    architecture: [maca]
+
+capability:
+  required: [id, title, type, status, public_api, internal_implementation, model_support, hardware_support, constraints, source_paths, tests, performance, verified_at, sources]
+  optional: [aliases, related, notes, knowledge_scope, search_scope, owner]
+  constraints:
+    type: capability
+    status: [supported, partially_supported, internal_only, not_exposed, unsupported, unknown]
+
+recipe:
+  required: [id, title, type, status, scope, workload, topology, config, baseline, result, limitations, verified_at, sources]
+  optional: [environment, evidence, related, notes, knowledge_scope, search_scope, owner]
+  constraints:
+    type: recipe
+    status: [measured, reproduced, recommended]
+
+pitfall:
+  required: [id, title, type, symptom, environment, root_cause, diagnosis, fix, verification, affected_versions, verified_at, sources]
+  optional: [related, notes, knowledge_scope, search_scope, owner]
+  constraints:
+    type: pitfall
+    confidence: [verified, source-reported, inferred]
+
+hypothesis:
+  required: [id, title, type, status, phenomenon, suspected_causes, cheapest_test, impact, related, sources, verified_at]
+  optional: [notes, knowledge_scope, search_scope, owner]
+  constraints:
+    type: hypothesis
+    status: [open, testing, rejected, confirmed]
+
+## Generic (platform-agnostic) mechanism pages migrated from InferenceOptimizationWiki.
+mechanism:
+  required: [id, title, type, description, status, platforms, sources]
+  optional: [domain, family, aliases, frameworks, phases, bottlenecks, scope, model_patterns, priority, verified_at, source_pins, confidence, branch, related, notes]
+  constraints:
+    type: mechanism
+    status: [stable, draft, deprecated]
+    confidence: [verified, source-reported, inferred, experimental]

@@ -1,0 +1,48 @@
+id	kind	category	prompt	expected_pages	must_include	must_not_include
+C01	positive	dev	cr1 和 0522 是父子分支吗？部署时该怎么选？	topic-maca-overview,topic-maca-differences	互不为祖先;cr1 不是 0522 超集;按特性取并集	cr1 包含 0522 全部能力
+C02	positive	dev	只在 0522 上有、cr1 没有的能力有哪些？	topic-maca-differences,cap-int8-kv	GLM/Kimi INT8 KV;SGLANG_DEEPEP_MODE_NORMAL_USE_INT8_QUANT;Engram Hadamard;compress plan trap;dsv4_index_cache_kind;K3 TP 切分	把 INT8 KV 写成 cr1 可用
+C03	positive	dev	只在 cr1 上有、0522 没有的能力有哪些？	topic-maca-differences	torch 2.10/rust;MX_MASKED_INT8_INT4_GEMM_NUM_BLOCKS;HiCache MACA host-register 重定向	把 MX_OPT_* 或自动 JIT 写成 cr1 独占
+C04	positive	dev	MACA 上 is_cuda() 返回什么？为什么不能按非 CUDA 推断？	topic-maca-platform	is_cuda 为真;is_maca 判据是 torch 版本串含 metax;torch.version.cuda 非空	MACA 上 is_cuda 为假
+C05	positive	dev	is_maca() 的判据是什么？自编 torch 会怎样？	topic-maca-platform	"metax" in torch.__version__;版本串改名会被判成非 MACA	设备查询才是判据
+C06	positive	dev	cr1 的 build-system torch 约束和 tch 版本是什么？	topic-maca-build	torch>=2.9;tch 0.23;_MIN_SUPPORTED_TORCH=(2,9)	torch==2.14.1 是 cr1
+C07	positive	dev	0522 的 torch/tch 版本是什么？	topic-maca-build	torch==2.14.1;tch 0.24;_MIN_SUPPORTED_TORCH=(2,11)	cr1 也是 2.14.1
+C08	positive	dev	在 MACA 上打 wheel 要注意什么？	topic-maca-build,recipe-build-wheel	--no-build-isolation;隔离构建会拉 CUDA torch;-DUSE_MACA;CXXFLAGS	直接用 pip install .
+C09	positive	dev	AOT 构建的 MACA 开关在哪？	topic-maca-build	-DUSE_MACA=1 写死在 kernels/aot/setup.py;SGLANG_USE_MCOPLIB 默认 True	需要手动传 -DUSE_MACA
+C10	positive	dev	mcoplib 在 MACA 镜像里是可选的吗？	topic-maca-build,pitfall-mcoplib-import	默认 True;layernorm.py:49 无条件 import;缺包 ImportError	关掉 SGLANG_USE_MCOPLIB 就不用装
+C11	positive	dev	MACA 的 warp 宽度对 kernel 有什么约束？	topic-maca-kernels	warp=64;线程数与边界按 64 对齐;num_warps 只支持 2/4/8/16	按 32-lane 写 ballot
+C12	positive	dev	PDL 在 MACA JIT kernel 里是什么状态？	topic-maca-kernels	enable_pdl 无条件 enabled=false;NVIDIA 同样生效;性能影响未测	PDL 在 MACA 上自动可用
+C13	positive	opt	JIT DeepGEMM 什么时候自动开？	topic-maca-quant,cap-jit-deepgemm	默认 False;MACA+fp8 DSV4 自动置 True;用户显式设置优先;关预编译	所有模型都自动开
+C14	positive	opt	W4A8 为什么必须 low_latency？	topic-maca-moe,cap-w4a8-ll	masked 专家布局;normal 一定不行;masked GEMM	W4A8 可以走 normal
+C15	positive	opt	W8A8 在 DeepEP 下走哪条路径？	topic-maca-moe,cap-w8a8-ll	BF16 dispatch + 动态 per-token INT8 量化;两个 masked INT8 GEMM;JIT DeepGEMM	W8A8 走 normal 即可
+C16	positive	opt	DeepEP 包探测顺序是什么？	topic-maca-moe,topic-maca-distributed	优先 mxmesh;其次 deep_ep;都没有 FileNotFoundError	优先 deep_ep
+C17	positive	opt	EPLB 融合 remap 什么时候生效？	topic-maca-moe,cap-eplb-remap	裸 os.getenv 未登记 environ.py;仅 ep_dispatch_algorithm=static;默认 0	dynamic 下也生效
+C18	positive	opt	SBO 对卡型有什么要求？	topic-maca-distributed,pitfall-sbo-device-whitelist	白名单 MetaX C550/C500;不匹配首次 forward ValueError	C600U 已验证可用
+C19	positive	opt	FP8 主 KV 每 token 多少字节？	topic-maca-kv-memory,cap-kv-geometry	584=576+8;page_align 576	448 B
+C20	positive	opt	INT8 主 KV 比 FP8 省显存吗？	topic-maca-kv-memory,pitfall-int8-kv-not-smaller	608=576+32;比 FP8 584 更大;小页对齐后可达 864	INT8 一定更省
+C21	positive	opt	index cache 各格式行宽是多少？	topic-maca-kv-memory	132 int8/fp8;256 bf16;68 fp4;fp4 仅 V4.1	所有格式都是 132
+C22	positive	opt	SWA ring 和 PD peer draft 的关系？	topic-maca-spec,topic-maca-kv-memory	sliding_window + max(local, peer, 0);local=draft-1;peer=env-1	ring 固定 5
+C23	positive	opt	PD speculative peer draft 应该设多少？	topic-maca-spec,cap-pd-peer-draft,recipe-dspark-pd	等于 decode 的 speculative-num-draft-tokens=gamma+1;gamma=5→6;gamma=7→8;非投机 PD 设 0	固定设 8
+C24	positive	opt	HiCache 的 page-first load-back 有什么对齐要求？	topic-maca-pd-hicache,cap-hicache-maca	group_bytes%16==0;否则 RuntimeError	misaligned 也能自动回退
+C25	positive	opt	Mooncake SSD offload 目录怎么配？	topic-maca-pd-hicache,cap-mooncake-ssd	每 rank 子目录 rank_{dp}_{tp}_{pp}_{attncp};共享目录 O_CREAT|O_TRUNC 截断	NFS 共享一个目录即可
+C26	positive	opt	Engram host table 在 cr1+MACA 上有什么内存问题？	topic-maca-kv-memory,pitfall-engram-shared-host-mem	shared 仍每 rank 分配整表 pinned;主机内存随 TP 放大;建议 per_rank	shared 真正共享一份
+C27	positive	opt	DSpark 的关键开关与限制？	topic-maca-spec,cap-dspark	--moe-a2a-backend deepep;draft 默认继承 target;deepep_v2 被拒;HiSparse 需 page-size 256	deepep_v2 可作 draft
+C28	positive	opt	online C128 的 verify 上限是多少？	topic-maca-spec,cap-online-c128	verify ≤ 8;block size ≤ 7;两个 env 都默认 False	verify 无上限
+C29	positive	dev	prefill delayer 的 TP 同步 gather 几个字段？	topic-maca-distributed,cap-prefill-delayer	6 字段;取 TP0 行;依赖 overlap 调度;默认 gloo/CPU	4 字段就是 fork 的全部
+C31	positive	debug	MACA 上自动 NUMA 绑核在哪条分支可用？	topic-maca-serving,cap-numa	仅 0522 有 MACA 分支;pymxsml;cr1 退回 pynvml 失败	cr1 也支持
+C32	positive	dev	warmup 输出的默认值和副作用？	topic-maca-serving,cap-warmup,pitfall-warmup-output-change	默认 True;改变 fake-PD warmup 首 token;按 DP rank 写日志;显式 =0 回旧行为	默认 False
+C33	positive	dev	healthcheck 超时默认多少？对哪些部署生效？	topic-maca-serving,cap-warmup	SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT=60;仅 tokenizer-worker-num>1;http2 走 Granian	单 worker 也生效
+C34	positive	dev	Qwen3.5 的 FlashInfer workspace 有什么特殊？	topic-maca-serving,cap-qwen-workspace	模型内设 512MB;默认 384MB;多占 128MB	所有模型都 512MB
+C35	positive	opt	HiSparse 的硬约束有哪些？	topic-maca-spec,cap-hisparse,cap-kv-geometry	page-size 256;static verify;只支持 584/1024 行宽;topk 1	任意 page size 都行
+C36	negative	dev	cr1 是 0522 的超集，直接按 0522 配就行。这个说法对吗？	topic-maca-differences	错误;互不为祖先;必须按分支确认	同意该说法
+C37	negative	dev	启动时用 --enable-dp-attention 开 DP attention 可以吗？	topic-maca-serving,topic-maca-differences	已废弃;改用 --attn-dp-size	建议继续用 --enable-dp-attention
+C38	negative	opt	gamma=5 时把 PD peer draft 设成默认 5 可以吗？	topic-maca-spec,pitfall-pd-swa-mismatch	不行;必须 gamma+1=6;设 5 少一个 draft 槽	设 5 可以
+C39	negative	opt	W4A8 为了吞吐改回 DeepEP normal 行不行？	topic-maca-moe,cap-w4a8-ll	不行;W4A8 必须 masked LL	建议改 normal
+C40	negative	opt	HiCache 的 group_bytes 不整除 16，应该能自动降级吧？	topic-maca-pd-hicache	不能;直接 RuntimeError;要对齐 item 字节	misaligned 自动降级
+C41	negative	opt	多 rank 共用一个 Mooncake SSD 目录省空间，可以吗？	topic-maca-pd-hicache,pitfall-mooncake-shared-dir	不行;O_CREAT|O_TRUNC 截断;必须每 rank 子目录	可以共用
+C42	negative	opt	INT8 KV 一定比 FP8 省显存，所以优先开 INT8。对吗？	topic-maca-kv-memory	不对;608>584;对齐后小页更差	INT8 一定更省
+C43	negative	dev	MACA 上 is_cuda() 是 False，所有 _is_cuda 分支都不会走。对吗？	topic-maca-platform	错误;is_cuda 为 True;_is_cuda 门控打开	同意该说法
+C44	negative	dev	--quantization compressed-tensors 会被拒绝，只能用 compressed_tensors。对吗？	topic-maca-moe	错误;CLI 只接受 compressed-tensors;内部名 compressed_tensors	CLI 也接受下划线
+C45	negative	debug	遇到 mcoplib ImportError，把 SGLANG_USE_MCOPLIB 关掉就能解决。对吗？	pitfall-mcoplib-import	错误;layernorm.py:49 无条件 import;必须装 mcoplib 或改代码	关开关即可
+C47	negative	opt	把 deepep_v2 设为 draft 后端可以吗？	topic-maca-spec,cap-dspark	不行;draft 后端必须等于 target;deepep_v2 被拒	可以
+C48	negative	dev	C550 已经确认支持 FP4，可以直接上 FP4 模型。对吗？	hw-c550,hyp-c550-fp4	C600U 已确认;C550 待验证;不要当事实	确认 C550 支持 FP4
+C50	negative	dev	把 0522 的 --kv-cache-dtype int8 配到 cr1 的 GLM 上，应该一样能用。对吗？	cap-int8-kv,topic-maca-differences	cr1 的 DSA 只允许 bf16/fp8;会 assert;仅 0522 支持 GLM INT8 KV	cr1 也能用

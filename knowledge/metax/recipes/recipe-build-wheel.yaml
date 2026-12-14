@@ -1,0 +1,77 @@
+id: recipe-build-wheel
+knowledge_scope: metax
+title: 'MACA 从源码构建 wheel'
+type: recipe
+status: recommended
+tags: [recipe, build, cr1, maca, platform, compatibility, quantization]
+scope:
+  engine: sglang-maca
+  branch: cr1
+  model: '与模型无关'
+  hardware: [maca]
+workload: '在 MACA 构建机上把 cr1 源码打成 wheel：build-system 要求 torch>=2.9，Rust 端 tch 0.23，AOT 扩展写死 -DUSE_MACA=1；运行时 torch、mcoplib 与 FlashInfer 由镜像提供。'
+topology:
+  builder: '单台构建机；需要 MACA SDK（默认 /opt/maca）与 rust 1.92 工具链。'
+  artifacts: 'Python wheel + Rust TreeCore 扩展（mem_cache 等 .so）。'
+config:
+  - key: 'torch（build-system）'
+    value: '>=2.9'
+    note: 'cr1 python/pyproject.toml:6；运行时依赖表不再声明 torch，torch 版本完全由镜像负责。0522 仍是 torch==2.14.1，跨分支套构建脚本必失败。'
+  - key: 'tch'
+    value: '=0.23.0'
+    note: 'rust/sglang-radix-tree/Cargo.toml:27；配套 _MIN_SUPPORTED_TORCH=(2,9)、上限 (2,14)（torch_build.py:15-16）。'
+  - key: 'rust 工具链'
+    value: '1.92'
+    note: 'rust/rust-toolchain.toml；readelf -p .comment <...>/rust_tree_core/mem_cache*.so 可校验 rustc 版本。'
+  - key: 'CXXFLAGS'
+    value: '-DUSE_MACA -I/opt/maca/include'
+    note: 'Rust 扩展的 MACA 编译必需项；torch_build.py:96-102 会在已有 CXXFLAGS 后追加 -include sgl_kernel/maca_compat.h，并用 CC_SHELL_ESCAPED_FLAGS=1 保住带空格路径。'
+  - key: '构建命令'
+    value: 'python -m build --wheel --no-isolation'
+    note: '等价写法 pip wheel --no-build-isolation --no-deps；隔离构建会从 PyPI 拉 CUDA torch。'
+  - key: 'AOT 扩展'
+    value: '-DUSE_MACA=1'
+    note: 'kernels/aot/setup.py:89 写死；AOT 与 JIT 必须同源同版本。'
+  - key: 'SGLANG_USE_MCOPLIB'
+    value: true
+    note: '默认 True（environ.py:1009）；MACA 的 native 算子由 mcoplib 提供。'
+  - key: 'mcoplib / mctlassEx / mxmesh / MetaX deep_gemm'
+    value: '镜像自带'
+    note: '依赖表不声明；缺包会在 import 或首个 MoE 层失败。layernorm.py:49 无条件 import mcoplib，未安装直接 ImportError。'
+  - key: 'FlashInfer'
+    value: '镜像自带'
+    note: 'cr1 依赖表没有 flashinfer 与 pip 版 flash-attn；MACA 镜像必须自带 FlashInfer。'
+  - key: '依赖 pin'
+    value: 'transformers==5.16.1 / numpy==1.26.4 / pyarrow==25.0.1 / torchcodec==0.15.0 / compressed-tensors==0.15.0.1'
+    note: 'python/pyproject.toml:34,58,69,90,93；numpy 与 pyarrow 成对约束，擅自升级即破。'
+  - key: 'sglang-kernel pin'
+    value: '==0.4.9'
+    note: '本地 MACA wheel 0.4.9+maca... 因 PEP 440 local 段被忽略而满足该 pin，不要改。'
+  - key: 'MACA_AI_VERSION'
+    value: '0.0.0.0（默认）'
+    note: '只进版本串，输出 {ver}+{commit}-maca{MACA_AI_VERSION}（_build_version.py:22-29）；BASE_VERSION=0.5.22。'
+  - key: 'SGLANG_BUILD_RUST_EXTS'
+    value: '未设或空 = 全建'
+    note: '构建期裁剪 Rust 扩展；支持 all、none 或逗号分隔子串（setup.py:47,188-210）。'
+baseline: '未实测基线：没有同配置的 wheel 构建耗时或产物体积实测；本页只记录版本约束与构建开关。'
+result: '未实测；仅为配置记录'
+limitations:
+  - '必须使用 no-isolation 构建；隔离构建会从 PyPI 拉 CUDA torch，产物与 MACA 镜像不匹配。'
+  - '跨分支不能复用构建脚本：0522 是 torch==2.14.1、tch 0.24、_MIN_SUPPORTED_TORCH=(2,11)；cr1 才是 torch 2.10 路径。'
+  - 'mcoplib 是 import 硬依赖（layernorm.py:49），不是只靠 SGLANG_USE_MCOPLIB 就能关闭；纯 CPU 或非 MACA 调试需先改代码加守卫。'
+  - 'flashinfer 与 pip 版 flash-attn 不在依赖表，缺包不会在 pip 阶段报错，而是在 import 或首次 forward 才失败。'
+  - '运行时 torch 不由包依赖声明，build 侧的 torch>=2.9 只在 no-isolation 下生效；镜像换了 torch 版本不会在安装时被发现。'
+  - '依赖表仍保留 CUDA 标签包（humming-kernels[cu13]==0.1.12、quack-kernels==0.6.5），它们能否在 MACA 镜像使用未验证。'
+  - 'JIT 路径依赖 $MACA_PATH/tools/cu-bridge + bin/cucc + -lruntime_cu；与 AOT 的版本必须同源，混用会在运行期失败。'
+  - '版本串默认 0.0.0.0；不设 MACA_AI_VERSION 时产物版本无法区分 MACA 镜像。'
+notes:
+  - '构建后自检：readelf -p .comment 校验 rustc；检查 wheel 内含 rust_tree_core 的 .so；在目标镜像里 import sglang 与跑一次最小 forward，验证 mcoplib/FlashInfer 能被加载。'
+  - '若构建期报 torch 版本越界，先确认 _MIN_SUPPORTED_TORCH/(2,14) 上限与镜像 torch 版本，而不是改 pin。'
+verified_at: '2026-11-26'
+sources: [upstream-metax-build, upstream-metax-quant, upstream-metax-misc, doc-main-guide, src-metax-docs]
+related: [topic-maca-build, topic-maca-overview, pitfall-mcoplib-import, cap-jit-deepgemm]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

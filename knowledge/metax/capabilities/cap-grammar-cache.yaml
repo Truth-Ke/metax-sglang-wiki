@@ -1,0 +1,28 @@
+id: cap-grammar-cache
+knowledge_scope: mixed
+title: 语法编译缓存 LRU
+type: capability
+status: supported
+public_api:
+- SGLANG_GRAMMAR_CACHE_MAX_ENTRIES
+internal_implementation: '语法缓存 LRU 是通用机制：编译后的语法对象进 OrderedDict，命中时 move_to_end，超限从最旧淘汰；DEFAULT_CACHE_MAX_ENTRIES=64，<=0 关闭上限回到无界行为。SGLANG_GRAMMAR_CACHE_MAX_ENTRIES 是 fork 增量，upstream pin 中没有该 env。'
+model_support: '所有支持结构化输出（json_schema/regex/EBNF）的模型'
+hardware_support: 'MACA C500/C550/C600U；与平台无关'
+constraints:
+- '裸 os.environ 读取（base_grammar_backend.py:214-218），未登记 environ.py，无法用 envs.*.override'
+- '值 <=0 表示不设上限，不是禁用缓存'
+- '每个编译语法持有按词表大小的 token 表，150k 词表可达数百 MB；不设上限时主机内存随不同 schema 数增长'
+- '只影响结构化输出请求，普通文本请求不受影响'
+source_paths:
+- python/sglang/srt/constrained/base_grammar_backend.py:206-221
+- python/sglang/srt/constrained/base_grammar_backend.py:298-320
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-pd]
+related: [topic-maca-pd-hicache, topic-maca-serving, cap-mooncake-ssd]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

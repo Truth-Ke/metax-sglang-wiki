@@ -1,0 +1,39 @@
+id: cap-w4a8-ll
+knowledge_scope: metax
+title: W4A8 masked DeepEP low_latency（mctlassEx）
+type: capability
+status: partially_supported
+public_api:
+- SGLANG_ENABLE_JIT_DEEPGEMM
+- --moe-runner-backend
+- --moe-a2a-backend
+- --deepep-mode
+- --quantization
+internal_implementation: 'DeepGemmRunnerCore.run 在 use_int4_w4a8 且 masked layout 时走 masked int8×int4 GEMM（W13 与 W2 两次）；激活由 MoeRunnerConfig 决定，cr1 只支持 SiLU。SBO 开启时 down GEMM 与 combine 事件重叠，并受 MX_MASKED_INT8_INT4_GEMM_NUM_BLOCKS 的网格覆盖控制。'
+model_support: 'MACA 上选中 CompressedTensorsW4A8Int8MoEMethod 的 checkpoint（DeepSeek-V4 Flash 等）；Kimi-K3 的 SiTU 变体仅在 0522，cr1 只支持 SiLU。cr1 的 pack_quantized int4+8bit 会先命中 `_is_wint4afp8` 并返回 W4AFP8MoE/cutlass，走不到这条 masked int8×int4 路径（compressed_tensors.py:997-1003）；需要 0522 或非 pack_quantized 配置才会选中 W4A8Int8MoE。'
+hardware_support: 'MACA C500/C550/C600U；底层是闭源 mctlassEx，不是上游 DeepGEMM'
+constraints:
+- '`--moe-runner-backend deep_gemm` 的构造期 gate 是 strict `is_low_latency()`：只接受 `--moe-a2a-backend deepep --deepep-mode low_latency`；`auto` 与 `normal` 都会在 `create_moe_runner` 直接 ValueError（compressed_tensors_w4a8_int8_moe.py:153-160），还没走到 GEMM 布局检查。`DeepGemmRunnerCore.run` 对非 masked layout 另有 NotImplementedError（deep_gemm.py:411-416）。normal 的 `forward_normal` + GroupedGemmRunner 只在 `deprecate_flag=False` 时走；JIT DeepGEMM 开启 + auto/LL 时 W4A8 走 legacy `quant_method.apply`，不会进它（ep_moe/layer.py:442-456、ep_moe_kernels.py:3041-3073）'
+- 'cr1 的 int4+8bit pack_quantized checkpoint 会选 AFP8/cutlass（compressed_tensors.py:997-1003），mctlassEx masked int8×int4 需选中 CompressedTensorsW4A8Int8MoEMethod（0522 或非 pack_quantized 配置）'
+- '需 `--moe-runner-backend deep_gemm`：默认 auto；`create_moe_runner` 只在 requested_backend.is_deep_gemm() 时选 DEEP_GEMM，否则 TRITON（compressed_tensors_w4a8_int8_moe.py:147-152）'
+- 'auto→TRITON 只是选择结果，不是可用的 DeepEP 方案；TRITON 仅在 standard dispatch（a2a none 等）可用，W4A8 EP 必须走 DeepGEMM masked 或 normal 的 GroupedGemmRunner'
+- '需 SGLANG_ENABLE_JIT_DEEPGEMM=True；该 env 默认 False'
+- '仅 MACA（is_maca()）可用，权重 dtype 断言为 torch.quint4x2，scale 形状断言严格'
+- '激活由模型配置的 `MoeRunnerConfig.activation` 决定，不是 env/CLI；cr1 只支持 Silu（非 SiLU 在 deep_gemm.py:503-506 抛 NotImplementedError），0522 扩到 Silu/Situ（0522 :518-521）'
+- 'checkpoint 需 compressed-tensors W4A8 INT8 scheme；scheme 在 process_weights_after_loading 里设置 bf16_dispatch 与 per_token_quant_int8_pack'
+source_paths:
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:409-419
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:496-616
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:575-608
+- python/sglang/srt/layers/quantization/compressed_tensors/schemes/compressed_tensors_w4a8_int8_moe.py:167-190
+- python/sglang/srt/layers/moe/token_dispatcher/deepep.py:974-980
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-quant, upstream-metax-moe]
+related: [topic-maca-quant, topic-maca-moe, cap-deepep-normal, cap-sbo-overlap, cap-num-blocks]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

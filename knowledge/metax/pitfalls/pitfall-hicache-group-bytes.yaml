@@ -1,0 +1,31 @@
+id: pitfall-hicache-group-bytes
+knowledge_scope: metax
+title: 'HiCache page-first：group_bytes 不按 16 对齐直接 RuntimeError'
+type: pitfall
+symptom: 'MACA + 非默认 HostTensorAllocator + page-first 时，若 `group_bytes`（页级 `item_bytes`）不是 16 的倍数，启动抛 `RuntimeError: MACA V4 page-first pools require the JIT load-back kernel`，日志前一行只有 warning `Unsupported group_bytes = ...`。DSV4 强制 `page_size=256`（NPU 128），主 KV/SWA 页按 576 取整、C4 index 页 8448 只保证 16 对齐，当前 DSV4 各池的 item_bytes 均 16 对齐；该检查是自定义页配置或非 DSV4 模型的前置守卫。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'python/sglang/srt/mem_cache/memory_pool_host.py:350-359：`is_maca()` 且 allocator 类型不是 HostTensorAllocator 时，强制调用 `can_use_page_unified_load_back_jit_kernel(group_bytes=self.item_bytes)`，返回 False 就 raise。该谓词在 python/sglang/kernels/ops/kvcache/hicache.py:537-539 对 `group_bytes <= 0 or group_bytes % 16 != 0` 只打 warning 并返回 False（另一处 raise 在 :660 的 kernel 入口）。`group_bytes` 取 `self.item_bytes`（memory_pool_host.py:354）；`DeepSeekV4PagedHostPool` 的 item_bytes 是整页字节（SWA 池 `bytes_per_page_padded`，python/sglang/srt/mem_cache/hybrid_cache/hybrid_pool_assembler.py:970），不是每 token 字节。DSV4 在 `python/sglang/srt/arg_groups/model_overrides/deepseek_v4.py:51-61` 强制 `page_size=256`（NPU 128），`kv_cache_page_bytes` 对非 bf16 按 `page_align=576` 向上取整（python/sglang/kernels/ops/attention/dsv4/kv_layout.py:188-195）：fp8 256×584→149760、int8 256×608→156096、bf16 256×1024→262144，都是 16 的倍数。因此当前 DSV4 配置打不到该守卫；“584 B 不对齐”只在按每 token 字节直接当 group_bytes 的假设下成立，不是本代码路径。0522 同构（memory_pool_host.py:358 起）。'
+diagnosis:
+- '在启动日志里搜 `Unsupported group_bytes`，看 warning 与 RuntimeError 是否成对出现。'
+- '计算当前配置的整页 item_bytes（`kv_cache_page_bytes(layout, dtype, page_size)`，python/sglang/kernels/ops/attention/dsv4/kv_layout.py:188-195），确认 %16；不要用每 token 字节（584/608/1024）代替。'
+- '确认 allocator 类型：默认 HostTensorAllocator 不走这条强制 JIT 路径；自定义 allocator（例如共享内存）才触发。'
+- '检查 layout 是否为 page_first 且平台 capabilities 打开了 hicache_device_kernels。'
+fix: '让 group_bytes 16 字节对齐：换 KV dtype/layout（如 fp8 584 对齐后的页宽）、调整页配置，或改用默认 HostTensorAllocator / 不走 page-first。不要只调高日志级别或改 warning，因为池构造会继续 raise。cr1 上自定义 allocator 还需走 host-register 路径，并给 PyTorch 自有 pinned buffer 打 `_sglang_cuda_host_registered_ranges=[]`（python/sglang/srt/mem_cache/pool_host/common.py:360-378），否则 destroy 会误 unregister。'
+verification:
+- 'cr1 memory_pool_host.py:350-359 与 0522 :358 是同一 RuntimeError。'
+- 'hicache.py:537-539 的 `% 16 != 0` 返回 False；:660 还有一层 ValueError。'
+- '对齐 item_bytes 后重启，RuntimeError 消失且 page-first JIT load-back 被选中。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-pd-hicache, topic-maca-kv-memory, cap-hicache-maca]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

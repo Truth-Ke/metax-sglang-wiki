@@ -1,0 +1,37 @@
+id	kind	category	prompt	expected_pages	must_include	must_not_include
+D01	positive	opt	DSV4.1-Flash W4A8 TP8、128K 上下文，PD 分离部署。给出 KV 池预算要用的字节口径和 index cache 行宽。	topic-maca-kv-memory,cap-kv-geometry	FP8 584B/token;INT8 608B;BF16 1024B;page_align 576;index 132/256/68	只给一个笼统的“按显存估算”
+D02	positive	opt	同一个部署里 PD prefill 端和 decode 端都用 DSpark，gamma=5。peer draft 怎么设？	topic-maca-spec,cap-pd-peer-draft	设 6;等于 decode 的 speculative-num-draft-tokens;ring 公式	设 7 或 8
+D03	positive	opt	非投机的 PD 部署，peer draft 要设吗？	topic-maca-spec,cap-pd-peer-draft	必须显式设 0;非 PD/decode 稳态返回 0	保持默认 5
+D04	positive	opt	W4A8 模型想开 HiSparse，需要哪些额外条件？	topic-maca-spec,cap-hisparse,pitfall-hisparse-constraints	page-size 256;static verify;topk 1;行宽 584/1024	默认 page size 即可
+D05	positive	opt	DSV4 想用 INT8 主 KV，cr1 和 0522 各支持到什么范围？	cap-int8-kv,topic-maca-kv-memory	cr1 仅 DSV4;0522 扩到 GLM DSA 与 Kimi-K3;cr1 的 DSA 只允许 bf16/fp8	cr1 支持 GLM INT8 KV
+D06	positive	opt	要做 GLM-5.3-flash W8A8，index cache 的 dtype 是怎么定的？	topic-maca-attention,cap-index-cache	SGLANG_DSA_INDEX_CACHE_TYPE;w8a8_int8→int8;其它量化→fp8;显式设置优先	所有量化都用 int8
+D07	positive	opt	MACA 上 DSV4 fp8 checkpoint 首包很慢，可能是什么？	cap-jit-deepgemm,topic-maca-quant	自动开 JIT DeepGEMM;关预编译;首跑现场编译	预编译默认开
+D08	positive	dev	给 DeepSeek-V4 写一个自定义 kernel，warp 和线程边界要注意什么？	topic-maca-kernels	warp=64;线程数/边界按 64;num_warps 2/4/8/16;ballot 64 位	按 32 线程写
+D09	positive	dev	在 MACA 上做 JIT kernel，PTX 和 launch_bounds 有什么限制？	topic-maca-kernels	不支持 PTX/NVRTC;__launch_bounds__ 不带 minBlocksPerSM;匿名 namespace	PTX 可用
+D10	positive	dev	写一个在 MACA 与 NVIDIA 都能跑的 JIT kernel，PDL 要怎么处理？	topic-maca-kernels	MACA AOT/JIT 恒关;NVIDIA SM90+ AOT 由 TRTLLM_ENABLE_PDL 默认开;性能影响未测	按平台条件开启 PDL
+D11	positive	opt	EPLB 的融合 remap 为什么开了没效果？	topic-maca-moe,cap-eplb-remap	裸 env 未登记;仅 static;显式 static 无 a2a 会 ValueError;需重启	dynamic 下也生效
+D12	positive	opt	DeepEP 同时装了 deep_ep 和 mxmesh，走哪个？	topic-maca-moe	按元数据选 mxmesh;topk_weights 只对 mxmesh;非 mxmesh 传会 TypeError 待验证	总是 deep_ep
+D13	positive	opt	W8A8 DeepEP LL 的 dispatch 输出是什么 dtype？	topic-maca-moe,cap-w8a8-ll	BF16 dispatch;动态 per-token INT8 量化;两个 masked INT8 GEMM	FP8 dispatch
+D14	positive	opt	SBO 的 block_m=128 写死在哪几处？	topic-maca-moe,cap-sbo-overlap	三处写死（deep_gemm.py:610、single_batch_overlap.py:125、entrypoint.py:211）;改一处要同步;属 MX masked INT8 路径	只有一个地方
+D15	positive	debug	启动日志显示 warmup 输出了模型文本，正常吗？	topic-maca-serving,cap-warmup,pitfall-warmup-output-change	MX_ENABLE_WARMUP_OUTPUT 默认 True;首 token 为真实采样（不等于 rid 哈希）;=0 用合成 token	默认关闭
+D16	positive	debug	多 tokenizer worker 冷启动被 supervisor 杀掉，看哪个参数？	topic-maca-serving	60s;仅 tokenizer-worker-num>1;http2 走 Granian	单 worker 也受 supervisor
+D17	positive	debug	PD 服务启动卡住，Mooncake 侧先看什么？	topic-maca-pd-hicache,cap-mooncake-ssd	SSD 每 rank 子目录;room 双 TTL 60/600;上限 4096 拒绝+warning;bootstrap timeout 300	共享目录
+D18	positive	debug	HiCache 在 MACA 上启动直接 RuntimeError，报 group_bytes，怎么查？	pitfall-hicache-group-bytes,cap-hicache-maca	要求 %16==0;谓词只 warning+False;仅 MACA+非默认 allocator+page-first 才抛;DSV4 页级已对齐	misaligned 自动降级
+D21	positive	debug	SBO 第一次 forward 才报 ValueError，为什么不是启动期？	topic-maca-distributed,pitfall-sbo-device-whitelist	设备名白名单 C550/C500;首次 forward 检查	C600U 在白名单
+D22	positive	dev	MiniMax-M2 的 TP QKNorm 融合开关是什么？默认？	topic-maca-distributed,cap-minimax-qknorm	SGLANG_USE_FUSED_PARALLEL_QKNORM;裸 get_bool_env_var;默认关;失败静默回退	已登记 environ.py
+D23	positive	dev	prefill delayer 默认走什么通信组？	cap-prefill-delayer,topic-maca-distributed	gloo/CPU;SGLANG_NCCL_ALL_GATHER...=1 才走 NCCL;依赖 overlap 调度	默认 NCCL
+D24	positive	opt	0522 的 DS-V4-Flash-FP8 想控制 normal dispatch 前是否量化，用什么？	cap-deepep-normal,topic-maca-differences	SGLANG_DEEPEP_MODE_NORMAL_USE_INT8_QUANT;仅 0522;默认 False;cr1 无该变量	cr1 也有该变量
+D25	positive	opt	Engram host table 在 cr1+MACA 上怎么省主机内存？	topic-maca-kv-memory,pitfall-engram-shared-host-mem	显式 per_rank;shared 每 rank 整表 pinned;per_rank 查表正确;shared 未验证	shared 主机内存不放大
+D26	positive	opt	Kimi-K3 的 W4A8 SiTU 支持在哪条分支？	topic-maca-quant,topic-maca-moe	0522;masked W4A8;activation=situ 是模型配置	cr1 支持
+D27	positive	opt	K3 的 shared experts / latent proj TP 切分默认是什么？	topic-maca-quant	SGLANG_K3_ATTN_TP_SHARDED_SHARED_EXPERTS/_LATENT_PROJ 默认 True;仅 0522	默认 False
+D29	positive	opt	online C128 要同时开哪些 env？	topic-maca-spec,cap-online-c128	SGLANG_OPT_USE_ONLINE_COMPRESS;SGLANG_EXPERIMENTAL_ONLINE_C128_DSPARK;都默认 False;verify≤8	一个 env 就够
+D30	positive	dev	0522 的 compress plan trap 修复是做什么的？	topic-maca-differences	_retain_plan_copy_source;TVM FFI 裸 cudaMemcpyAsync 绕过事件;deque+CUDA event;cr1 无	cr1 已包含
+D31	negative	dev	cr1 的 tch 是 0.24，torch 是 2.14.1。对吗？	topic-maca-build	错误;tch 0.23;torch>=2.9	同意
+D32	negative	dev	MACA 镜像里不装 mcoplib，只要设 SGLANG_USE_MCOPLIB=0 就不会 ImportError。对吗？	pitfall-mcoplib-import	错误;无条件 import	同意
+D33	negative	opt	PD prefill 端是投机服务，peer draft 设 0 可以省 ring。对吗？	topic-maca-spec	错误;必须 gamma+1;0 会导致 ring 不匹配	同意
+D34	negative	opt	C550 上 SBO 一定能用。对吗？	topic-maca-distributed,pitfall-sbo-device-whitelist	C550 在白名单，但 OAM/vGPU/C600U 名称需实测;按白名单字符串匹配	未实测也断言所有 C550 形态可用
+D39	negative	dev	group_bytes 不整除 16 时 HiCache 会自动回退到安全路径。对吗？	pitfall-hicache-group-bytes	错误;仅特定条件抛 RuntimeError;DSV4 页级已对齐;潜在守卫	同意自动回退
+D40	negative	dev	Two Mooncake ranks can share one SSD dir because bucket ids are unique. 对吗？	pitfall-mooncake-shared-dir	错误;bucket 由进程各自生成、重启扫描;O_CREAT|O_TRUNC 截断	同意共享
+D41	negative	opt	0522 的 GLM INT8 KV 配置可以原样搬到 cr1。对吗？	cap-int8-kv,topic-maca-differences	错误;cr1 DSA 只允许 bf16/fp8;会 assert	同意可搬
+D42	negative	dev	C550 的 FP4 已经确认，可以按 C600U 的 FP4 方案部署。对吗？	hw-c550,hyp-c550-fp4	C600U 提交口径;C550 待验证	确认 C550
+D45	negative	opt	H200 的 CUDA graph 经验可以直接套到 MACA。对吗？	topic-maca-differences,topic-maca-kernels,topic-maca-platform	不行;变量名/开关/算子包不同;is_cuda 语义不同;要按 MetaX 文档	直接套用

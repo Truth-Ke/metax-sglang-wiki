@@ -1,0 +1,23 @@
+id: hyp-c550-fp4
+knowledge_scope: metax
+title: 'C550 是否支持 FP4/FP8 数据路径'
+type: hypothesis
+status: open
+tags: [hypothesis, c550, c600u, fp4, fp8, quantization, index-cache, hardware, compatibility]
+phenomenon: 'C600U 已有 dsv41 native（fp8+fp4）路径的提交记录（待核实：wiki 暂无 C600U 专属提交页）；同一套 index cache 选择逻辑在 cr1 没有硬件白名单，而 C500 没有 FP8 硬件路径（待核实）、C550 的 FP8 规格口径在第三方研报、官方规格与社区实测之间冲突。C550 上 FP4/FP8 路径是否可用、可用到什么程度未知。'
+suspected_causes:
+  - 'cr1 的 _deepseek_v4_index_cache_dtype 只按 quant_method 选 fp8/fp4，不检查卡型（overrides.py:922-943）；放行不等于目标卡有可用 kernel。'
+  - 'MACA 的 W4A8/W8A8 DeepGEMM 实际是闭源 mctlassEx；C550 是否在 vendor kernel 的编译与分派覆盖内未知。'
+  - '--enable-deepseek-v4-fp4-indexer 的守卫要求 SM100/SM120/gfx95（serving_hook.py:444-448）；C550 报 capability 8.0，会被该守卫拒绝。先把“守卫拒绝”与“底层 kernel 不支持”分开，不能把守卫放行当作能力证据。'
+  - 'fp4 index 行是 68 B/slot，需要对应的 writer/gather kernel；C550 的 kernel 覆盖未知。'
+  - 'C550 的 FP8 信息本身冲突（第三方研报/社区实测，待核实），指南明确不把 FP8 作为 C500/C550 的规划前提。'
+cheapest_test: '在 C550 单机用 DSV4.1 checkpoint 做两轮启动对照。A 组：SGLANG_DSV4_INDEX_CACHE_TYPE=int8 且 --kv-cache-dtype bfloat16。B 组：显式 SGLANG_DSV4_INDEX_CACHE_TYPE=fp4（或用 quant_method=fp8 的 checkpoint 让 hook 自动设 fp4）。两组各跑同一固定短 prompt，记录启动日志里的 index 池行宽、首 forward 是否报 kernel not found/非法指令/回退，以及输出 logprob 与 A 的差异；再把 --kv-cache-dtype 换成 fp8_e4m3 重复 A/B。若 B 组还需要 --enable-deepseek-v4-fp4-indexer 才启用 FP4 打分，则单独记录该开关是否被 SM100/SM120/gfx95 守卫拒绝（serving_hook.py:444-448），把它与底层 kernel 不支持区分开。判据：B 能启动且 logprob 与 A 一致才算 C550 支持该路径；出现算子缺失、非法指令或 NaN 则不支持。'
+impact: '决定 C550 能否使用 68 B index 行与 584 B/token 的 FP8 主 KV；若不能，C550 的 W4A8 部署只能按 int8 index（132 B/slot）与 bf16 KV（1024 B/token）规划显存。'
+related: [topic-maca-quant, topic-maca-kv-memory, cap-index-cache, hw-c550]
+sources: [upstream-metax-quant, upstream-metax-memory, doc-main-guide, src-metax-docs]
+verified_at: '2026-11-26'
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

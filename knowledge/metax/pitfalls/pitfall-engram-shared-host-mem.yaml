@@ -1,0 +1,32 @@
+id: pitfall-engram-shared-host-mem
+knowledge_scope: metax
+title: 'cr1 Engram shared 布局每 rank 分配整表 pinned 内存'
+type: pitfall
+symptom: 'cr1 + MACA 开 `SGLANG_ENABLE_DSV41_ENGRAM_HOST_TABLE=1` 且布局保持默认 shared 时，每个 rank 都分配一份整表大小的 pinned host 内存，主机内存随 TP 线性放大，可能耗尽 pin 配额或直接启动失败。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1]
+root_cause:
+  status: confirmed
+  description: 'cr1 的 `_HostTable.__init__` 在 MACA 分支不区分 layout，直接 `torch.empty(nbytes, dtype=torch.uint8, device="cpu", pin_memory=True)`（python/sglang/srt/layers/engram.py:676-680），并把 data_ptr 当 device_ptr。`_init_host_table` 在 shared 布局下把表长设为整表 `num_embeddings`，只有 per_rank 才是本 rank 的 `self.rows`（engram.py:788-790）。默认布局是 shared（environ.py:1661 `SGLANG_DSV41_ENGRAM_HOST_TABLE_LAYOUT = EnvStr("shared")`），所以 TP=N 就有 N 份整表 pinned 内存。0522 已改成 mmap + cudaHostRegister + cudaHostGetDevicePointer，多 rank 共享一份 memfd，没有这条 MACA pinned 分支。'
+diagnosis:
+- '确认 `SGLANG_ENABLE_DSV41_ENGRAM_HOST_TABLE` 是否开启，以及 `SGLANG_DSV41_ENGRAM_HOST_TABLE_LAYOUT` 的实际值（默认 shared）。'
+- '对比 shared 与 per_rank 启动后的进程 RSS 与 pinned 用量：TP8 时 shared 约为 per_rank 的 8 倍。'
+- '看启动日志里 engram host table 的 resident 字节数（finish_load 会打印 layout 与 MiB）。'
+- 'shared 的查表走整表 `engram_gather`（engram.py:836-847）；per_rank 才有 row_lo/row_hi + all-reduce（:873-880、:905-906）。'
+fix: '在 cr1 + MACA 上显式设 `SGLANG_DSV41_ENGRAM_HOST_TABLE_LAYOUT=per_rank`，让每 rank 只分配自己那份分片；不要依赖默认 shared。需要 shared 的省内存效果时升级到含 0522 实现的版本（mmap + cudaHostRegister 共享一份 memfd）。'
+verification:
+- 'cr1 engram.py:679 是无条件 pin_memory 分配；:789 的 n 在 shared 下为 num_embeddings。'
+- 'cr1 environ.py:1661 默认 layout 为 shared。'
+- '0522 engram.py 用 mmap + cudaHostRegister（:717 附近），没有该 MACA pinned 分支。'
+- '设 per_rank 后同一 TP 下主机内存回落到 1/N。'
+affected_versions: [cr1]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-kv-memory, topic-maca-moe, topic-maca-deploy-checklist]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

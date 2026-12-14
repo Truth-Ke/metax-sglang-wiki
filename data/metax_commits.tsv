@@ -1,0 +1,1522 @@
+5e6ce8f91a491df888b9fe07d4339f534c1bfd5e	2026-11-24	feat [CCPM-10943] support rust + pytorch2.10
+1fb3ba4c5207b55e79fb494c6a27ae5318d23b8f	2026-11-23	fix:[deepseek-v4-flash][pd] keep DeepEP-v1 normal mode on the modern dispatcher contract with JIT DeepGEMM
+110fbd089af5ff71ecd8eae68e4cf353311bebed	2026-11-22	perf:[deepseek-v4-flash][eplb] int32 dispatch table + fused logical->physical remap and pad mask
+f7d9e9b010c33bfaedd6770764d969420f7a2b67	2026-11-22	perf:[deepseek-v4-flash][moe] counting-sort deepep preprocess instead of torch.sort
+49121cdfde6dd6e3c0a4f4680ccdf17798a59ab2	2026-11-20	fix(glm): enable llm head TP in GLM5.3 flash
+67981e62c0ef6793d7a695b47a8557aeaef1bd88	2026-11-19	feat(maca): fuse SiLU mul and INT8 quantization
+b28ae6ed43f340fd2c0fd3b7ab60bae3b78ffe80	2026-11-19	feat(glm): fuse MACA TileLang mHC pre and RMSNorm
+d9f2b16c6d73ac8fdbb6697b46ec43886c546c39	2026-11-19	feat(glm): enable W8A8 fused gemm in KDA in GLM5.3 flash
+ee04d6afdae63fdf35cbd35c3f15313e7a70d1aa	2026-11-19	fix:[PR-31926] isolate Mooncake SSD paths
+5ec4fbaa392a72cddd996ea8273b7e505bb44da6	2026-11-18	feat(glm): enable Mega mHC for GLM-5.3-Flash PD
+6dd71d65ae605a2348091e43f5accd82e6a6934e	2026-11-18	fix:[MC3-17503] correctly dequantize INT8 DSA indexer weights during fusion
+e06c0634097644b86bb8f7582fc897ba0050a4db	2026-11-18	fix(dsa): support KPool tails in FlashMLA KV
+13964abd2e859e270ce648d24bfea079d9474e9a	2026-11-17	fix: [MC3-17246] multimem all-gather: probe the TP clique by device UUID
+1529173eff91bc58dc5046295f794a1ea7a5dd41	2026-11-17	Merge mx/master-0.5.22 through 2601817521 into sglang-0.5.22_rel3.10.0-exp
+4c4533563be0aa51b2ffefb6991748055c852cb9	2026-11-17	fix(dsa): enable maca_c backend in mqa_logits for indexer pool
+daef0f9807b2e8d1a8799e056adbf2b0fa16f437	2026-11-17	feat: [PAE-16943][dsv4][W4A8] Support masked GEMM num blocks override
+260181752157d965a568322cbb80deb9c020b414	2026-11-16	fix:PAE-16698 [GLM5.3-Flash] Fix K-pool index cache out-of-bounds access
+796437479c164c4cdff6374d68b4c37b171d8ecf	2026-11-16	feat(pd): enable KV-only decode radix cache for GLM-5.3-Flash
+96f4e83414442a173f295f3014e41267c60868da	2026-11-15	fix:[deepseek-v4-flash][pd] pr 45087:bound the compiled-grammar cache (LRU) to stop host-memory growth with per-request schemas
+bcbd6c8d1daf156c916a8fdce202c36fee71cf37	2026-11-15	fix:[deepseek-v4-flash][pd] pr 45087:bound the compiled-grammar cache (LRU) to stop host-memory growth with per-request schemas
+7f8e254969779a43c81ea43fc31c4ee0f3ac9375	2026-11-12	fix:[deepseek-v4-flash][pd]This patch keeps DeepEP-v1 normal mode on the modern dispatcher contract (forward_impl → dispatch → run_moe_core → forward_normal) when JIT DeepGEMM is enabled
+e7ad7489f5b3cfde7845d9c3c1cc243d6a551ce2	2026-11-12	fix [PAE-16698][GLM5.3-flash] fix RC2 bug: _kpool_topk_by_row_chunks input filed error
+41447f98c99e4f8fc021cd8ba2dfa4820ec4ffb2	2026-11-11	perf: [MC3-17261][gdn] reuse normalized keys in ReplaySSM fold
+59281144b8047597d5442b6f4e6b61ba7cf19ca3	2026-11-11	fix: [PAE-16943][DSV4][SBO] support W4A8
+da1688ccbdfc2bfc01d56cbd54b403490398e207	2026-11-11	fix: [PAE-16943][DSV4][SBO] support W4A8
+e45e7671cfd739e5ad5710bdecbcca02351defa4	2026-11-11	feat: [PAE-16626][dsv41] enable sparse indexer path by default. deep_gemm version need update to 3.10.0.2-exp or later.
+3106d8c1f0e52d65f8b6774cbdcd78c8b02200f4	2026-11-10	feat: [PAE-16736][PAE-16737][MiniMax-M3] support sparse attention on MACA
+3e045df0e1ca715a793a6f025ad3c262df3e006a	2026-11-10	feat: [PAE-16782][Kimi-K3 W4A8] support INT8 KV cache on 0.5.21
+5f14ab8c586cb46c59f4f5bd3f1c5696ed3f1b5e	2026-11-10	feat: [PAE-16782][Kimi K3 W4A8 INT4][Decode] Support Kimi K3 W4A8 decode deepep+deepgemm+low_latency
+bba17a2562e97e3849bc27b6b284d144f36d21a3	2026-11-10	[fix] multimem all-gather: pre-check TP group P2P clique before symm_mem.rendezvous
+07db8efdde9e21b942f4075ae2cbeccef5bfa594	2026-11-09	feat:[PAE-16777][KIMI-K3.1-PRO] support kimi-k3.1-pro w4a16 pp+tp/tp+dp depep
+b32f77b101681ec0fd082548664a10c37d734252	2026-11-09	Revert "feat: [PAE-16626][dsv41] support engram. workaround scheme. revert it after MC3-14953 solved"
+e941f2f91d2a3982d54c111a600ebe5c9ae3d90e	2026-11-09	Feat:[PAE-16807]  Qwen3.8-Flash-Next-FP8 Feature Adaptation in C600U
+009f47740597ecdf2c2be2a6a5f09ea3d359d90f	2026-11-07	fix： change torchcodec version
+08b6a2943ca360168a79683af53f3fff2e9ccfcc	2026-11-07	fix: maca kernel pdl error
+cf79ee12d4ba4946e322253cfacb31a656e677e2	2026-11-07	fix： change torchcodec version
+ec7ebd6d4ef0ff8fce993f8234b48d712da28450	2026-11-07	fix: maca kernel pdl error
+09175bc97b8e041be7d51486ca3ea80774c1d3ad	2026-11-06	feat: [PAE-16382] fix sbo + fused quant
+146b2611a4d0a6a1327d9d07fca7b5f95fe991fb	2026-11-06	perf: [MC3-17263] drop attention layout copies behind SGLANG_ENABLE_FA_COPY_OPT
+4802e6aedfc78ffad93ceedaa628835b0d5dbfe8	2026-11-06	fix: [MC3-17263] tolerate the FlashInfer fa2 plan ABI variants
+6799b74ddda75d14629c37a4e69d07b4cb3d6cba	2026-11-06	perf: [MC3-17261][gdn] opt ReplaySSM fold kernel for C600U (BV 16, num_stages 1)
+781593147402e81779f5f04291c6d335fe143d51	2026-11-06	fix: [MC3-17263] [bench] pass return_dict=False when measuring openai-dataset prompt length
+79874ff8f7e6b995b1967ee483648df1532466a5	2026-11-06	feat:[16781][KIMI-K3-FP4][pd] suppport kimi-ke-fp4 w4a16 fusedmoe and deepepmoe
+7c670951a4dc302e28af22e4c3e5c0c4a62fe957	2026-11-06	perf: [MC3-17261][gdn] gate FlashInfer target-verify on is_maca() as well
+8675f691f1a7167c6e951a20ae78c1e5ea03bcfd	2026-11-06	fix: [PAE-16486][dsv4][600U][600] Fix occasional compress_prefill_plan kerneltrap.(fp8 and w4a8)
+90d44779c3393d83853735b5e81db2c86f8857ca	2026-11-06	feat: [PAE-16591][dsv4] Add fused_quant for dsv4-int8-w8a8 deepep-deepgemm impl 0522
+baf7e3d39d15e15a3784785f9928f27fd500afc8	2026-11-06	feat: [PAE-16261][Kimi-K3 W4A8 INT8] Support Kimi-K3 W4A8 INT8
+d4e358d172e851944314a721c1d523285d59c5a9	2026-11-06	feat: [PAE-16382] fix sbo + fused quant
+d5edf55f9ff3145f12b587277a379522f0402451	2026-11-06	fix:[deepseek-v4-flash][PD] In PD disaggregation, the prefill node ran without speculative decoding while decode ran with DSPARK, so the two sides sized the DSv4 c4/c128 compress-state rings and the SWA ring differently (128 vs 256), the PD state-transfer stride no longer matched, and the decode peer rejected the session with swa item length mismatch. The fix lets the prefill node declare the peer's draft-token count via SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS to align the ring shape without loading a draft model on prefill.
+d955f83dbae2d6bbd1665e9ffe4da012647268be	2026-11-06	feat: [PAE-16625][dsv41] Add PCP (Prefill Context Parallel) support to decoder_swa_bounded_replay
+fdbcacdaa340c9357cddd736884784030fbd3367	2026-11-06	fix:[deepseek-v4-flash][PD] In PD disaggregation, the prefill node ran without speculative decoding while decode ran with DSPARK, so the two sides sized the DSv4 c4/c128 compress-state rings and the SWA ring differently (128 vs 256), the PD state-transfer stride no longer matched, and the decode peer rejected the session with swa item length mismatch. The fix lets the prefill node declare the peer's draft-token count via SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS to align the ring shape without loading a draft model on prefill.
+1cd4508aad99274b94b564ed48f716f4c1cf2183	2026-11-05	fix:the import method of mcoplib's per_token_cast_to_fp8.default interface
+2e9174681c2ab28bc1c8c44bae871f8dd44abea9	2026-11-05	feat: PAE-16634 [SBO] add MetaX dispatch switch
+6481a58743c5418c9b17b0a963d33f3716d13bd7	2026-11-05	Merge branch 'mx/master-0.5.21' into sglang-0.5.21_rel3.10.0-exp
+763dbab8d443c489e72c0589ecbacd800983e902	2026-11-05	feat:[PAE-16343][Kimi-k2.5][PD] support kimi k2.5/6/7 fused moe and eagle3
+8488a61cee0ce33392d2089b05a606be8e095b02	2026-11-05	fix:[pcp][deepseek-v4-flash] when enable pcp, the fun attn_cp_interleave_reduce_scatter is not defined in 0521, this function is only available in 0522,chage to use dsa_cp_reduce_scatter_hidden_states
+9d9913570703880bd3c52c4ebbd6afed67122ebb	2026-11-05	feat: PAE-16634 [SBO] add MetaX dispatch switch
+a240dc4c46cd5ded7ca2af3e1f5ee59615fc9c25	2026-11-05	Merge branch 'mx/dev-0.5.21' into mx/master-0.5.21
+bc03859bab5a18bbf966a08c6f6e158c635dddb0	2026-11-05	Merge branch 'sglang-0.5.19_rel3.10.0' into sglang-0.5.19_rel3.10.1
+cf7721760e6904a083767f381d1b3364beaf93cd	2026-11-05	feat: [PAE-16747] port automatic GPU device ordering to SGLang 0.5.21
+e190e3b8713322d836be320d35d992579c5a40a2	2026-11-05	fix: PAE-16634 [dsv41] skip idle attention
+e6589236535e9bea340bc84a3371b47971a63d98	2026-11-05	feat: PAE-16634 [SBO] add MetaX dispatch switch
+f3a0575410f56ce713fdaebf57b6cac9b3a51678	2026-11-05	fix: [PAE-16486] support legacy and updated FlashInfer decode plan APIs
+1416ff29ae56e32badbc48306d62330cc51790b3	2026-11-04	[DSV4.1][FIX] DP-attention idle/padded crashes in engram hasher and low-ratio compress #40424. pick from community
+14609af39b3ca9aeec77c0a8d746b1fcfe5331ef	2026-11-04	fix: [MC3-16732] rename device-order tool missing exception
+17b30c22d97159579e4b74f346503e793a606023	2026-11-04	feat: [PAE-16603][GLM] support glm dsa INT8 KV cache
+1e06c5fff32bca062608b6e22d63664817d45a86	2026-11-04	opt: [PAE-16626][MC3-14960][dsv41] opt fp4_index_logits triton kernel, 20x improve for bs8-in64k.
+1e06cb1ab2f6a253d20eca5ce49413a697023d13	2026-11-04	feat: [PAE-16626][dsv41] support native (fp8+fp4) dsv41 in C600U
+233931f521d45b4d2fb227b537fb191b7e133851	2026-11-04	opt: [CCPM-10525] optimize DSV4
+2424cb2b13d628d155587c8a6f62dd60c9a63c33	2026-11-04	feat: MC3-16031 [FastH3][VDN-H3] add MACA support
+33693f1791e4a48448a28452f6966045f301913c	2026-11-04	feat: [PAE-16626][dsv41] support native (fp8+fp4) dsv41 in C600U
+4769b10ea77a7b119191cb3b64f3b0cf0f630302	2026-11-04	[DSV4.1][FIX] DP-attention idle/padded crashes in engram hasher and low-ratio compress #40424. pick from community
+518c11f756dafa3928d0f50acb09fd1af90dad60	2026-11-04	opt:[PAE-16124][refine_fusedmoe][PD] refine fused moe
+5d0648984b86bb233dfedd6d869ed3efaa040167	2026-11-04	feat:[PAE-16604][dsv4 flash]support int4 w4a8 deepep normal
+b1872104f3f0340527cd5eba9a58cf5e210add3f	2026-11-04	opt: [CCPM-10525] optimize DSV4
+b69595b84a80f76a179dcd3988c924292e034a5d	2026-11-04	opt: [PAE-16626][MC3-14960][dsv41] opt fp4_index_logits triton kernel, 20x improve for bs8-in64k.
+bcfa0dacead1f559bf85bc8da610edb34351f13a	2026-11-04	feat: [PAE-16626][dsv41] support engram. workaround scheme. revert it after MC3-14953 solved
+bf5003375901ae73fb05a043918bf573bc603392	2026-11-04	opt:[PAE-16124][refine_fusedmoe][PD] refine fused moe
+bff4f51309c8c8480516fa963d3e836c34497892	2026-11-04	feat:[PAE-16604][dsv4 flash]support int4 w4a8 deepep normal
+c831da3891ffb7bef4046e5ff4278539606f55f9	2026-11-04	feat: MC3-16031 [MiniMax-H3] add ComfyUI support
+d189813b47a25b070424e21a51fdbde518811334	2026-11-04	feat: [PAE-16626][dsv41] support engram. workaround scheme. revert it after MC3-14953 solved
+dc1b972d486b277f4376bdc9372d720e984acfa4	2026-11-04	feat: [PAE-16626][dsv41] support fp8 gemm block[32,32] with deep_gemm backend path.
+f983c111128209bd3ef231f2739fe472f1c59e9b	2026-11-04	feat: [PAE-16626][dsv41] support fp8 gemm block[32,32] with deep_gemm backend path.
+1bd778063076822ead0d8d63ad6c291da8442b10	2026-11-03	fix: MC3-16732 delete wb words
+35e88565980568225fdb7549d661ae6e9a69c0aa	2026-11-03	feat :[MC3-15476] [dsv41] [C600U] _hc_mix_stats_partial_kernel (triton) optimization
+9956fd8286cfddec61e132280b1dd5582fb67f6c	2026-11-03	feat: [PAE-16266] support MACA W8A8 DeepEP low_latency
+c9256e3cefa0ec727135cc5a4e4527f299700bab	2026-11-03	feat: [PAE-16266] support MACA W8A8 DeepEP low_latency
+d01d5b02fbc1b64c972b4c77cfeae44e5bb0081e	2026-11-03	[fix] abort the last decode request instead of asserting on zero KV space
+d33ed27aaa58f249c09b98dc2554b421f5a6ddda	2026-11-03	feat: [PAE-16261][Kimi K3 W4A8] Support FlashMLA INT8 KV with DCP and DSPark
+f3bec6a244b7d4042357dd953caefb1c0398f0a6	2026-11-03	fix: MC3-16732 delete wb words
+01b6ef0ba90ab1f1e3863e4531b4385b39fd6e1c	2026-11-02	feat: [PAE-16605][glm5.3-flash] support w8a8
+272390d95320da3516cae2b89c47a7e87f88e91a	2026-11-02	fix: [PAE-16382] fix dsv4 accuracy
+2da3679ca4d095fbd32f8c826223a71ec54eee82	2026-11-02	feat: [MC3-16515] support MX_ENABLE_WARMUP_OUTPUT
+3dc5f38bc35c8e4a9f95e8f82aefe01f88f138ff	2026-11-02	fix: MC3-16515 fix MX_ENABLE_WARMUP_OUTPUT
+3fc6088f6c6ed2e61dc8e5f8a48572e10048c4e8	2026-11-02	feat: [PAE-16605][glm5.3-flash] support w8a8
+4119e80eeec2e8fd266a3df61e2de7f7f65e936a	2026-11-02	fix: MC3-16515 fix MX_ENABLE_WARMUP_OUTPUT
+653d18e96c842d0af116ebfb8f25bbb5f5191a07	2026-11-02	fix: MC3-16515 fix MX_ENABLE_WARMUP_OUTPUT
+a5e977148ce1d79fac3bc7ca2e4e1ba489d9c1a2	2026-11-02	fix: [PAE-16625][dsv41] Fix the PCP path's handling of the tail_layer
+b2ae6b91d86be01cd32a20c29c0fbfe094e89abe	2026-11-02	feat: [MC3-16515] support MX_ENABLE_WARMUP_OUTPUT
+b43f3db16c146d896ab44f58b1a809ecb15ad24d	2026-11-02	fix: [PAE-16128][dsv41] Fix the PCP path's handling of the tail_layer
+ca945c9ad246283fb7ee17c1458b56656aee2bc1	2026-11-02	Merge "fix: MC3-16515 fix MX_ENABLE_WARMUP_OUTPUT" into mx/dev-0.5.21
+01e4894638919562de93219d18aded3816495d63	2026-10-31	feat: [PAE-16269][dsv4] support DSpark with DeepEP
+19e795fbe0a38903deffd952ed8ea7fd6cc1b2e9	2026-10-31	feat: [PAE-16261][W4A8] support MACA DeepEP low_latency
+2777c043ddbd7bfb06de569df89cd7ba2fcb8b20	2026-10-31	feat: [PAE-16414][dsv4] support complete HiSparse DSpark transfers
+290a420cdedb395ec9e66d9f54362bab12de9e5d	2026-10-31	feat: [PAE-16124][base] support MACA HiCache memory IO
+3293769e2706130d3794c2178cd2464ab8d9d5bc	2026-10-31	feat: [dsv4] support INT8 FP8 and BF16 index cache formats
+428fe2f1983d550666f710cadee0684538b7db6c	2026-10-31	feat: [PAE-16266][dsv4][dspark] load quantized draft vocabulary
+46978aacd6f347cdec043d5d3dac77446854b723	2026-10-31	feat: [PAE-16382] opt prefill indexer(cherry-pick from https://github.com/sgl-project/sglang/pull/41659)
+4a879e082ed93c6674824a772a74ae81b1bb01de	2026-10-31	feat: [PAE-16382] opt decode indexer
+507b004cbacd009232ab649de96090ea6710b946	2026-10-31	feat: [PAE-16124][base] support MACA HiCache memory IO
+525b2f62274b0a58b294e59f616e7e51d01ba32f	2026-10-31	feat: [dsv4] support INT8 FP8 and BF16 index cache formats
+8f21c2a61a4928fc8d450a6da1733ba8c2e0c629	2026-10-31	fix: keep nested pipeline logprob metadata on the CPU
+9dc8955d4aa79b92347d09bc97cc1567ceeec6cb	2026-10-31	feat: [PAE-16269][dsv4] support DSpark with DeepEP
+a38f249fe029bc801f1c15691168d930fe7bf70c	2026-10-31	feat: [PAE-16266][dsv4] support DSpark online C128 compression
+a5df169a1bab93ea0412c771a064259346ed7606	2026-10-31	feat: [PAE-16414][dsv4] support complete HiSparse DSpark transfers
+c1d26f99752688059d68e1b827d5a1f6370ca987	2026-10-31	feat: [PAE-16266][dsv4] support DSpark online C128 compression
+d9847dd2f744ec89c5e745ed8286cc475054997a	2026-10-31	fix: keep nested pipeline logprob metadata on the CPU
+e4b91c9a5575b424d85be2e4211a9646077565db	2026-10-31	feat: [PAE-16266][dsv4][dspark] load quantized draft vocabulary
+e55fff4775b65f7fec73c80e83537de4f1660ea1	2026-10-31	feat: [PAE-16266][dsv4] support INT8 KV cache
+ea9e6feb359858c15f129615609e021e6480177f	2026-10-31	feat: [PAE-16266][dsv4] support INT8 KV cache
+eba03f7d57c9a82305ee705a4c09ebd9c6c5a8b3	2026-10-31	feat: [PAE-16261][W4A8] support MACA DeepEP low_latency
+25b7c9f58beaaa2ee42862be39947c587cecc435	2026-10-30	feat: [PAE-16556] [deepseek-v3-glm] adapt DSA index caches and sparse attention
+324db46da185194ce231e8c53b86eeaba4df0614	2026-10-30	feat: [PAE-16556] [python][base] enable MiniMax M2.7 and DeepSeek R1 on MACA
+3361055c28a6b7bea4a337ea6923957c9a677281	2026-10-30	feat: [PAE-16556] [deepseek-v3-glm] adapt DSA index caches and sparse attention
+3753f88edf22994a6d136dc17115febe15c63bca	2026-10-30	feat: [PAE-16556] [deepseek-v4] support MACA attention, KV caches and DSpark
+43f975f1c65cf83ba5a745cf5a1d6d22eb97b33b	2026-10-30	fix: [PAE-16128][dsv41][W4A8] Skip the Hadamard transform in indexer
+63c84c2d151b6a5c9b4e70f2b3305d13699cee0f	2026-10-30	perf(glm): make MTP/KPool stream overlap workable
+73e21653893938fbe223c18e19e8f526e6b4168f	2026-10-30	perf(glm): make MTP/KPool stream overlap workable
+7444cd1fa192ec8df4906d47e4d0f6340479f2a8	2026-10-30	fix: [patch][dsv41] Indexer code adjustments
+9a92b2517ceee31dc16711c444a827ed95a4e642	2026-10-30	fix: [PAE-16243] reconstruct request rows for V4.1 CP prefill indexer
+ac489a7d85e40d3df0d66afd5b065980b840e609	2026-10-30	feat: [PAE-16556] [python][base] enable MiniMax M2.7 and DeepSeek R1 on MACA
+be9f50e15c997807f7db9180871dc4ffedddfacc	2026-10-30	feat: [PAE-16556] [kernels][base] support MACA kernel builds and quantized operators
+c37934028a9e705896d5e8017be618e451a34b77	2026-10-30	fix: [PAE-16243] preserve request prefix indices when skipping radix cache insertion
+d1b63993c6e2c8dd6d5cd73c9dd630e7e163b088	2026-10-30	feat: [PAE-16556] [kernels][base] support MACA kernel builds and quantized operators
+e092bda6f1344e3dcc0975b01cbbf11e07f5867c	2026-10-30	feat(smg): [PD] add shortest-queue routing and fix PD dispatch and cache flush
+f35b4b8111126d3d0fd6840e268c1b9dea72b03b	2026-10-30	feat: [PAE-16556] [deepseek-v4] support MACA attention, KV caches and DSpark
+0a226f12393744b28e3312f70180bb913ccca446	2026-10-29	feat: [PAE-16382] fix dsv4.1-flash w4a8 pd
+21bd98c88f4bc3d087d7a3fb7a2e14c616f51757	2026-10-29	Merge branch 'mx/dev-0.5.21' into mx/master-0.5.21
+28cdf1d4b4bda72d2289abc036108579c5c2331e	2026-10-29	Merge "fix: [PAE-16192] preserve Engram DP metadata in CUDA graphs" into mx/dev-0.5.21
+3a8d3421aa9d356c6afc3446d8ade503abeb33bb	2026-10-29	feat: PAE-16354[Qwen3.8-2.4T-FP8] support Qwen3.8-2.4T-FP8 pp+tp flashinfer backend
+406e0e7c6618a42e5620897412c0d918787e7099	2026-10-29	feat: [PAE-16128][dsv41][W4A8] Support dsv41 layout int8 kv cache
+4b35d23b57e8b55af25aaedbfaa73ec69aba42d2	2026-10-29	[fix][MC3-16562] fix dpskv4-fp8 acc error
+629d23bbc484dc7eaf69829c42b4d97a7ab1e39e	2026-10-29	feat: [PAE-16382] opt gather bf16 cache
+6932c53b6fc19e014a6803b0c3244be88b2de036	2026-10-29	feat: [CCPM-10131] configure MACA device order before server startup
+6b20d4ff08cb302c4983fcf5feb8d3566138e35b	2026-10-29	fix: [PAE-16129][MC3-16519][dsv41] tilelang kernel thread_num and bound aligned to warp_size
+794f881db7572d8b5de7070afe9393c0d73329e2	2026-10-29	fix: sglang version tag
+834538d33d8527c8d4527ec9e369049db460098a	2026-10-29	fix: [PAE-16382] pass swiglu_limit
+859d1a2baff387945491ab24fd20fae6fddeb9a8	2026-10-29	opt:[PAE-16262][KIMI-K3][PD] opt moe_fused_gate
+85ee5c9ee9ddaec17e7974739abc74a13dba0c67	2026-10-29	Merge "fix: [PAE-16192] allow fake backend for DSpark PD validation" into mx/dev-0.5.21
+915f1b16de544c07e146aa6792f4faa4bdfb15c4	2026-10-29	Merge "feat: [PAE-16192] support DSpark PD decode DP attention" into mx/dev-0.5.21
+b885f71c6b4e62d8226fbf5248d22cb643ecc07d	2026-10-29	feat: [CCPM-10131] configure MACA device order before server startup
+ba668510c3f62093c6d6b27eab56c52972894887	2026-10-29	fix: sglang version tag
+c54f471eea7debbdf027730a43b4bd5d4d87ac9c	2026-10-29	fix: sglang version tag
+c5ef838d6dff86be4dc201ce96d47a7edf02a9bc	2026-10-29	Merge "feat: [PAE-16192] support redundant experts for DSpark drafts" into mx/dev-0.5.21
+d36ddab969a6c2004d4c91b1e86b81248ebc979f	2026-10-29	fix: [PAE-16129][MC3-16519][dsv41] tilelang kernel thread_num and bound aligned to warp_size
+d469869e637f2232fd1494cdf4e6fefa4ce64022	2026-10-29	feat: [CCPM-10131] configure MACA device order before server startup
+d5e2af641e3576fd73d73ac0f107d435038a41f0	2026-10-29	[fix][MC3-16562] fix dpskv4-fp8 acc error
+e70e8cb023c58e6709a1d44f24db190eba5dc588	2026-10-29	Merge "fix: [PAE-16192] align Engram CUDA graph buckets across DP ranks" into mx/dev-0.5.21
+e7aa8a8aade7c8bfa9b4341cce27cce54785c529	2026-10-29	Merge branch 'mx/master-0.5.21' into sglang-0.5.21_rel3.10.0
+e8978a7e673da5ec218c558e966122314a817c61	2026-10-29	fix: [PAE-16129][MC3-16519][dsv41] tilelang kernel thread_num and bound aligned to warp_size
+0d575620ed856683b96b5cf2f10346616a88166a	2026-10-28	Merge "Revert "opt: MC3-15149 opt topk_transform_v1"" into sglang-0.5.14_rel3.8.2-550-jd
+2b3fa7eaaeef10b717852a7e26a4b80ec0ec4923	2026-10-28	Revert "opt: MC3-15149 opt topk_transform_v1"
+5084760b531460bfb1815cb67cca14742abe53fe	2026-10-28	fix:[PR-30106] guard HiRadix prefetch host insert
+5239a69ec49fe1d6a821692bccbad425e0aeb041	2026-10-28	build: PAE-15347 Modify get_version_tag.py to output version in format {version}+{commitid}-{maca_version}
+86c9d7827f7327b842a1c05f2cf88e57123eb073	2026-10-28	feat:[MC3-16010][GLM5.3Flash]support GLM5.3Flash int8 kvcache
+923cec83b0b8c327e20ec2e066974d7454508457	2026-10-28	Revert "[build][PAE-15347] Update get_version_tag.py to output the version as {version}+{commitid}-{maca_version}, and adjust setup.py to adopt the native SGLang versioning scheme."
+adb110de8aafd4c611b07dfe960a0d890df9ce40	2026-10-28	Merge "perf(moe): [Qwen3.8-2.4T] fuse W13 RMSNorm+FP8 quant" into mx/dev-0.5.19
+c9a3fdc2190c1742dce91adc4a31cc03df612da3	2026-10-28	feat: [PAE-16436][Qwen3.8 Flash Next] support Qwen3.8-Flash-Next-W8A8 on MACA
+d88a3877ba274014148c3d8049358d253e660106	2026-10-28	feat:[PAE-16262][kimi-k3-fp4][pd] support kimi-k3-fp4 w4a8 fusedmoe
+eb2bdc77b2d85ff4a21d4e8b8c6ce18fb61daab1	2026-10-28	Revert "[build][PAE-15347] Update get_version_tag.py to output the version as {version}+{commitid}-{maca_version}, and adjust setup.py to adopt the native SGLang versioning scheme."
+2c612c2f75c4d3d74af3457f313176f51025ea3b	2026-10-27	Merge "[fix]  optimize FP8 quant col-major scale layout - load per-token FP8 cast from mcoplib.sgl_kernel AOT operators - separate AOT and group-quant capability checks so column-major scales select AOT while unsupported cases fall back to the JIT kernel - allocate fused SiLU per-group quantization scales directly in column-major layout and pass trans_scale=True, removing the extra elementwise transpose copy" into mx/dev-0.5.19
+3334f09a8015eebedad73554173fa449f36ee39e	2026-10-27	Merge "[opt] migrate mcoplib masked SiLU FP8 quantization" into mx/dev-0.5.19
+3c3f563d492f7d7afecca904cfc920959312c311	2026-10-27	feat: PAE-16427 [Kimi-K3] Support DCP
+420eeaf5cabe6433527a4066bea0e75574d32492	2026-10-27	Merge "feat: [PAE-16269][dsv4] support fp4/fp8 fused_quant" into mx/dev-0.5.21
+457b5f598942ad62c73f8c0ceebb9224bcc972c5	2026-10-27	perf(moe): [Qwen3.8-2.4T] fuse W13 RMSNorm+FP8 quant
+489622e20e0e24e0ee75a99f7ac54abe9a24b06d	2026-10-27	Revert "[fix][W4A8] fix HiSparse PP-stage local layer index overflow"
+5c65ad970a59cd9a352fb65bf4b07a91fa7afec8	2026-10-27	feat: [MC3-16356] update xgrammar==0.2.1
+62df089b6463b13f02e1d1d42a91c4f71e968000	2026-10-27	fix(function_call): preserve JSON null in GLM47 MoE args
+75f7f936716e296e33ebfeb5d88e2132c0a70e16	2026-10-27	[opt] migrate mcoplib masked SiLU FP8 quantization
+79306fd3e249f19959d6937b8e97087a6891c439	2026-10-27	fix(function_call): preserve JSON null in GLM47 MoE args
+82c7bdd40c13a85695d2f04de221080663a13ae5	2026-10-27	feat: [PAE-16269][dsv4] support fp4/fp8 fused_quant
+8b30474226153c6fb97d27850c393e6bd5b125cf	2026-10-27	[opt] migrate mcoplib masked SiLU FP8 quantization
+8db4a6a49db5377b43f99085c92b89aa9952536d	2026-10-27	feat: [MC3-16305][DSV4] support dsv4 fp4 w4a8
+aa4f53bf826d081df3a73f2ea92e5729092a28f7	2026-10-27	Merge "fix(function_call): preserve JSON null in GLM47 MoE args" into mx/dev-0.5.19
+b6a415472e38e7c98dab487ad1c6b369729a5f81	2026-10-27	Revert "[fix][W4A8] fix HiSparse PP-stage local layer index overflow"
+c42eb7a323608c6e5fff1c4d056e0adc0320b7a5	2026-10-27	feat: [PAE-16269][dsv4] support fp4/fp8 fused_quant
+c8c18817e91ae8b1c9b1d196d35cb11a233307ae	2026-10-27	feat: [MC3-16305][DSV4] support dsv4 fp4 w4a8
+cbebf97336c64e7e13519848466ecca4b1b3407e	2026-10-27	perf(moe): [Qwen3.8-2.4T] fuse W13 RMSNorm+FP8 quant
+e2cc4fa940af1f42a9b978d35d79545331db5094	2026-10-27	feat: [MC3-16305][DSV4] support dsv4 fp4 w4a8
+057a2c09798d325f79292059abeb2f44b7d80f94	2026-10-26	fix: [PAE-16124][base]Enable shared experts multi-stream via export SGLANG_ENABLE_SHARED_EXPERTS_MULTI_STREAM=1
+3b2d55db98c08189fdf1d10d7569ad294a2112ac	2026-10-26	opt:[Qwen3.8 2.4T RMSNorm and SiLU fusion] use mcoplib GDN norm, fuse FP8 quant, and tune C600 decode tiles
+4c80a4539767ed7a96af39c47d2e6c6d09d0e1cd	2026-10-26	fix: [PAE-16261][Kimi K3 W4A8 INT8] forward filter_expert to W4A8 GEMM
+5b1c3ec2cdddd44cd143920d7074bcfd3eb0a1a3	2026-10-26	fix: [PAE-16261][Kimi K3 W4A8 INT8] forward filter_expert to W4A8 GEMM
+8af6412e9b77faa17a747eeb6d92d0fe8a065cf3	2026-10-26	fix: [MC3-16083][MiniMax-M3-W8A8] Handle optional TorchCodec import failures
+8bfbbafc058f1f130cb44b6b5db2517d6e7cd2e9	2026-10-26	fix: MC3-16314 handle FlashInfer wrappers without backend attribute
+8eba56a03d42bb90dd50f8665fd55c8accc4b0c9	2026-10-26	Feat:[PAE-16353]  Qwen3.8-Flash-Next-FP8 Feature Adaptation in C600U
+9091241b853569b5f367e509ee6ab9068ab027dc	2026-10-26	feat: [PAE-16261][Kimi-K3 W4A8] support INT8 KV cache on 0.5.21
+9880df4a3c9832c4f050aa2438ff2a4c95e4874f	2026-10-26	fix: [PAE-16261][Kimi K3 W4A8 INT8] forward filter_expert to W4A8 GEMM
+a54f72948fdd5f948074ff30f91e25ae5fe1c84b	2026-10-26	fix: MC3-16314 handle FlashInfer wrappers without backend attribute
+ebf12eef21dbf8ac650afdb4efac457fbc73d682	2026-10-26	fix: [dsv4][int8kv] Added KV layout compatibility for V4 INT8 KV cache
+ecd9f499bcd24201d46495ad2581fbcd3275c8b9	2026-10-26	opt:[Qwen3.8 2.4T RMSNorm and SiLU fusion] use mcoplib GDN norm, fuse FP8 quant, and tune C600 decode tiles
+f5373b74d7fa532a3253423a1d041f25eac83dd4	2026-10-26	fix: [MC3-16083][MiniMax-M3-W8A8] Handle optional TorchCodec import failures
+db7e433cc14d5693449ab6fd8d51a8b81ffe8c05	2026-10-25	fix: [patch][dsv41] DSpark create separate lm_head and emb weight.
+fab21429a625d48ec9c3c3ad1e3b9336e9e20c86	2026-10-25	fix: [PAE-16625][dsv41][W4A8] DSpark create separate lm_head and emb weight.
+6ed8201d7531013eb1ac7bfef0bdd0cb17554bcb	2026-10-24	feat: [PAE-16128][dsv41] Add CP (Context Parallel) support to decoder_swa_bounded_replay
+0b0d32bb35868c9c1b956ced7fc793a584efe10f	2026-10-23	fix [GLM-Flash] fix 0.5.21 refactor code undefined args
+1072a1c50cf2d572e950a65336b185c1ad06c13f	2026-10-23	fix:  sglang dependencies
+17efe67649fbdc05c7826cb14ba99f36a3e909f4	2026-10-23	feat: [PAE-16165][Kimi K3 W4A8] Support Int8 KVCache +DCP
+186149c7245a7c15c9782ed991b2759c5ec1862c	2026-10-23	feat:[PAE-16262][Kimi-k3] reduce GPU memory usage support Kimi-K3
+19e5e259638522892119a4cf6fb3ae025793888a	2026-10-23	Merge "fix: [PAE-16165][Kimi K3 W4A8 INT8] forward filter_expert to W4A8 GEMM" into mx/dev-0.5.19
+297bb54f7d52590a7e4bbf5a11e97add248417ee	2026-10-23	fix [GLM-Flash] fix 0.5.21 refactor code undefined args
+2996e7ab005a41ee545d0a1cb504368a0b1c6bc0	2026-10-23	feat: [PAE-16128][dsv41] Add bf16 KV support to encoder_swa_bounded_replay
+2b6d2c59fe1e171947764dd34172a01a7aeec6ec	2026-10-23	fix:  sglang dependencies
+2bc58a54b2553b5f1fbd6bc5c3a7857840ed6705	2026-10-23	feat:[MC3-15851] support LTX2.3 two stage
+3f6e559d15c24347ecfd6ef806d43bbfa93ef956	2026-10-23	feat: [PAE-16738][NUMA] Add automatic NUMA nodes binding with pymxsml 0522
+40c8319074655bac081d9ce54ab51128a03d47cc	2026-10-23	fix:  sglang dependencies
+43cc2a108bf59a65d8ca46abfa18a1a0a6bd66f2	2026-10-23	fix: [PAE-16128][dsv41][W4A8] Indexer: switch int8 logits scoring ops to maca_c backend
+5187c0840265ac37ba58d7787e79c8167b04c289	2026-10-23	Merge changes from topic "ks_qwen-rel310-migration" into sglang-0.5.19_rel3.10.0
+53bcbe35a37b4ffe692d6fc648b05ded521c569c	2026-10-23	fix:  sglang dependencies
+88efa0ba983975a4f344576b4e2c6cde50d7b021	2026-10-23	feat: [PAE-16128][dsv41] Add bf16 KV support to encoder_swa_bounded_replay
+903e5b1039f99e1cd3d4937842e0e4734ad107c6	2026-10-23	feat:[MC3-16010][GLM5.3Flash]support GLM5.3Flash int8 kvcache
+9cf3a4da1082a754fe7fca5b43319595c7bd8ae5	2026-10-23	fix(fp8): align C600U sm check with MACA3.10 compute capacity
+a484855200c9646f080745044049a46526993e76	2026-10-23	opt: [PAE-16129][MC3-14960][dsv41] opt fp4_index_logits triton kernel, 20x improve for bs8-in64k.
+abc185ba8b0fd7238e64ef84254885aaa8ea9c26	2026-10-23	feat:[MC3-16010][GLM5.3Flash]support GLM5.3Flash int8 kvcache
+ca7ce80511eaf0a11c14b7ba737941f1de59f728	2026-10-23	feat: [PAE-16165][Kimi K3 W4A8] Support Int8 KVCache +DCP
+e1a3de9bd5ef45c1cbf2b5da1ac2276e7bd52343	2026-10-23	fix:MC3-15954 [MiniMax-M3] Fix sparse top-k ordering and prefill tiles
+ebc0c1c32d52c83c6b907ceaaea37c3afec8a307	2026-10-23	fix(fp8): align C600U sm check with MACA3.10 compute capacity
+f40c5ebb6afb0f7fb0560b021463f0d3040195dd	2026-10-23	feat: [PAE-16341][NUMA] Add automatic NUMA nodes binding with pymxsml
+f517e1edc06b9a131d1443fdd8bb4b4427a4d2b2	2026-10-23	fix:  sglang dependencies
+fb926999e25738df0b06f6779344789232696e06	2026-10-23	Merge commit 'd960131f90ad01f406e92062e757e384281041a6' into mx/master-0.5.21
+feee407863b1652093e9a63471bbb4adbd9995c1	2026-10-23	fix:MC3-15954 [MiniMax-M3] Fix sparse top-k ordering and prefill tiles
+0202b1b642a9844c0b87cfacdbc010ca67a4f830	2026-10-22	feat:[PAE-16262][Kimi-K3-FP4][PD] support Kimi-K3-FP4 w4a16 fused moe and deepep moe
+070d4a2c7e2a8a38595cf074c425394c56f3fd32	2026-10-22	feat: [PAE-16625][dsv41] Base: add the DSV4IndexCacheKind abstraction
+15342dd173ec9a0d66708b7ccd35208a176aacf5	2026-10-22	Revert "adapt minimax to sglang 0.5.19"
+231ec4d64e66864a9d471e4edf04250a2bead2a1	2026-10-22	[fix]  optimize FP8 quant col-major scale layout - load per-token FP8 cast from mcoplib.sgl_kernel AOT operators - separate AOT and group-quant capability checks so column-major scales select AOT while unsupported cases fall back to the JIT kernel - allocate fused SiLU per-group quantization scales directly in column-major layout and pass trans_scale=True, removing the extra elementwise transpose copy
+2399a46ca8e130eae22b96b5642f14dc599bc6c8	2026-10-22	feat: [PAE-16414][dsv4][hisparse][sglang-#44684] support hisparse with dspark
+275ac23531e688a704210b20d2317416244e4782	2026-10-22	Merge "Revert "adapt minimax to sglang 0.5.19"" into sglang-0.5.19_rel3.10.0
+3034ae1d7763b80612a32d8bda7feaee3ff05c50	2026-10-22	feat: [PAE-16625][dsv41] Base: infer default index cache dtype from model quantization
+6515d1222be7677fbd694d114b5eb883e6b88529	2026-10-22	Merge "fix: correct MiniMax adaptation" into mx/dev-0.5.19
+6cd70efbd2f15181af53a4d442fb30b170d869e4	2026-10-22	Merge changes I0f7b172a,Ic4edddef,Ic719c0fc,Icd1f949e into mx/dev-0.5.19
+7b1896ca32ccf1ecde5221daefe4ce0c47d23f25	2026-10-22	Revert "Revert "adapt minimax to sglang 0.5.19""
+7f5c2a5ff7327c99bd439328d7eafd5329faa5e8	2026-10-22	Merge "fix: defer KDA backend imports until needed" into mx/dev-0.5.19
+8e25faaa1416254759d41a473d6be74065a2eaad	2026-10-22	Merge "Revert "Revert "adapt minimax to sglang 0.5.19""" into sglang-0.5.19_rel3.10.0
+b485a514bacaaac7964cbda6cc6c5ea892c06bb2	2026-10-22	Merge changes I9983d72d,I560313d5,Ied9a4994,I45178f88,I53e6030c, ... into mx/dev-0.5.19
+b4ea9e3a7e034123e873eb000ab4771fec69ac9e	2026-10-22	feat: [PAE-16128][dsv41] Base: add the DSV4IndexCacheKind abstraction
+b6558f2f7fa9ca8e71e4aee9153964581f802159	2026-10-22	fix: correct MiniMax adaptation
+bb92b60b7b9c7b6fa7be0ddfdcd96cf4c6761aec	2026-10-22	fix: [PAE-16165][Kimi K3 W4A8 INT8] forward filter_expert to W4A8 GEMM
+bbc37eb117096a5d59d9738d62a91c8f2112ee7a	2026-10-22	feat: [PAE-16128][dsv41][W4A8] Indexer: make DeepGEMM decode/prefill data structs kind-aware
+c69d3789f029f744d46c7481bf01861889e8fb2b	2026-10-22	fix: correct MiniMax adaptation
+d8ba229a360aa9912c4438272c8612c7c538df4d	2026-10-22	[fix]  optimize FP8 quant col-major scale layout - load per-token FP8 cast from mcoplib.sgl_kernel AOT operators - separate AOT and group-quant capability checks so column-major scales select AOT while unsupported cases fall back to the JIT kernel - allocate fused SiLU per-group quantization scales directly in column-major layout and pass trans_scale=True, removing the extra elementwise transpose copy
+dbdbaa096c9e588cdadd92b5f3a483e765b8f57f	2026-10-22	fix: [PAE-16165][Kimi K3 W4A8 INT8] forward filter_expert to W4A8 GEMM
+de7ee07a2db46da592a8cf171dd16fa606316d60	2026-10-22	Merge "perf(moe): [Qwen3.8-2.4T] fuse act+FP8 quant in triton MoE runner" into mx/dev-0.5.19
+f934fb4033355a536477b21ddaad73b4c5f8bb42	2026-10-22	feat: [PAE-16128][dsv41] Base: infer default index cache dtype from model quantization
+122a93dcc765c427b9cb44dc39086906648ec144	2026-10-21	feat: MC3-15717 Support separation of swa_k_cache and extra_k_cache for flash_mla_sparse_fwd
+21b326b3d748412389789953bb65a28ee42779b3	2026-10-21	Revert "adapt minimax to sglang 0.5.19"
+323ed23b91b37f4e111cafefd47d635fee256585	2026-10-21	fix:[PR-31926] isolate Mooncake SSD per rank
+35fcd322025d80cc345c02a9d3fab8113f73e299	2026-10-21	fix: MC3-15961 fix minimax dp attention error
+3ac2a119411cc5ae11eaa725f0b13533d098efca	2026-10-21	adapt minimax to sglang 0.5.19
+48a2d8085541e9355ee5cbd7d5681e0ae953371c	2026-10-21	Merge "fix: MC3-15961 fix minimax dp attention error" into mx/dev-0.5.19
+526db5acff1101e101923468d3744bf42e93703e	2026-10-21	feat: add opt-in BF16 logits gather for MACA decode
+689f652308eeaa2abe903c3c1e7613cbe678e2fd	2026-10-21	perf(moe): [Qwen3.8-2.4T] fuse act+FP8 quant in triton MoE runner
+86dcbb2f4c20bfe087e15a204449abd3517a2bde	2026-10-21	fix: MC3-15961 fix minimax dp attention error
+946ecdcd066ca83d25b5581962227170a0b49287	2026-10-21	fix: defer optional C500 kernel dependencies until enabled
+a25058c48b9a295232c3e60bdd346ba2ac065389	2026-10-21	feat: MC3-15717 Support separation of swa_k_cache and extra_k_cache for flash_mla_sparse_fwd
+a738bf686ee63ab026db246153db6399d9c1f877	2026-10-21	fix: defer optional C500 kernel dependencies until enabled
+b685f684d75792cc6261d3db51f4ff14ac27201d	2026-10-21	feat: MC3-15717 Support separation of swa_k_cache and extra_k_cache for flash_mla_sparse_fwd
+b791520e400c6fe8b7a8da82d070dd3e794b1056	2026-10-21	adapt minimax to sglang 0.5.19
+c2ea83a2a43887833eb0d90e2b9ed8558cba01cf	2026-10-21	Revert "feat: [PAE-16129][dsv41] support engram. workaround scheme. revert it after MC3-14953 solved"
+c6ba44f85a768c05ffa03a9198663f86c310524b	2026-10-21	adapt minimax to sglang 0.5.19
+d4c900fdc1062d3741ec6187b4849f0f96610a85	2026-10-21	Revert "adapt minimax to sglang 0.5.19"
+ed8c25ac1be4b486d76b2ec7ff1e3086135a4071	2026-10-21	perf(moe): [Qwen3.8-2.4T] fuse act+FP8 quant in triton MoE runner
+f4d38e7bcc8cbd0eb45a9723318b665d44949245	2026-10-21	feat: add opt-in BF16 logits gather for MACA decode
+04315770abee8d5b662a6c8d7d06cf3a25726e68	2026-10-20	feat: avoid eager FlashInfer prefill plan metadata readbacks
+0cda99eb137a02411c506bf63026a75a0ae8a3f9	2026-10-20	fix: restore inline FlashInfer GDN prefill QK normalization on MACA
+0e9821a43e731a5656b75de2e3daefc9de9b21bc	2026-10-20	feat:[minimax-h3] support minmax-h3
+132469249695c76eae8b58c2ce2a2aa9c673ff3a	2026-10-20	feat:[PAE-16343][Kimi-k2.5][PD] support kimi k2.5 fp4-W4A16 deepep
+14a908feecfe84e041e9f35a970f5a21d22f7cd5	2026-10-20	fix: pass FA2 split-KV options in fast decode plan
+293fd62730bf4f15dc104362e1edcc3f19792293	2026-10-20	fix: defer KDA backend imports until needed
+29520f3ac5625df1f392222b41b14744ce98ee68	2026-10-20	feat: add opt-in external FLA GDN adapters for MACA
+2a5ba0a6f8099a46a81d09034eb6ea60ef84b62d	2026-10-20	[perf] radix cache offset traversal
+2f8a17dfd8c6cb59f8d28f4e9ae6bd9c13c63580	2026-10-20	fix: skip gated layernorm device context during compilation
+30a632ca936098509bd558d66d46c8cc124a03b6	2026-10-20	fix: restore indexed FlashInfer GDN state pool on MACA
+35bd8be551f71978c6328e30a6bd5b205627ade5	2026-10-20	feat: avoid eager FlashInfer prefill plan metadata readbacks
+404f2a4858d1489cd1443fdb8dd2ccd10b1061ae	2026-10-20	Merge "feat:[PAE-16266][dsv4-flash-w8a8]support dspark c128 online compressor" into mx/dev-0.5.21
+4861061f5e0ba30644f83ee6324ad63bfb76797b	2026-10-20	fix: import functional padding in FlashAttention prefill
+53c4dd521de8dfcce0ba8c94243dff2adfd288c5	2026-10-20	feat:[PAE-16266][dsv4-flash-w8a8]support dspark c128 online compressor
+54b44dcad062311e5df90f1d5fd5eedec3c6be07	2026-10-20	 [feat][PAE-15830] GLM52 int8 kvcache support
+59da800390ed15b3f3a8b32d088566cd9832149e	2026-10-20	feat: support opt-in fused inplace QK norm and RoPE for Qwen3
+6f5fa197f5e95c8c61ffb8f0feda6964a8d8d49c	2026-10-20	fix: [PAE-16192] allow fake backend for DSpark PD validation
+73c1215a923a50af5f0008d83422371ea4bc0880	2026-10-20	feat: add a switch to disable Qwen3.5 fused QK norm and RoPE
+75ce44fc7068401e213a5353088822b02e2e3c20	2026-10-20	feat: support opt-in fused inplace QK norm and RoPE for Qwen3
+85f90d0f1fcb7934956f54df02d8f3936bbbc64e	2026-10-20	fix: [PAE-16192] preserve Engram DP metadata in CUDA graphs
+8faa37ce9e20f5fd471315e01b0144e577fe191a	2026-10-20	feat: [PAE-16192] support DSpark PD decode DP attention
+ad9da05cb5cb04ee8713714b06ff758d690f4567	2026-10-20	feat: add opt-in external FLA GDN adapters for MACA
+ae15ddf1374f1fe7cdfda8e32ac887672f1f0e75	2026-10-20	feat: add a switch to disable Qwen3.5 fused QK norm and RoPE
+c164b68519c3edaae5932c9a1c646955389c6960	2026-10-20	fix: defer KDA backend imports until needed
+c6d6bbd4634d5446e0dc368f9cb2ef88059211d6	2026-10-20	fix: skip gated layernorm device context during compilation
+c7a999a0fd48b11a65a124a0e327544de0b12308	2026-10-20	feat: [PAE-16192] support redundant experts for DSpark drafts
+cd25d110fb508981d4b6ac2151fc2b8a36260cf2	2026-10-20	fix: [PAE-16192] align Engram CUDA graph buckets across DP ranks
+cd4a1904e272ab89c16da6fabd25043b8f69d622	2026-10-20	fix: restore indexed FlashInfer GDN state pool on MACA
+d57dca3e09f980b31d5d4cd55685780d247a3763	2026-10-20	opt:[PAE-16266][dsv4-flash-w8a8]optimize FlashMLA Triton kernel performance
+e61a0e8663246d56a8e145ba3a3d6d71179b362a	2026-10-20	fix: restore inline FlashInfer GDN prefill QK normalization on MACA
+e65e6f61be8ef709925622d052ab5b55c530304e	2026-10-20	fix: import functional padding in FlashAttention prefill
+fc9d5f6b03e0abb45ec2f448bf6bbfeeb277d216	2026-10-20	fix: pass FA2 split-KV options in fast decode plan
+06b214d85b5fcb32f4b24c6c9ec9354e96fdf8a5	2026-10-19	fix: [PAE-16556] [pp] preserve scattered attention proxy layout
+08d4dd51f82bf76ca65786c09732a4519cc0bebd	2026-10-19	fix:[PR-40913] declare DSA indexer host pools
+0c045c452ecb9d212c88f0fea1664217092e6aca	2026-10-19	[DSV4.1][FIX] DP-attention idle/padded crashes in engram hasher and low-ratio compress #40424. pick from community
+1b8c0e9f1cb6cc413a6db6cf876f1c421d8efec5	2026-10-19	fix:[PR-40915] add indexer to hybrid HiCache
+1c299bc4a700e0e1f63046faeeff9abb884de4fd	2026-10-19	feat: [PAE-16556] [deepseek] control model loading workers
+1fdc1832d6eac4c361fdfc2534a18ecc2a242e96	2026-10-19	feat: [PAE-15995] [flashmla] share MACA dense FP8 KV-cache dispatch through sgl-kernel
+2117595241685f1c96a53c101eb4c6ac22cb4f58	2026-10-19	feat:PAE-16109 [Kimi-K3] Support DCP
+25a8e9cde458fa9390aa05f27344c6d12459469a	2026-10-19	fix:[PR-40913] declare DSA indexer host pools
+25e15f90d13f084e3a824c70dc2f6f67c374ab02	2026-10-19	Merge "feat: [PAE-16123] [runtime] use single stream for KV writes" into mx/dev-0.5.21
+2b7e255cf4b66cf8bfa83b40c679f1bada25e410	2026-10-19	fix: [PAE-16556] [runtime] serialize fallback KV cache writes
+32585e520d32c6d4fd67a4cb08a9f95ce2649c58	2026-10-19	Merge "feat: [PAE-16123] [server][benchmark] extend healthcheck timeout and expose P50 TTFT" into mx/dev-0.5.21
+37184428ee342818a12619db0be49756a65ba922	2026-10-19	Merge "[fix] allow DeepEP hooks to remove themselves" into sglang-0.5.19_rel3.10.0
+3824359c3a22c5d8cd81c0168867d4fa5ce2feb5	2026-10-19	fix: [PAE-16556] [runtime] serialize fallback KV cache writes
+3dd4d84bca6e63e06eb9a84395199f9fb33c7491	2026-10-19	fix: [PAE-16556] [qwen3.5] increase FlashInfer workspace
+3f48f0484993a3aef9c099bad4c1e868b0de3aa8	2026-10-19	Merge "feat: [PAE-16123] [pp] preserve scattered attention proxy layout" into mx/dev-0.5.21
+41e29a85bc6ddec2f2ac5eb554754cf02706e36e	2026-10-19	Merge "opt:[PAE-16124][refine_fusedmoe][PD] refine fused moe" into mx/dev-0.5.21
+468779e8f8dc1e35a6ad6d38ab122e18ff8d7737	2026-10-19	feat: [PAE-16129][dsv41] support engram. workaround scheme. revert it after MC3-14953 solved
+47b9c1773ef91d971724c276c02c13b9238f87e3	2026-10-19	fix:[PAE-16343][Base][PD] forward_normal_dual_stream  acc err, so Comment out the relevant code.
+4e066e8e7e5ca1fde2ee24abb2b34dfd32a5965d	2026-10-19	Merge "fix: [diffusion][Hunyuan]TP accuracy" into mx/dev-0.5.21
+58dbd232287fd9aadfdedc185c01c0a11d6fac48	2026-10-19	Merge "feat: [PAE-16123] [qwen3.5] increase FlashInfer workspace" into mx/dev-0.5.21
+5a413b73651873db711c533218e4a77a749d9fe1	2026-10-19	feat: [PAE-15995] [flashmla] share MACA dense FP8 KV-cache dispatch through sgl-kernel
+5c943834b3979910fafd6997ea91e21b52307050	2026-10-19	Revert "feat: [CCPM-9745][PAE-15577][glm5.3-flash] 1.support w8a8. 2. dsa index cache support int8"
+5eeaf77992125158d00a1035d609798d8ae5fb8c	2026-10-19	Merge "feat: [PAE-16123] [deepseek] control model loading workers" into mx/dev-0.5.21
+608509ae0e1da3777176ee672e69c7729c57490d	2026-10-19	feat: [PAE-16556] [deepseek] control model loading workers
+6182be2ffee0a483e3f4d1aa9bf6746247299d15	2026-10-19	feat:[PAE-16343][Kimi-k2.5][PD] support kimi k2.5/6/7 fused moe and eagle3
+651ae6257ae4ba96b66db9fc5154fdbec0417fcb	2026-10-19	feat: [PAE-16261][Kimi K3 W4A8 INT4][Decode] Support Kimi K3 W4A8 decode deepep+deepgemm+low_latency
+686c5674c4284739694c75303cd320cb6a7a8a5d	2026-10-19	feat:PAE-16109 [Kimi-K3] Support DCP
+693dd6dc0a813c736ec0ea7ac080651e77144d2b	2026-10-19	feat: [PAE-16124][base]support hicache
+785c19ce5121beff429605a7e324c3d354aa30d5	2026-10-19	feat: [PAE-16124][base]Enable shared experts multi-stream via export SGLANG_ENABLE_SHARED_EXPERTS_MULTI_STREAM=1
+79c26bc0ccf9f483772dfe3fcba7b824514bd012	2026-10-19	fix:[PR-40915] add indexer to hybrid HiCache
+7de1a1fd10cbe12042e5a4ceb966ff99e061ef22	2026-10-19	Merge "[opt] migrate GLM FP8 RMSNorm and Indexer paths" into mx/dev-0.5.19
+8376acd606d148edf74bba87cc3064f6b505ebea	2026-10-19	feat: [PAE-15995][base] support flash_mla fp8 kv-cache through sgl-kernel. sgl-kernel need reinstall first.
+88a6ffabd1a4f5d20239860de30f3ee3fa26c313	2026-10-19	Merge "feat:[PAE-16343][Kimi-k2.5][PD] support kimi k2.5/6/7 fused moe and eagle3" into mx/dev-0.5.21
+958a391b5bd8c40e83b1cbe4f01cb8715f1dab7b	2026-10-19	Merge "feat:[diffusion] support diffusion" into mx/dev-0.5.21
+9b2641917eaf4d72281fb5ceb64bcc30bb5430de	2026-10-19	feat: [PAE-16129][dsv41] support fp8 gemm block[32,32] with deep_gemm backend path.
+9fb587357df42a2a6f0bfed0e17476ee7d9f564c	2026-10-19	feat: [PAE-16108][Kimi-K3 W4A8][C500/C600] Support INT8 KV cache with FlashMLA
+a86e212cb19ca3e7d51e0d6bf40a973ed4b94393	2026-10-19	Merge "fix: [PAE-16273] [minimax-m3] handle legacy DeepGEMM metadata API" into mx/dev-0.5.21
+aeca80930cba15bfc4c3da40d41cbf9b426c2a69	2026-10-19	feat: align MACA dependencies and 0.5.21 version metadata
+b49781170f312698508d0af846f785cc7de99a47	2026-10-19	opt: optimize per-token INT8 quantization with multi-row processing
+b5b92dec80320b83e526537de7051e57b3071e32	2026-10-19	Merge "feat: [PAE-16261][Kimi-K3 W4A8 INT8] Support Kimi-K3 W4A8 INT8" into mx/dev-0.5.21
+b7383f21dd15def1144bb4296f8944b54c445687	2026-10-19	Merge "Revert "feat: [CCPM-9745][PAE-15577][glm5.3-flash] 1.support w8a8. 2. dsa index cache support int8"" into mx/dev-0.5.21
+c593105006e5f88f7fb450ae4a08c4d204cfe31e	2026-10-19	Merge "feat: [CCPM-9745][PAE-15577][glm5.3-flash] 1.support w8a8. 2. dsa index cache support int8" into mx/dev-0.5.21
+c5ea4d4e7b9ee6f0ad59572642eb9ca80dad6af6	2026-10-19	feat: [PAE-16556] [server] extend worker health timeout and report P50 TTFT
+cad3c1b0fe6fcdb039412c96975b2d3feedb7abf	2026-10-19	Merge "feat:[PAE-16266][dsv4-flash-w8a8]support int8 kvcache" into mx/dev-0.5.21
+d3f50a841d823d667b6152082e0e8ddc31648923	2026-10-19	fix: [PAE-16556] [pp] preserve scattered attention proxy layout
+e08a71e1e7ab2e8b36ff624a7bd9b0e4000cad60	2026-10-19	fix: [PAE-16556] [qwen3.5] increase FlashInfer workspace
+e9b7edbca8ddb9e82208793b0094056a470e76fa	2026-10-19	feat: [PAE-16556] [server] extend worker health timeout and report P50 TTFT
+ec5035770fd761b1d39cac4bb07f13172dc7134e	2026-10-19	Merge "feat:[PAE-16266][dsv4-flash-w8a8]support dsv4 deepep LL" into mx/dev-0.5.21
+f0841143d07778f4b5f43f906a4bd41b504ce885	2026-10-19	feat: [PAE-16129][dsv41] support native (fp8+fp4) dsv41 in C600U
+f5d18c351c35619acf80ef5066fff67f2868cf82	2026-10-19	feat: [PAE-16108][Kimi-K3 W4A8][C500/C600] Support INT8 KV cache with FlashMLA
+f8945b18d543652c1ae83f9b91a62f951e0f10cd	2026-10-19	Merge "[fix] allow DeepEP hooks to remove themselves" into mx/dev-0.5.19
+595cd1b407c52f0ddfa8f40593842444b2cbb085	2026-10-18	dsa: request-shared dedup dequant for tilelang decode/verify (UNIQUE_SLOTS)
+83899a6e76ed18ef97c917e39841ee7f593fd443	2026-10-18	dsa: request-shared dedup dequant for tilelang decode/verify (UNIQUE_SLOTS)
+068e1903d9554c54b45b812043ed98ea2d0625e4	2026-10-17	fix: MC3-15878 PP prefill: ordered immutable bootstrap decisions with exactly-once apply (#34569)
+6ddf478dc90e3260c119a8208e456d7db24a52a5	2026-10-17	fix: MC3-15878 PP prefill: ordered immutable bootstrap decisions with exactly-once apply (#34569)
+d78000dc272d5cf70d45c9fe578d02244aa666b4	2026-10-17	feat: [HICACHE] set selective backup threshold
+f1e4e8ba92347d37ccd8c01939d9f88e1ab7b6ae	2026-10-17	fix: Add an environment variable to control whether HiCache uses PyTorch pinned memory allocation
+0a8c95c0e4eba5b10ddc4ee686ac5b2c52096f74	2026-10-16	feat: [PAE-16269] [deepseek-v4] support DP attention and idle batches
+0c3039cdfe459bdd9b5e1fe76d657ad4d2df6f66	2026-10-16	Merge "feat:[PAE-16269][dsv4] support dp-attention and dp idle-batch     1.enable-dp-attention proc     2.dp idle_batch proc" into mx/dev-0.5.21
+0d1c7459b5d842c43f7d4bcf3f41ead61a22c122	2026-10-16	fix:[Qwen3.8-2.4T] fp4 presision issue caused by fp4 scale and cudagraph replay
+15bd56c8ef265eb43c401eece5cb234a34c07fd1	2026-10-16	fix:PAE-16305 use hicache same as cuda, use alloc_with_host_register
+1d6c0451fb36e5238367cc78fc0709ba7ba968c8	2026-10-16	feat: [PD] Fix decode-side release crashes and allow decode radix cache with speculative decoding
+1f3eae47e2dc73c048ad5f11295f5c13285e3aac	2026-10-16	feat: [PAE-16269] [moe] support MACA FP8 fused expert GEMM
+20bdafc5cb7c27e7977f90398e95d447182495fb	2026-10-16	[PD] Handle abort requests in PP mode (#32797)
+24d3ff8025877c36dbf4afbf948d315d902de041	2026-10-16	Merge "fix:[Qwen3.8-2.4T] fp4 presision issue caused by fp4 scale and cudagraph replay" into mx/dev-0.5.19
+2509433431d0298866108fad3f73114718f9d0c1	2026-10-16	feat: [PAE-16128][dsv41][W4A8] Indexer: Add compatibility code for int8 indexer
+25b68cff1cdefc39726b2fb027e1f5fcd1fd0482	2026-10-16	feat: [PD] Fix decode-side release crashes and allow decode radix cache with speculative decoding
+2e475e9a78a81977fa54e3d7b44a124eaf93346c	2026-10-16	feat: [PAE-16269] [moe] support MACA FP8 fused expert GEMM
+2fa09219cbe34210e4c80a9dda415b67cc2a15fe	2026-10-16	fix: [diffusion][Hunyuan]TP accuracy
+327f6cba732439f7974c19896a3044490d85df78	2026-10-16	[fix] allow DeepEP hooks to remove themselves
+34019645ee40474f9395d48188b69d879488a7e2	2026-10-16	[opt] migrate GLM FP8 RMSNorm and Indexer paths
+402c4fcccf3bcf8ce8edf7b30a9c6efafbe095b8	2026-10-16	fix:[Qwen3.8-2.4T] fp4 presision issue caused by fp4 scale and cudagraph replay
+5e0eb0d93452f14bc2e1c7db1237268d80c0ea11	2026-10-16	feat: [PAE-16128][dsv41] Base: default the v41 indexer to the DeepGEMM backend on MACA
+5f50eb626590cb3ac17bb3bbd373cb6d01acd7f5	2026-10-16	fix: [PAE-16273] [minimax-m3] handle legacy DeepGEMM metadata API
+5fc6aac125072bc4f34c996ab22a946938fe88ff	2026-10-16	Merge "[feat][PAE-15831] dsv4 int8 kvcache" into sglang-0.5.14_rel3.8.2-550-jd
+6309d4e8afb847df6a4a948a42efd2aa629c3229	2026-10-16	Merge "[feat] add absolute force-chunk ceiling for DSA MQA logits" into sglang-0.5.14_rel3.8.4
+6d4b8ae2d9535ebca44cda082522bdcf5d37e39d	2026-10-16	fix:PAE-16305 use hicache same as cuda, use alloc_with_host_register
+6f8ad9506b03c1014433be6abcfa92e3059bc4d3	2026-10-16	Merge "[fix] handle optional MACA activation imports" into mx/dev-0.5.19
+729855ad3047f2fee163b46d27c83cd681c7e218	2026-10-16	Merge "[opt] migrate GLM FP8 Indexer logits backend" into mx/dev-0.5.19
+7bc24d20349824d67a8bbc90c6bce7e8107ba512	2026-10-16	[PD] Handle abort requests in PP mode (#32797)
+88f73dfc3a40d4ace86d27c034f81830fd3e064a	2026-10-16	feat: [PAE-16128][dsv41][W4A8] Indexer: route v41 full_topk/dense_indexer scoring and logits through the int8 kind
+891ab840773b9970c218b7c0711aaf7239cf8b7b	2026-10-16	Merge "[feat][PAE-15830] GLM52 int8 kvcache" into sglang-0.5.14_rel3.8.2-550-jd
+910943f583a2eb2c47079ba8d680b5e3dd785567	2026-10-16	feat: [PAE-16625][dsv41] Base: default the v41 indexer to the DeepGEMM backend on MACA
+9f1f73fb35212014fb9b322d2e0b266f04e72c3e	2026-10-16	Merge "[feat] chunk DSV4 indexer MQA logits by query rows under a free-memory budget" into sglang-0.5.14_rel3.8.2-550-jd
+b6ca857b666ccd84bc07e38a7dcb521e2d0b4565	2026-10-16	[fix] allow DeepEP hooks to remove themselves
+b8cef2b02505e7d61bfd80a2b50d679fa23d04ae	2026-10-16	feat:[PAE-16266][dsv4-flash-w8a8]support int8 kvcache
+c1b4188ceb199b744ee0787e88690b74d6f367c7	2026-10-16	opt:[PAE-16124][refine_fusedmoe][PD] refine fused moe
+c2e7a1743a59bdb5a7f061c82820a2ff93471e63	2026-10-16	[opt] migrate GLM FP8 RMSNorm and Indexer paths
+e24b13566173ad307bfbb6b79f00ba5022ea3154	2026-10-16	fix:PAE-16305 use hicache same as cuda, use alloc_with_host_register
+e8fa2a97077a5ee740aaeee47e94d9c5679e44c3	2026-10-16	Merge "feat:[PAE-16269][dsv4] support dsv4-fp8-w8a8 fused_moe impl" into mx/dev-0.5.21
+f462f0cfa5b120f12eaceca9c230b8fd26bea971	2026-10-16	feat: [PAE-16269] [deepseek-v4] support DP attention and idle batches
+01d389f35d611401493d2c19d52bc45c09c40a88	2026-10-15	Merge "[feat] chunk DSV4 indexer MQA logits by query rows under a free-memory budget" into sglang-0.5.14_rel3.8.4
+0d25a2f53315b4dc65f0b5708116dc7d71c849c5	2026-10-15	fix(dflash): keep DFLASH draft in checkpoint dtype instead of inheriting target quantization
+1c07de1d2199e3cbc9edd41544b80a356409fb64	2026-10-15	feat: [PAE-16273] [minimax-m3] support MiniMax-M3 W8A8 on MACA
+1f656bd2008f1f8b57a2ca6c35bc83ae858ad5b3	2026-10-15	feat:[PAE-16266][dsv4-flash-w8a8]support dsv4 deepep LL
+3059244cbfac013878fbc090bab1296cfaad402e	2026-10-15	fix(spec): propagate expert_distribution_metrics through eagle verify output (NFS hotfix parity)
+3713ed7653e12441306d257e81a00eb77c37baf6	2026-10-15	fix(spec): propagate expert_distribution_metrics through eagle verify output (NFS hotfix parity)
+401784c28dab7e807a4c804bcbce06407f597aad	2026-10-15	feat: [PAE-16261][Kimi-K3 W4A8 INT8] Support Kimi-K3 W4A8 INT8
+5a6ca3e6c6eb8be62b9403576b46547c7135a73f	2026-10-15	Merge "[feat] support MX_SGLANG_OPT_MQA_CHUNK" into sglang-0.5.14_rel3.8.4
+7abcc09116cbd351381679c38b7030adeb4be4ca	2026-10-15	[feat] chunk DSV4 indexer MQA logits by query rows under a free-memory budget
+8aaa90cd246c993b75ce93fe9881237e9cd78939	2026-10-15	perf(kda): integrate 6 optimized Triton kernels from C500_triton_kernels_opt
+90830250c6028e8682177198278e77b75cf6d28f	2026-10-15	[feat] chunk DSV4 indexer MQA logits by query rows under a free-memory budget
+ad56f302a15d9d4b63f5ff618363d04f50e2a464	2026-10-15	fix(dflash): keep DFLASH draft in checkpoint dtype instead of inheriting target quantization
+bc1d6b80235272a93bd44db0da509ab783adfa87	2026-10-15	[feat] add absolute force-chunk ceiling for DSA MQA logits
+c5669777e08029144270dbc767a102961ba78d12	2026-10-15	perf(kda): integrate 6 optimized Triton kernels from C500_triton_kernels_opt
+0cd6755d7b9054fca857b213e87a25476886c281	2026-10-14	Merge "feat:[PAE-16112][MiniMax-2.7w8a8/fp8][PD]use parallel runtime context for MiniMax M2 lm_head" into mx/dev-0.5.19
+0f54203fd9b0e55310cf3af95ed0213f27c18c4b	2026-10-14	Merge "perf(dsa): selective FP8 KV dequant for ragged prefill without host sync" into sglang-0.5.19_rel3.10.0
+1de568f8bc67c77c412fec46ac151a6eb1ba73c7	2026-10-14	Merge "build: upgrade transformers==5.16.1, tokenizer>=0.23.1,<0.24" into mx/dev-0.5.19
+1e2af17b4a8da77b471f8e883d40f731a2ff18f4	2026-10-14	feat: [PAE-16123] [deepseek] control model loading workers
+22d2d2ff824f57bb036bdf1e933911de1b80d2c4	2026-10-14	[feat] support MX_SGLANG_OPT_MQA_CHUNK
+22d514304c169ea7068c3ef7debea442eae03719	2026-10-14	Merge "feat(dsa): dequant FP8 KV for TileLang decode/verify on non-native-FP8 platforms" into mx/dev-0.5.19
+27537203abbd5eb6989046bf569de1937e0d3495	2026-10-14	[feat] support MX_SGLANG_OPT_MQA_CHUNK
+2b37b2b0d890c12c770ca3ef26665d2ffd62218c	2026-10-14	Merge "fix(dsa): support NoPE MLA (528-byte rows) in FP8 KV quant/dequant kernels" into sglang-0.5.19_rel3.10.0
+2c15e3c440564afb0f55af2ac65177424ef673c5	2026-10-14	Merge "feat(kda): allow GLM5Next (KDA) in the ReplaySSM spec-verify allowlist" into mx/dev-0.5.19
+56595655eb591745fc648fa3914e22121da4183b	2026-10-14	Merge "fix(cp): make DSA prefill CP work with MTP on PD-unified servers" into mx/dev-0.5.19
+59b08c209b8b530aa10e0e3e6715aaec8a36785b	2026-10-14	Merge branch 'mx/master-0.5.19' into sglang-0.5.19_rel3.10.0
+713a550dd0e372913205303b3c5f8da8784dc568	2026-10-14	Merge "feat: [PAE-15865] Support DS-V4-FLASH-DSPARK-W48A8 for C5xx & C600 0519" into mx/dev-0.5.19
+8378bf3a4d522749f8e49211e4d14d269190aade	2026-10-14	feat: [PAE-16123] [pp] preserve scattered attention proxy layout
+9851f8611c9ca6473977abec07384deb854152d2	2026-10-14	Merge "fix(cp): make DSA prefill CP work with MTP on PD-unified servers" into sglang-0.5.19_rel3.10.0
+98b1894b7b7673f4d65e47ba4bbf147434acdc9e	2026-10-14	[feat][sched] add token-threshold prefill delay and keep TP ranks in sync
+9bb9049094bafc7abb2150c3a98fd63bc5f146e6	2026-10-14	[feat][sched] add token-threshold prefill delay and keep TP ranks in sync
+a6963f6fc0a5e8bc40481f2db931e19ea8946148	2026-10-14	feat: [PAE-16123] [qwen3.5] increase FlashInfer workspace
+ae0d132fd31b5cbcaa562ed033030c21b203617f	2026-10-14	Merge "perf(dsa): selective FP8 KV dequant for ragged prefill without host sync" into mx/dev-0.5.19
+b2c2ead61f373fefcdb9103d3abf127155980e7e	2026-10-14	Merge "feat(dsa): dequant FP8 KV for TileLang decode/verify on non-native-FP8 platforms" into sglang-0.5.19_rel3.10.0
+d18840d51cadb5fc11d09b66518248a636dec817	2026-10-14	Merge "feat: [PAE-16108][Kimi-K3 W4A8][C500/C600] Support INT8 KV cache with Triton" into mx/dev-0.5.19
+d23732bed894326c62cdab1a1972c3b88b9292d4	2026-10-14	feat: [PAE-16123] [runtime] use single stream for KV writes
+e6b4716e94a2cfba0f777e10e4ade70c89a68532	2026-10-14	feat: [PAE-16123] [server][benchmark] extend healthcheck timeout and expose P50 TTFT
+f21d59bdf56314553af9a9c7e81fec19b727b5ff	2026-10-14	Merge "fix(dsa): support NoPE MLA (528-byte rows) in FP8 KV quant/dequant kernels" into mx/dev-0.5.19
+14c27aae643152d9a180b7ebe35a02bf1ab68637	2026-10-13	feat: support dpsark pp + pcp
+1676e03f3064751607b33fc4a3a71891d3a4978c	2026-10-13	feat:[PR-33865] [DSV4] support DSPARK prefill CP
+255852a08e2608211907570569f843f7165f0a6e	2026-10-13	feat:[PAE-16112][MiniMax-2.7w8a8/fp8][PD]use parallel runtime context for MiniMax M2 lm_head
+2a3306e16131fb04044c8c5b7b4b93a0a22ecf29	2026-10-13	Merge "fix(pd): keep radix cache on DSA prefill-CP PD prefill workers" into mx/dev-0.5.19
+3ca466e06116ade34e98525dc7703923038517f6	2026-10-13	feat(kda): allow GLM5Next (KDA) in the ReplaySSM spec-verify allowlist
+4d259162880c25d0c0c8a1d7a969bdde268e45d3	2026-10-13	feat: [PAE-16108][Kimi-K3 W4A8][C500/C600] Support INT8 KV cache with Triton
+50afb871b4417acfef624aa59987198c6291343c	2026-10-13	adapt minimax for v0.5.19
+69454ea9700a2c3e9f05fcca9c3010c509841186	2026-10-13	Merge "fix(pd): keep radix cache on DSA prefill-CP PD prefill workers" into sglang-0.5.19_rel3.10.0
+6a06db856b348bbf433d652a86a835cdf8d7d671	2026-10-13	feat(kda): allow GLM5Next (KDA) in the ReplaySSM spec-verify allowlist
+7498aab795e6948a7463363a3c18068730be1170	2026-10-13	feat: [Qwen3.6-27B] extend fused QKVZ+BA decode projection to TP4 and bs256
+81dda7b90a1b45a918bbfb5c2b9dc7d89252ec8d	2026-10-13	feat:[PR-33865] [DSV4] support DSPARK prefill CP
+86933df9714427249fc5002342fd93b4b32ce7ba	2026-10-13	feat: [Qwen3.6-27B] extend fused QKVZ+BA decode projection to TP4 and bs256
+95ab2bea69a3673d0c270fe0a427083a078a1fc0	2026-10-13	fix(dsa): support NoPE MLA (528-byte rows) in FP8 KV quant/dequant kernels
+9a5d8b34bca86bb4c06cb86b481c886ee910cd0b	2026-10-13	feat(dsa): [GLM][PD] 支持 DSA 模型 FP8 KV Cache 存储
+9e486196879b967c8d1c1015042fc227482b6440	2026-10-13	feat(dsa): dequant FP8 KV for TileLang decode/verify on non-native-FP8 platforms
+9e911de5e09d62b0cdc6b62f8c2f0e538ae62e2a	2026-10-13	perf(dsa): selective FP8 KV dequant for ragged prefill without host sync
+a11ecf70ed8f7c48e7c0a6bc51a729f49b5f5fda	2026-10-13	perf(dsa): selective FP8 KV dequant for ragged prefill without host sync
+a2190ce4d24fa51969f84b08cd7d155aa7b144a1	2026-10-13	Merge "fix(kda): make prefill projection fusion work on W8A8-Int8 and pad its N" into sglang-0.5.19_rel3.10.0
+b1a157b7469ede3ad3358f7f29213cba7385f2fa	2026-10-13	Merge "fix(kda): make prefill projection fusion work on W8A8-Int8 and pad its N" into mx/dev-0.5.19
+b4f79d9c756e0de528ff3246cef5050a14bffb95	2026-10-13	feat: [PAE-16123] select mcoplib or native sgl_kernel on MACA
+bcda7fae3fc73a1d8f946d105a6fb2f1289136e8	2026-10-13	adapt minimax for v0.5.19
+c056b1edbdab823d1673eb0992fb486c4dacf4f1	2026-10-13	feat: [PAE-16123] [W4A8] support DeepSeek-R1 W4A8 on MACA
+c71c3812a08a2c1ef26ddd517a5472583a7f54df	2026-10-13	Merge "perf(moe): fuse sum-reduce with shared add and quantize Int8 MoE input once" into mx/dev-0.5.19
+c94f0cf8650dc8d9fa86424d10ca2d3b4cd4df8b	2026-10-13	feat(dsa): dequant FP8 KV for TileLang decode/verify on non-native-FP8 platforms
+dc6f50e186b725c95b67bf7e3a1a9077d78cbeca	2026-10-13	fix(dsa): support NoPE MLA (528-byte rows) in FP8 KV quant/dequant kernels
+dcc39d462f7cc80d9fc5ec868e1ff4c0f7726fb9	2026-10-13	Merge "feat: support dpsark pp + pcp" into mx/dev-0.5.19
+de87602ad43f7f1bb67f94cf18c58ef8d7fa26ac	2026-10-13	build: upgrade transformers==5.16.1, tokenizer>=0.23.1,<0.24
+e1964d928b3737850a1e255808878b76a2991188	2026-10-13	feat: [PAE-16083][dsv41][W4A8] Engram: add inverse rotation
+e7d8434cf9f7860b634836fc73839fbbf8f30660	2026-10-13	feat(dsa): [GLM][PD] 支持 DSA 模型 FP8 KV Cache 存储
+ee78099180cb2b9558e40406797426d01a374e0b	2026-10-13	feat: [PAE-16083][dsv41][W4A8] Engram: add inverse rotation
+ff959743070a2015db4efae816e724e6b609eb73	2026-10-13	feat: support dpsark pp + pcp
+0696f1e9005c452c5ca7bee2ef5263a830285bed	2026-10-12	feat: [PAE-16123] [kernel][base] adapt AOT and JIT kernels for MACA
+0d77aa9b79cc38724d2ef615399706533d040cb3	2026-10-12	feat: support glm5 dpsark + pd + pp
+0f8866011912059c9b986bde28f82cb8777f42b5	2026-10-12	fix(kda): make prefill projection fusion work on W8A8-Int8 and pad its N
+2cfd7893fa713889198b8809b0dc11305ae3d58e	2026-10-12	fix(kda): make prefill projection fusion work on W8A8-Int8 and pad its N
+67416dc48c4afbe4ede64f848a68af16b1129761	2026-10-12	perf(moe): fuse sum-reduce with shared add and quantize Int8 MoE input once
+6f93dcc8f44790de0d94dc3b8bd38052bab73dda	2026-10-12	feat: support glm5 dpsark + pd + pp
+8b104e731bebff250435ab0fe07d99472156537c	2026-10-12	feat: [PAE-16123] [minimax] adapt MACA headers and Eagle3 capture layers
+8d8b659e1dfa035bd66cd68d4ceab05c4e8d1e69	2026-10-12	[fix][spec] resolve draft runner across V1/V2 worker layouts
+ab3ca3a6b0f3136cebcf7e178448ed42f103624c	2026-10-12	feat: [PAE-16123] [deepseek-v3] support MACA DSA and MLA index caches
+aec37ccd00e96cd31d46f744da37b1e296c2cf1b	2026-10-12	perf(moe): fuse sum-reduce with shared add and quantize Int8 MoE input once
+b657b99027dabd22a8df6c002ac2748d014659e4	2026-10-12	feat: [PAE-16123] [python][base] adapt MACA runtime, collectives and CUDA graphs
+b8ec48d3f27851bb8171a581928fe8366db1297f	2026-10-12	fix(cp): make DSA prefill CP work with MTP on PD-unified servers
+bff253fd3b2ae85e81efa5e40c30038527316247	2026-10-12	fix(cp): make DSA prefill CP work with MTP on PD-unified servers
+c06b84a9ff4769b34668adb3eea2b339a83edc72	2026-10-12	feat: [PAE-16123] [moe] support MACA quantization and MetaX expert execution
+c0f238c7324956dd24015bcfda2b5a88c016deb1	2026-10-12	fix(pd): keep radix cache on DSA prefill-CP PD prefill workers
+cd9289299987e80a678c0a59a2487a9abddd1310	2026-10-12	[fix][spec] resolve draft runner across V1/V2 worker layouts
+dd68eed11af57685f0b3b324e59adf4e2047dbc6	2026-10-12	feat: [PAE-16123] [deepseek-v4] support MACA attention, caches and DSpark
+fa55f587333cb03aa0007aacea1d40899b87a7c8	2026-10-12	fix(pd): keep radix cache on DSA prefill-CP PD prefill workers
+052dcfb5f7d968a121497b3fed82b1c563d856e8	2026-10-10	fix:MC3-15670 [deepseek-v4-flash] Honor PP consensus for bootstrap and prealloc- #31869
+0bd9eb6fc85e5e6dd286a2cb4f987ea91986276c	2026-10-10	feat:[PR-30393] [HiCache] pack draft KV for MTP
+149b1dbd9683e3370d468e904aaa8deb464dd7dc	2026-10-10	feat:[PR-40045] [DSV4] enable PP DSPARK prefill
+21f1751a151ad51b8cfd22b778fd3dc217ce706a	2026-10-10	feat:[PR-40045] [DSV4] enable PP DSPARK prefill
+36b754a05c15deb8908a83a8f59f1bb058ae6ded	2026-10-10	perf(spec): keep draft CUDA graph for new requests + draft metadata glue graph (env-controlled)
+41b80109da74395262766cba41dafe57689200ad	2026-10-10	feat:[PR-30393] [HiCache] pack draft KV for MTP
+5f64fa27dcaefea50e6510d28680992f66860442	2026-10-10	feat:[PR-30393] [HiCache] pack draft KV for MTP
+60d5bb97d6bd81663d5b6108c1e9de864538f915	2026-10-10	[fix] [MC3-14456]  adapt kimi k3 triton kernel to new triton version
+71fb24e4260e86ba63ccac417d5623fc5e5ee34d	2026-10-10	fix:MC3-15670 [deepseek-v4-flash] Honor PP consensus for bootstrap and prealloc- #31869
+85e16839306c861cb844dbd9232051ad2ee46873	2026-10-10	fix:MC3-15670 [deepseek-v4-flash] Honor PP consensus for bootstrap and prealloc- #31869
+e3b0f4beb3b94db7bf7a365fb4824f96d392391f	2026-10-10	Merge "[feat][W4A8] add online Hadamard rotation for GLM-5.3 QuaRot nextn" into sglang-0.5.14_rel3.8.4
+ecc3d2b12451f1aa126177939e259f97dd64fb82	2026-10-10	[fix] [MC3-14456]  adapt kimi k3 triton kernel to new triton version
+ed260da7f357a91746d475fc2180b84fb8f09fd4	2026-10-10	Merge "feat:[PR-30393] [HiCache] pack draft KV for MTP" into sglang-0.5.14_rel3.8.4
+f7e28e8c79b665295c9a1f8116663f7b02bb88eb	2026-10-10	Revert "feat:[PR-30393] [HiCache] pack draft KV for MTP"
+0753471dd4c97733a004ed21f081dd56438f2c74	2026-10-09	fix: correct minimax adaptation for v0.5.19
+1af852d44752c27588e64ad510f939ddffeb12fb	2026-10-09	Merge "[feat][PAE-15634] Replace NCCL declarations with nccl.h to use symmetric memory API bridge" into mx/dev-0.5.19
+3ada8864773c9cda74153730e351c1608e3fac67	2026-10-09	Merge "[feat] [PAE-16114] support kimi-k3 fp4-w4a8" into mx/dev-0.5.19
+3e47b794b2e4607bc8a050de7c8f75028ddba18f	2026-10-09	feat: [Qwen3.6-27B] fuse QKVZ and BA in decode
+4488dafab529158cc3311dd14d243935dd0b7f0b	2026-10-09	[feat] [PAE-16114] support kimi-k3 fp4-w4a8
+490809be60a3c03ad2cfee6b42884a6a4df5c4f5	2026-10-09	fix: fix c128 online compress jit-kernel compile error
+493eb6e31013783d47be5e8245f3c3b376040d47	2026-10-09	[opt] migrate GLM FP8 Indexer logits backend
+5eadd8b1d184e62c39dee5288dfbbfef53992130	2026-10-09	Merge "fix: remove local torch import in kpool topk" into mx/dev-0.5.19
+718a1f8c2cbc9b4c6293153132a77ab9ef913087	2026-10-09	feat: [Qwen3.6-27B] fuse QKVZ and BA in decode
+7f1f65ebd2abaa258cad6fa3a817ec5f2ff72f31	2026-10-09	fix: check tuple A before dtype in fused MoE
+86f548feb13f57e972194dd6dd3e47c14d58784d	2026-10-09	[feat]: support  MX_KPOOL_TOPK_TRANSFORM.
+922be3cdc1d574cf71f4b38ee06b2805568e33bd	2026-10-09	Merge "feat: support lm head custom tp size" into mx/dev-0.5.19
+9d1e8c173006fe16e15f5491639b1ce1a6cdb7a0	2026-10-09	[fix] pool_host/dsa: drop write to read-only logical_size/logical_page_size
+a05beaf70d74b3edce0b38e9e9f9bb5569fa71e5	2026-10-09	fix: GLM5.3 W8A8 checkpoint loading and PD-disaggregation correctness on 0.5.19
+aae9e686598e086d24672bc5c583a05993904548	2026-10-09	Merge "fix: check tuple A before dtype in fused MoE" into mx/dev-0.5.19
+acd2a979b48d1eda0e34383043d44d7001de6143	2026-10-09	[opt] migrate GLM FP8 Indexer logits backend
+b01dfec31962a0e50f1c68f4ed5498d3c2dafbf9	2026-10-09	[feat] [PAE-16114] support kimi-k3 fp4-w4a8
+c8382b99866d718b39096c4fbcefa6abb262148f	2026-10-09	opt: wire GLM5.3 W8A8 EP INT8 fused RMSNorm quantization into norms
+cd0ccae9471ccd6b0f805e54b1c0c48252c1c0c4	2026-10-09	[feat] support MX_SGLANG_OPT_MQA_CHUNK. |
+cf927d46348731e3a81e3f3f2c4110ee55fdfa78	2026-10-09	fix: remove local torch import in kpool topk
+d5458c2bb30c0a6796c10df5cac6acaf984dbe46	2026-10-09	[fix] handle optional MACA activation imports
+dcc7f9537a8af69855c89e6322b805ffd255122c	2026-10-09	opt: GLM5.3 MACA kernel paths for DSA, KDA and grouped TopK
+e10ab608bd7baa2beac4e0006065727985faf304	2026-10-09	[fix] handle optional MACA activation imports
+f024aea6a53a5f2a61877e505272e593420a5be2	2026-10-09	opt: FP8 fused activation quant, SiLU-mul group quant, column-major scales
+f079f254991c52e58d8f86177904c14629718554	2026-10-09	feat: support lm head custom tp size
+28d7c022b3d15a388410e7ffa1b7233dd5f8e69b	2026-10-08	Merge "fix: fix fused_moe argument for fp4_w4a16" into mx/dev-0.5.19
+42beb0b63edbd74ee0f4d6e371594d3b732eb223	2026-10-08	[fix][disagg] register prefill dp_rank via system_dp_rank
+53d8505139288d4ef8186137c35f551053368ef5	2026-10-08	fix: PAE-16070 fixed fused_rms_quant bug.
+5acd986927bc8b91a0d30c5a4b61b81d608edba1	2026-10-08	Merge "feat: [PAE-15650][LMCache] register fused MLA KV buffer and DSA indexer over MP" into mx/dev-0.5.19
+63e7f3cb0e87af7fd4f0a5f97402ae9dd482ba9d	2026-10-08	[fix] hybrid: fix mamba_branching_seqlen attr typo and guard missing dsa_kv_cache_store_int8
+64cb91eb16bb40519a5655c1bc4c057c13ba5f32	2026-10-08	fix: adapt minimax for v0.5.19
+79b98ae469dba87b9d0191bca04f744b456b1f94	2026-10-08	feat: [PAE-15650][LMCache] register fused MLA KV buffer and DSA indexer over MP
+a68844b1ef13ad17ff6f52d5cff0b4b2b43bd5dc	2026-10-08	[fix][disagg] register prefill dp_rank via system_dp_rank
+db9c672ae8f5d1d8926a5f1a9fdf5c48f51d02fc	2026-10-08	[fix][disagg] register prefill dp_rank via system_dp_rank
+33084276a307ca5e363eb2e08a8cf4c0d9a709de	2026-10-06	fix: fix fused_moe argument for fp4_w4a16
+1146f359501fe360bbdf0c669a321a35e4188c9f	2026-09-30	feat: support warmup request output
+25474c13046e5cbb1f51204741d65f215e6dd0e6	2026-09-30	Merge "fix: fix fused_hc_head argument error" into mx/dev-0.5.19
+2ea7d93f049344e5638a06cc80b3cda770b45eb9	2026-09-30	Merge "feat: support warmup request output" into mx/dev-0.5.19
+331ee03545e384e61ae0595a9c90998a665643b6	2026-09-30	fix: fix fused_hc_head argument error
+3b52ea09379a9ac441b1c444fa86a15a6081324e	2026-09-30	[feat][PAE-15830]GLM52 int8 kvcache
+40fb7038dbf553697342d78f1839bb815547cff1	2026-09-30	Merge "fix:[PAE-15945][sglang-#37239] [DSV4] Support CPU offload of retracted KV on the PD decode node" into mx/dev-0.5.19
+5ca3cc0e5d2fd334413b019b96e28fc6fbad1033	2026-09-30	fix: set dsa_decode_backend default flashmla_kv
+6259d9a796e1d961fa1186cba4a334cd54daec9d	2026-09-30	fix:[PR-34569] [PD] Fix PP bootstrap consensus: ordered immutable decisions with exactly-once apply
+6638209ce671ed3af85a32bdf51b163b5371142f	2026-09-30	[fix] runtime_context: register the missing is_maca platform fact
+740ff7e350d35c5c022c513c5028788178e29ae2	2026-09-30	[PAE-16007] support qwen3.8-2.4T-fp8 pp+tp flashinfer backend
+960544e11cdcfd4d434214dca1380c3ea258e3b2	2026-09-30	feat: sglang #40670 support hisparse with dspark
+f4d3abd285dd12875cd28dcba95729946cce1ad2	2026-09-30	Merge "fix:PAE-15962 [DeepGEMM] add W4A8 decode flag" into mx/dev-0.5.19
+15fbeb51c44bbbca54ac94f2d7edab81b1ee7663	2026-09-29	fix: sglang depend wrong torch version
+19cd6553889107793e25fdfc4fa0c947626a4743	2026-09-29	feat: PAE-15473 support dspark attn_tp.
+26baf7032174f71333281978607d4344e7f6892b	2026-09-29	feat: [PAE-16671][DS-V4-FLASH-FP8] Add mxmesh normal support for fp8_w8a8 for 0522
+2edfe080b690db9cbbd24259259921e28b5fd43f	2026-09-29	feat: support dsv4-int8 fused_quant
+395b9ea75e398c247ed6743e0e6416311b20dca4	2026-09-29	[feat][PAE-15831] dsv4 int8 kvcache
+54a8c0e32cfdb363b9277b5e2e5b6110f9e0782b	2026-09-29	fix: sglang depend wrong torch version
+82686bbf48abfcea8b64473e490e6be802a97eaa	2026-09-29	Merge "fix: sglang depend wrong torch version" into mx/dev-0.5.19
+8720dfdf5236119c1772bd64d61992f2deffaa9f	2026-09-29	feat: [PAE-16269][dsv4] support DSpark with deepep
+99fcf188eb36029ea7b8d0af4a52bedb8dd75d0a	2026-09-29	feat: [PAE-16671][DS-V4-FLASH-FP8] Add mxmesh normal support for fp8_w8a8 for 0521
+9a30fe633513fef9e508436a1f590eb0401a5fca	2026-09-29	feat: [DS-V4-FLASH-FP8] Add mxmesh normal support for fp8_w8a8 for 0519
+9af5113bd57956364ebc7e908ef1ae6b1aa41f6c	2026-09-29	feat: support dsv4-fp4 fused_quant
+9f31e5b67f6bbfa669f4bab6fed02861d0c8cb3f	2026-09-29	feat: support DSpark with deepep
+a0aa64e6705b69a323d8a218bd9beafb7405f12a	2026-09-29	Merge "[Cherry-pick to release/0.5.19] Fix DeepSeek-V4 routing: sqrtsoftplus underflow and unfloored renorm (#34459)" into mx/dev-0.5.19
+aa63257e3e425d8108a8d8bcc1bce128745525c6	2026-09-29	refactor:[PR-37674] Extract PP dynamic chunk sizing into a `DynamicChunkSizer` scheduler component
+d587e9a6381f1a29902b0cf0aa615fa8a9cce345	2026-09-29	fix:[PR-37675] Broadcast PP dynamic-chunk profiling failures so every rank disables together
+f6ab8b454c3dbd4a5a81e1ed9e0160da0348388b	2026-09-29	fix  w8a8 apply when used in VLM
+0d6a8ba9ea07aa741c9a4da9202f035c1f8f749d	2026-09-28	fix: [PAE-16128][dsv41][W4A8] Engram: add Ops for online Hadamard rotation
+14c06e639ae1fac9669090aba093e81bbf5c407e	2026-09-28	[feat][W4A8] add online Hadamard rotation for GLM-5.3 QuaRot nextn
+1767b4b345e6305aef008360dee6bc7a42b5a184	2026-09-28	[feat][W4A8] add online Hadamard rotation for GLM-5.3 QuaRot nextn
+535cb405d253c99916e726415417c2be79e8d9aa	2026-09-28	[feat][W4A8] add online Hadamard rotation for GLM-5.3 QuaRot nextn
+5aa7d8f3c729ff9b07720c082b59746f3472a6fc	2026-09-28	feat: [PAE-16128][dsv41][W4A8] Indexer: add the int8 fused index-K write path to the v4 backend
+9692e0592d03e5691162defc9883530f86344a55	2026-09-28	[feat][W4A8] add online Hadamard rotation for GLM-5.3 QuaRot nextn
+9cdce2470f38ff0049d3b0c2b4526c518d0e543e	2026-09-28	[fix] merge glm 5.3 flash import bug
+a833470acf001b2600097cacfc8ff631139eedb6	2026-09-28	feat: support glm5.3-flash fp8/w8a8 mtp/pcp in dev-0.5.19
+b7c840c39ce952dc3bf9c5c4bed25bbe91d9eb26	2026-09-28	fix: delete error filed "config" which used behind get_parallel()
+d1f038a96d4e6fd4f2b7ce0593405ee5f32092ef	2026-09-28	[fix][MC3-14209][MC3-13101][MC3-13544] fix mhc_pre
+df372f1a6f7e7bfd7ed40d92ffc347ab99bed456	2026-09-28	fix: [PAE-16625][dsv41][W4A8] Engram: add Ops for online Hadamard rotation
+2f2ef10a56a26340e1cc7c7b8a2e70d46f19f6e0	2026-09-26	[fix][W4A8] fix HiSparse PP-stage local layer index overflow
+9906207db5df124b299032793cb8ceb222576746	2026-09-26	[fix][W4A8] fix HiSparse PP-stage local layer index overflow
+d926abec1a5f9a7f65d6c3113259d777ea637c09	2026-09-26	[fix][W4A8] fix HiSparse PP-stage local layer index overflow
+fcf28929682a0843c5c9050031293d9394184f4a	2026-09-26	[fix][W4A8] align DSA decode topk page table to q rows
+1af586faf9d976ce3bd5e606f4967c511691a112	2026-09-25	Merge "feat: [PAE-15478][DSV4][DSPARK] dspark create separate lm_head and emb weight. support for new quant algo QuaRot" into sglang-0.5.14_rel3.8.4
+5a9ea793b8aafccfd9286f31081239ef99e94058	2026-09-25	Merge "[fix][W4A8] support int8 flashmla KV store for attn-CP prefill" into sglang-0.5.14_rel3.8.4
+c420b77264e5c72cfe275113ea19819b9a0e4a1c	2026-09-25	feat: [PAE-15995][KIMI-K3] support fp8 kv-cache for k3. sgl-kernel need reinstall first.
+05c811031e55065dd083b5e5f4ba0aaf36437a32	2026-09-24	fix: MC3-15218 Avoid NaN results from sqrtsoftplus.
+0c622e787703936f833bf5172b3bab61c5b931dc	2026-09-24	fix:  MC3-15218 fix silent KV corruption when speculative draft tokens > 4 (PR-34189)
+1c0aedfe440a22c55e8fe1703a8e5e9608936725	2026-09-24	feat: [PAE-15478][DSV4][DSPARK] dspark create separate lm_head and emb weight. support for new quant algo QuaRot
+245e52e3c58790da1465a5b4338b9fa92225da05	2026-09-24	fix: MC3-15218 Avoid NaN results from sqrtsoftplus.
+7768c33b41bdcce704466160ec3c8c2cd2fc4f01	2026-09-24	feat: [PAE-15478][DSV4][DSPARK] dspark create separate lm_head and emb weight. support for new quant algo QuaRot
+a2a8339c7dd3094b7204ece9dc651a5ad5064628	2026-09-24	fix:  MC3-15218 fix silent KV corruption when speculative draft tokens > 4 (PR-34189)
+a6bf76b35631b63222859e8f3b0fe03e2ea0390c	2026-09-24	fix： [MC3-15086][MiniMax-M3] fix the accuracy drop issue
+bde0dabd8581f51ee1249ae01dbeb0901315c941	2026-09-24	fix:  MC3-15218 fix silent KV corruption when speculative draft tokens > 4 (PR-34189)
+d6ab16da85b64ad1ba1ee6aa0574c5dc0f59f060	2026-09-24	fix: MC3-15218 Avoid NaN results from sqrtsoftplus.
+e58aec320b2a9a050502da66ee20808d2b8a129d	2026-09-24	Merge "[feat][PAE-15830]GLM52 int8 kvcache" into sglang-0.5.14_rel3.8.4
+f911c719cdde909e229ebe7b56ef2884562859ac	2026-09-24	Merge "[feat][PAE-15831]dsv4 int8 kvcache" into sglang-0.5.14_rel3.8.4
+2f7fe599ea502484712ea52ef9f0f210978368b1	2026-09-23	[fix][W4A8] support int8 flashmla KV store for attn-CP prefill
+3406778f809954b355caa3c6c8c770c918398c3a	2026-09-23	[fix][W4A8] revert moe_align_block_size to 8-arg call to match paired mcoplib
+702bb8e843eaba17cc2f25a085eb846ab0d57582	2026-09-23	[fix][W4A8] support int8 flashmla KV store for attn-CP prefill
+84f3510f19ee69b6958b2b18980fa13de3aa5a26	2026-09-23	[fix][W4A8] support int8 flashmla KV store for attn-CP prefill
+a58808d2388afa90c959424f29e66f8334dbb98e	2026-09-23	[fix][W4A8] revert moe_align_block_size to 8-arg call to match paired mcoplib
+cea7bc98865a0d4057508121246bbab17d6d03af	2026-09-23	[fix][W4A8] support int8 flashmla KV store for attn-CP prefill
+2de5436e0063a3775dff62331624101b30bcc455	2026-09-22	fix: [MC3-14953][dsv41][W4A8] Engram: fix the trap issue when allocates pinned memory via mmap
+6daa17c8930099b996c968601f9ca3c32ce0ebd8	2026-09-22	feat[PAE-15577][glm5.3-flash] support w8a8 pcp
+92ecc99d275d080ce3e698cc571a6867144a0f66	2026-09-22	fix: [MC3-14953][dsv41][W4A8] Engram: Fixed the trap issue when allocates pinned memory via mmap
+ad3202cff26750b64cbfd5ddc8018a9d84ac1688	2026-09-22	feat: [PAE-16128][dsv41][W4A8] Engram: supports INT8 weights and adapts the basic functionality for MACA
+cc41311d59592dffa5a9c9af1dace1392154b279	2026-09-22	[feat][PAE-15831] dsv4 int8 kvcache
+daacf0ed083b92bdebec3a4d28b88b9bd4e3f248	2026-09-22	feat: [PAE-16625][dsv41][W4A8] Engram: supports INT8 weights and adapts the basic functionality for MACA
+e50c98d7ca7d92c9474441739e635bada2b7759b	2026-09-22	[feat][PAE-15831]dsv4 int8 kvcache
+aba816da3d616bccf04d20c9a11fa922a310f924	2026-09-21	opt: MC3-15149 opt topk_transform_v1
+f9be100521e76e531b89085adb6409708b9ca4a5	2026-09-21	feat: glm w4a8 + int8 kv cache + hisparse
+fa93aca7d3471b9d5ba09bc5034ff521806bfbd2	2026-09-21	fix:PAE-15962 [DeepGEMM] add W4A8 decode flag
+1daebd48bf60745645d6763bfa6edcfa73eca30f	2026-09-20	[PAE-15879]support qwen3.8-2.4T-w4a8 for 0.5.19
+70014f6ff8f7968463376d3c66b2c4c06faa2d52	2026-09-20	[feat][PAE-15634] Replace NCCL declarations with nccl.h to use symmetric memory API bridge
+b48c6a1223d4848676dea0035bd35899735f4a0a	2026-09-20	fix:[PAE-15945][sglang-#37239] [DSV4] Support CPU offload of retracted KV on the PD decode node
+1988f62894de77e27fec5226af7cc0cf255cdfbc	2026-09-18	fix:[PAE-15945][sglang-#37239] [DSV4] Support CPU offload of retracted KV on the PD decode node
+47e181d801eb0ef78feee7533ca5dd53748b730a	2026-09-18	feat: support dspark c128 online compressor
+7f17fbe8fbae8eaeb6f6ca313daa6c3172110554	2026-09-18	feat: CCPM-9678 Add grammar support for DFLASH and DSPARK speculative decoding
+819da7eb1b94c9a6eee69ad0cf2cde977bd5b716	2026-09-18	fix:[PAE-15945][sglang-#37239] [DSV4] Support CPU offload of retracted KV on the PD decode node
+89c1ff22d761fa54082e068a48957480e30ee7c2	2026-09-18	feat: support dspark c128 online compressor
+adadada6f0afd867c3324ecdc2a587fc2e331944	2026-09-18	feat: support dspark c128 online compressor
+b9e9285ec456dd52854eae1829a07c54ea028f93	2026-09-18	feat: CCPM-9678 Add grammar support for DFLASH and DSPARK speculative decoding
+e3186dd693c63b0cb32ebe38d5bfea799c89c154	2026-09-18	fix: CCPM-9678 fix DeepSeek-V4 streaming truncation
+e8d9bdef8b53566d5429109a6722f5d1cd381793	2026-09-18	fix:MC3-14657 Kimi-K3 fused_moe support dynamic trunking
+fbeefdc28ed4d7bdf1070d7b56235355706c7fa8	2026-09-18	fix: CCPM-9678 fix DeepSeek-V4 streaming truncation
+2f1a483e0ece5fee7c319e286f2aac2ecc3405f8	2026-09-17	[fix][PAE-15109] mmlu acc accuracy issue
+3c9cbb46bf653b5361727193371a2e65e81b18d6	2026-09-17	[feat][PAE-15830] GLM52 int8 kvcache
+772af71757ba84d6ba98550c44f1797a2ed36cb4	2026-09-17	feat:[PAE-15349][glm5.3-flash] support glm5.3-flash VLM benchmark
+78a3933470baffad98ceeb5bd596328223090a8e	2026-09-17	[feat][PAE-15830]GLM52 int8 kvcache
+7a22bb08f05f58cc6ae59096ad85e3f0dc7f31d6	2026-09-17	feat: [PAE-15312][Kimi-K3] Add Kimi-K3 fp4 w4a16 support for C600U
+b7fd439db530c2cebdc494f6b1f20628a9131c7c	2026-09-17	[kimi-k3] optimize communication and kernel
+5ccc07b21d13732571f0574b005968739ba75e8b	2026-09-16	fix: relax tilelang pin to >=0.1.11 to keep MACA-compatible build
+03e0bbc82a0ec68e260009d617afb39f6455bce2	2026-09-15	support fused quant
+210a54f136839fb18246f1b11bf1a526f66c4606	2026-09-15	feat:[PAE-15349][glm5.3-flash] support input_seq_len > 2k quant process in dsa_indexer_kpool
+4e05cd1447ddbf22e32110977022ff67c0bd7f74	2026-09-15	fix: CCPM-9986 fix pp+hicache crash
+4e9a64a7ac85b87524b0bac1fbe374118741eaf7	2026-09-15	Revert "fix: Restore DSpark target layer inference by importing the parser from dspark_utils"
+5b9743dcbb529945f22391b8028fccb9964f37a8	2026-09-15	feat: [PAE-15338][DSV4-Flash-DSpark-FP4] Add  DSV4-Flash-DSpark-FP4 support for C600U
+6c0e91dd3d4b05502c9a59bbc0710a5e645af610	2026-09-15	Revert "fix: Restore DSpark target layer inference by importing the parser from dspark_utils"
+80a771753a0e8182eb1bd2556c6a7e10f1b1bd7d	2026-09-15	fix: CCPM-9986 fix pp+hicache crash
+818ea134ef5c24d5c98772cbc299b72ef03e1434	2026-09-15	Merge "Revert "fix: Restore DSpark target layer inference by importing the parser from dspark_utils"" into sglang-0.5.14_rel3.8.2
+9157b81c32f008c9e74630a95995e67b6efdec92	2026-09-15	feat: [PAE-15478][DSV4][DSPARK] dspark create separate lm_head and emb weight. support for new quant algo QuaRot
+949ff8f14db0ab66672c0af7b68ea14507d7208a	2026-09-15	[feat] support kimi k3 w4a8
+bbc0ded9cf046aedecd2e2c05ac482397ce17b69	2026-09-15	Merge "Revert "fix: Restore DSpark target layer inference by importing the parser from dspark_utils"" into sglang-0.5.14_rel3.8.2
+cd6f1bb380fcb53fd167526deba3e6d984632da1	2026-09-15	[fix] change dependence to static version
+2e11f11a3302d51ca35fec2cc52d123c2e76b760	2026-09-14	fix: glm 5.1/glm 5.2/deepseek v3.2测试rope kernel trap
+44f5c1852fccd23166b5ff30f26673208c61f7cc	2026-09-14	fix: fix Qwen3.5 hybrid-GDN init and extend-idle conversion
+73391c9e8303539ae75226e2220eb1e9fe256646	2026-09-14	feat: [PAE-16591][dsv4][dspark] Support DS-V4-FLASH-DSPARK-W48A8 for C5xx & C600 0522
+929e627f81c19a6bf423e2009f028139ff4d31c5	2026-09-14	fix: [MC3-14708] Add missing fused_silu_mul_dq_quant
+abb616d55aefcb0adba4f6ec970226c67d8d9bd2	2026-09-14	Patch supporting DeepEP and Update ContinuousGroupedGEMM for v4 deep_ep normal
+ac2507f7c26f2b4921bc762fe260278082ac8c2d	2026-09-14	feat: [PAE-15865] Support DS-V4-FLASH-DSPARK-W48A8 for C5xx & C600 0519
+c92d10a2ecd9a3ffcc19361abafb1a958139958f	2026-09-14	fix: glm 5.1/glm 5.2/deepseek v3.2测试rope kernel trap
+d8ec501f689caf7ac1eeede51bccf4aa9177ffb6	2026-09-14	feat: [PAE-16266][dsv4][dspark] Support DS-V4-FLASH-DSPARK-W48A8 for C5xx & C600 0521
+e9e10a6c4dfda16997432c970565c3a7a528ee74	2026-09-14	fix: glm 5.1/glm 5.2/deepseek v3.2测试rope kernel trap
+f9a106179f53c5fe7b6ade6bfd863e7d0376bd8e	2026-09-14	feat: [PAE-16591][dsv4][dspark] Support DS-V4-FLASH-DSPARK-W48A8 for C5xx & C600 0522
+ff50c7954791f2e87265f193ddc9f4bcbfa804cc	2026-09-14	feat: [PAE-15350][LongCat2.0] Add LongCat2.0 fp8 support for C600U
+e5eaaa4dc864b10735584826a81c60e07d741856	2026-09-13	fix: MC3-14730 Add Dynamo support for fused_add_rms_norm_dynamic_per_token_quant_padding_output
+0d3501e3722702eff42356c10e02fdf41bc4c581	2026-09-11	support kimi-k2.5 w4a16
+181eb1c9fe37cc164776acec6e6112cf943d3851	2026-09-11	[fix] Modification of minimax-m3 JIT decode_topk
+1c1458caa186e9adcad97a9b508d41951625eda5	2026-09-11	feat:[PAE-16269][dsv4] support dsv4-fp8-w8a8 fused_moe impl
+32005f0558fddd2d7f0e74da17404162a6802b33	2026-09-11	[MiniMax-M3] Triton impl adaptation of MSAChange-Id: I9f19fef30cd82412b27c03a37db71d91cedc7284
+358b0027cf3d7fe17466a13814ea04e1369bbd9e	2026-09-11	feat: [PAE-16266][mimo][dsv4][fused_quant] support fused_quant and deepep normal
+3a7d86a180173deb879db893e698b22022702a0b	2026-09-11	[feat][PAE-13340] support hicache and hisparse for GLM5.1
+3bbaf142497c80a8c7a8084af59dcf6bdfa0a094	2026-09-11	[fix]: fix mimov2.5 pro layout mismatch with qkv_proj, deinterleave to [all_Q | all_K | all_V]
+3cf3a438aceeb8c3e46074077e6e37e73d7bdca6	2026-09-11	[MC3-11027][dsv4] 1.norm rope fused op add bf16 support for compressor_v2  2. q_indexer_rope_hadamard add int8 quant  3. fused_store add int8 support for compressor_v1
+3d104d31aba9ebb8f8749c2508f669ea202c527a	2026-09-11	support pd disaggregation
+44bfee45b3a3bfe0d49347f70de29abd29c1dd96	2026-09-11	[feat] support diffusion
+563b5edefd613325810b7b514899994f0f3fea49	2026-09-11	feat:[PAE-16269][dsv4] support dp-attention and dp idle-batch     1.enable-dp-attention proc     2.dp idle_batch proc
+5a1d4e8f5598016268f6bac9821d82cceff24e97	2026-09-11	feat: CCPM-9801 Support DeepSeek-V4 Hisparse with BF16 KV cache
+6d8c6a0457d6c9e138cab18ea17a6240714d3e68	2026-09-11	feat:[diffusion] support diffusion
+6e2c89a52f424a73233b6678872e99af62829f6c	2026-09-11	[fix][M3][DS-V32][DS-V4] fp8 model merge error
+6e79947f68669606b2160de4a8e91dfdf4d82803	2026-09-11	[fix] fix qwen3-397b  dp attention error and topkv2 kernel trap
+6f03ea9593e6bb60b8c1c0da0c57cb42da12e038	2026-09-11	MSA prefill triton ops tuning (port of 01907059)Port of 019070599f onto dev-0.5.17. Restructures the MSA prefill kernelsto sub-tile the K/V loads (tl.static_range over BLOCK_SIZE_K) so theK/V shared-mem footprint stays small on 64KB-smem devices, and tunesthe autotune configs for MetaX Triton.Conflict resolution keeps the newer upstream fp8-KV support: theIS_FP8 widening casts and k_scale/v_scale multiplies were re-added tothe sub-tiled loops, and IS_FP8 was restored to the_gqa_share_sparse_fwd_kernel signature and launch.Co-Authored-By: Claude <noreply@anthropic.com>Change-Id: Ide4b7f6e6def702c914630a3ce0c90d2b41ece8a
+711fd91fc8ba6bf001eb3376224f7e4596428ed6	2026-09-11	[600U] [PAE-13992] support mctlass moe python api
+74ffa5ee8754bf512967fcbb83aac209d2a5f663	2026-09-11	[dsv4] 1.dp-attention support dp_size!= tp_size. cherry-pick from pull 23933     2.dp idle_batch proc
+7f9753a1009e30bf86436876524b1ac15db95d24	2026-09-11	[merge] triton support mimo flash
+87aa843a366b5a9f545e30c9085763250935036f	2026-09-11	[dsv4] support  dsv4 mtp. draft model is w8a8 quant.
+87dd9d3da18bc14d84dbc0d282ca0a7288d91edf	2026-09-11	fix: MC3-12882 move model loader worker env to environ and set default value
+91b29d30b13c83158ce344b9e9b2f1643edbfbcb	2026-09-11	fix: [Minimax-M3] change bsq and bsk
+92a59815f60ee4f82c9dfe1cb3c2cffa1aefa2fc	2026-09-11	[fix][MC3-12060] let cuda_graph_bs divisible by cp-attn-size
+9e3624e57ef4648a593099e6507da6bbc5eab883	2026-09-11	[opt][dsv4] Add fused_hc_head for DeepSeekV4ModelNextNChange-Id: If28b295c29343b238e6d97df92c6b86a7ebd45fe(cherry picked from commit ce296b664d5fbfb40705da7f8570cff6189a0542)
+c2e91bc06ce9353359ad897dbe0a0512f973a7af	2026-09-11	feat: [PAE-16591][mimo][dsv4][fused_quant] support fused_quant and deepep normal 0522
+c41b811a77c94362f23359511335fddcec0abbd3	2026-09-11	fix: a patch for fix compressor not impleymented error and dspark load weights error
+d279d085297772033ee4779aba48e9933ad302e0	2026-09-11	[fix][MC3-12041] PCG trap fixes and performance enhancements of MiniMax-M3 (port of 30156963)Port of 301569631f onto dev-0.5.17:- Clamp stray topk_idx entries to [0, num_blocks) in the decode/prefill sparse-attention kernels: under CUDA-graph capture the topk_idx buffer may be uninitialized, and a huge entry overflows int32 into a negative block start that dereferences unmapped memory (MetaX Xnack/ATU fault).- Sub-tile the decode K/V loads (block_size outer loop + BLOCK_SIZE_N sub-tiles) with one-sub-tile-ahead K/V prefetch to overlap the paged gather with the QK/PV dots, raising occupancy on 64KB-smem devices.- NUM_KV_CHUNKS / NUM_TOPK_CHUNKS capping notes and autotune config updates; bf16 router gemm without the out_dtype kwarg.Conflict resolution keeps the newer upstream fp8-KV support: IS_FP8widening casts and k_scale/v_scale multiplies re-added to the sub-tiledloops, host launch sites pass IS_FP8=is_fp8, and the q_scale fold intosm_scale is retained.Co-Authored-By: Claude <noreply@anthropic.com>Change-Id: Ieb1b1248b09c2058a756c04d58caeb4c098eacbb
+d478d92cca5c1b1d4ce74eba065ce4e291c49822	2026-09-11	[fix] fix qwen3.5 397b error
+d64cbdc4dac25a55823c8a6207614e64e1766fb4	2026-09-11	fix: mx_env_chk apt source fallback and bugfixes
+d8ee0228aaf558133f958b8ba091c7f936b9f6db	2026-09-11	feat: [PAE-16591][mimo][dsv4][fused_quant] support fused_quant and deepep normal 0522
+e0ca1703ea563309ab7debde9c5952c34f209e40	2026-09-11	feat: CCPM-9801 Support DeepSeek-V4 Hisparse with BF16 KV cache
+ea7f0f5584c8a5414aa26bdcf54c9b266cb556b6	2026-09-11	feat: CCPM-9801 Support DeepSeek-V4 Hisparse with BF16 KV cache
+135d951d3d259f18e3646accc43958c4a590abbd	2026-09-10	[merge] Enable shared experts multi-stream via export SGLANG_ENABLE_SHARED_EXPERTS_MULTI_STREAM=1
+1653a9e9ec98ee3eebc42f87770707485d65ae0e	2026-09-10	feat: [PAE-16269][dsv4] support dsv4-fp4-w4a16 mxmesh-deepgemm impl
+2a18020d3c340defc9bc214557777c596ac34f8c	2026-09-10	perf:MC3-13136 optimize per_token_quant_int8 with multi-row processing for prefill Change-Id: Ia5a345e1fcbfa360eeab384506020879df74f365
+52b209f99071e4f6bc3640597d844416dc850702	2026-09-10	fix enable-atten-input-scatteredChange-Id: I0e1b6e81483472c97af1cddf783d3396996f1b9d
+5e2dcad6fa86cdf1495e9706e45d1a7e2f17f179	2026-09-10	[PAE-14951]feat Kimi-Linear-48B-A3B-Instruct Change-Id: I83e4053984b06abc7e58c31afb106c591a9d646e Signed-off-by: Yunlei Dong <Yunlei.Dong@metax-tech.com>
+7e4e5dcc6e4d5cfdc7ff9733a9e48e80323a3847	2026-09-10	feat: [PAE-16623][dsv4] support dsv4-fp4-w4a16 mxmesh-deepgemm impl 0522
+8a120d9ee14b7bad2a6b5116403053a445d36d4d	2026-09-10	[fix][MC3-12419] fix the triton.runtime.errors.OutOfResources: out of resource: shared memoryChange-Id: I7254da55f27c7814eb49323ca6360605d3a0ca9b
+91db6220281772d1500ae06677d55def46a39505	2026-09-10	[feat][PAE-14952] Support Kimi-Linear-48B-W8A8 Change-Id: I455fc953af1657458a50a76fa7592fb9c2abcc02
+a4fcd9f5eba54a1cb51d5452a12a74b727855c0d	2026-09-10	fix:CCPM-9930 ensure swa_token is released as expected when enable dspark
+aab54b1b3efe4d2cd0295d211b8e65ba24fdd1ec	2026-09-10	support/opt w4a16 for 600U
+c427fbf6baa050d1d49dbd3082670bc97c02fa0e	2026-09-10	fix:CCPM-9930 ensure swa_token is released as expected when enable dspark
+ce24a1a56b9da6149ce9d8dd01f646847fe93631	2026-09-10	support dsv4 deepep LL
+d1c35bee3ed282c90a03fc74dd878a23d8ef58d5	2026-09-10	feat: [PAE-16623][dsv4] support dsv4-fp4-w4a16 mxmesh-deepgemm impl 0522
+db8c91e1571d4c1f37ab886fb4bf6b528079cd01	2026-09-10	[merge] adjust graph max bs default to tp_size/dp_size
+fa2589b2f174b02717022145e505c6bcaecd28fd	2026-09-10	[feat] add mcoplib
+3505606d40224f8df450131d045fd7e20cf65245	2026-09-09	[600U] support fp8 indexer cache
+3f09db8f935921f98914084b6222f8855104e026	2026-09-09	[Cherry-pick to release/v0.5.19] [AMD] Fix nightly ROCm 7.0 image build: patch missing <optional> include in AITER topk kernel (#36216) (#37863)
+5607d8cc50f536b2bfb16f5b875f816b68ea5add	2026-09-09	feat: PAE-15639 support glm5.2 opt.
+5c62e49a5531cffc4a24fcd2cffcb5a38cc24f1e	2026-09-09	[fix][MC3-8379]default disable qwen3 alt cuda stream
+68edf46561068c8e141c5e76a64b8512464cac56	2026-09-09	[merge]Add mctlass FusedMoeGEMM api support for BF16 W8A8 for 0519
+df5cef6dcd566379a09de2ef56d1e1107e4f4e0c	2026-09-09	[feat] support v4 dspark
+e899a0c3f071dde4888f89244e1c224e1491de81	2026-09-09	feat: [CCPM-9745][PAE-15577][glm5.3-flash] w8a8 support mtp
+2a3904bf8b9d0b3ec622362fe7eef832331de14c	2026-09-08	[feat] support dsv3.2
+37a96e72a94e16997681f0f6311b57472cebf514	2026-09-08	[merge] guard MetaX bitmask and QK-norm launch settings
+3a1a876b88f1a40a5ce1500f50396224d4e1eb57	2026-09-08	[merge] change dp_padding, timeout and arm build errror
+40dceed0a2f8cb6d5b3b363bc38ec215dc81e762	2026-09-08	support fp8 for deepseek-v3
+4419b11513e6ceebdc1cd03a07c07d8463dcc8a4	2026-09-08	[merge] make dense reduce-scatter optional on MetaX
+48aa422e751b3892a3ac92f2dcb3eb5f7ce407e2	2026-09-08	fix: MC3-14623 Default select Triton impl of moe_fused_gate
+4ae521e524e997dbbefe94d661963a518630c84b	2026-09-08	[merge] support compress-w8a8
+6ec68d7e65fac4b0a2105267340520f05c76ce09	2026-09-08	feat(dsa): [GLM][PD] 支持 DSA 模型 FP8 KV Cache 存储
+75112145a6f3400dda0236381f3631789f4c8a70	2026-09-08	[merge] enable qwen3 moe torch_compile,memcpy_triton_kernel ATU fault and rampup bench method
+823d0a76814a8beb49e892a04b47470bb0dbc013	2026-09-08	[merge] fix oom by correct LogitsProcessor
+8c134f2b5e3e38fd7cf68e56d80cec985a4abedd	2026-09-08	[fix][MC3-5422] fix memcpy_triton_kernel ATU fault
+bd46f134c0c2a01d5595d7c5d8f9bf6fe96cd0db	2026-09-08	[merge] minimax  support eagle3
+d20255c8d9bd137c886d3a5e75ce1ad280fef82a	2026-09-08	fix: MC3-14623 Default select Triton impl of moe_fused_gate
+d436bac74931ea70b6291cdbcd368c8a557259b0	2026-09-08	[merge] use metax moe_fused_gate and add mctlass api
+e7db654ac977a3de553b5334a061aca547991a6a	2026-09-08	[PAE-14642][dsv4] support ds-v4
+f24fe6f97bf799f5f5a2d78c384c7f6febd1ef7a	2026-09-08	[base] [PAE-15710] update 0.5.19 python  part
+18dd0aacd8106f047f7a926df1e33564b4082454	2026-09-07	fix:CCPM-9879 [PD] skip invalid prealloc cleanup
+4340c881a2d4f46c2bd3fcbed38545468f9db919	2026-09-07	fix: [CCPM-9745][PAE-15577][glm5.3-flash] precision solved
+4687585815da72106d41242af51f8fa07a6185a0	2026-09-07	fix: Restore DSpark target layer inference by importing the parser from dspark_utils
+787641fce9062fa97bf804f40551b1504fc3799b	2026-09-07	fix: Restore DSpark target layer inference by importing the parser from dspark_utils
+9a0f21a2d80d4257a075318052f159d437e7de33	2026-09-07	fix:CCPM-9879 [PD] skip invalid prealloc cleanup
+2c533e83f4e620bb4c0e09b85519691175739cc9	2026-09-04	fix: [MC3-14215] [MC3-14400] port aux hidden state packer from upstream c2d095d
+838c8a89af084f6a93fbf95c6ba0f1ef0c31553b	2026-09-04	[opt][MC3-14327] opt fused_gemma_qknorm_rope for minimax-m3
+896f9e40c5f756a9ce164fa1568f547585cfa018	2026-09-04	[base] [PAE-15710] update 0.5.19 sgl_kernel part
+b6243d6805c2ab8dc22cc8357715c74725d2b3a2	2026-09-04	[opt][MC3-14327] opt fused_gemma_qknorm_rope for minimax-m3
+f027b00b62292e207c9f9284f38c650cff120b68	2026-09-04	fix: [MC3-14215] [MC3-14400] port aux hidden state packer from upstream 51397af
+0d6d266f4f48bc92fe3a2fc57aa543667fd64b15	2026-09-03	[fix] correct patch merge missing code
+20b896153e33b8df93d8db4ca15095b724d5a577	2026-09-02	fix: MC3-14290 fix dsv4 pcp crash
+4364ddeba4cb8db50946c6374129cd2137cab794	2026-09-02	fix:[MC3-14440] align sglang-kernel MACA version source
+55b6205717d014962d73c47344d36e2f64416ee8	2026-09-02	fix:[MC3-14440] align sglang-kernel MACA version source
+5775e96f89a045d4e344645f46c9c6b43ee8dbdc	2026-09-02	feat: [CCPM-9745][PAE-15577][glm5.3-flash] 1.support w8a8. 2. dsa index cache support int8
+5e436751d4d0f636f972dd57214f9519081030b8	2026-09-02	[fix][W4A8] adapt DeepSeek-V4-Flash W4A8 for Metax GPU (TP/DPEP/MTP)
+664d14557e73a4f74ed9816c6ca8d3c36c704858	2026-09-02	fix: MC3-14290 close SGLANG_OPT_FLASHMLA_SPARSE_PREFILL when pcp enable. reference from pull #29775
+75e3fce278b874ca40b8790af0d55412de548968	2026-09-02	[fix][W4A8] adapt DeepSeek-V4-Flash W4A8 for Metax GPU (TP/DPEP/MTP)
+785258a6d8757ef93f05f980a01ec7ffb282ef40	2026-09-02	fix: Remove mcoplib sgl_moe_fused_w4a16
+7c0e9770f3827b314e8179c54e659d70bca597ee	2026-09-02	fix: MC3-14290 fix dsv4 pcp crash
+ae59958c764f45801e5abb03b9cdf0e23251d76c	2026-09-02	feat: [CCPM-9745][PAE-15577][glm5.3-flash] 1.support w8a8. 2. dsa index cache support int8
+bb59e123e1b1a02995e83e7ae7768ece39632a4c	2026-09-02	fix: MC3-14290 close SGLANG_OPT_FLASHMLA_SPARSE_PREFILL when pcp enable. reference from pull #29775
+c5909347a753a8dc6b69e9134e8df820a7e7e809	2026-09-02	fix:[MC3-14440] align sglang-kernel MACA version source
+d5cca7c5b47bb512ff729378089ae279751ac01c	2026-09-02	fix: Remove mcoplib sgl_moe_fused_w4a16
+d649063062756c69ed7e919f82d388bc47773a18	2026-09-02	feat: [CCPM-9745][PAE-15577][glm5.3-flash] 1.support w8a8. 2. dsa index cache support int8
+f43b5f24eac5a53a8fb63315ead99a5b348a8511	2026-09-02	feat:[minimax-h3] support minmax-3
+f530022baaa904b62e2f9ff27848aefc596179f0	2026-09-02	[doc] add MetaX popular model usage guide
+2eeb38ca5f35e2447b8e1808aed800cfc34f9501	2026-09-01	feat: support k3 fp4 w4a8
+cf88359c6a8922a669042c9f60baf3faec71c2c7	2026-09-01	[fix][MC3-14209][MC3-13101][MC3-13544] fix mhc_pre
+d851184da5bc2e907e12aa0f0354b0ef30d3d0a3	2026-09-01	[fix][MC3-14209][MC3-13101][MC3-13544] fix mhc_pre
+5bcaa50ea1bc4bb3b97fd4349ecd764a6747bf65	2026-08-31	fix: [deepseek v4 int8] accuacry
+70f1bc971a258010ce4c65b29efd7088234c21b3	2026-08-29	support deepseek v4
+ac57e1e96535db791a28030b2543753979fe7348	2026-08-29	[feat] support v4 dspark
+0bc9c5f940ac2e8430211ace31c23eda1c64c2eb	2026-08-28	fix:PR-29754 validate V4 Mooncake host pools
+15a21202c87c04f372ebd819a398a25c9f1492f2	2026-08-28	[mod] add opensource copyright and notice for 0.5.12
+1886b71091222034d682c1790d7e4816bb816ba4	2026-08-28	[fix][MC3-13263] resolve assign_extend_cache_locs kernel trapping issue under overlap_schedule, mtp and overlap_plan_stream
+1b9c506cbf8c58efa5e81080fe98a3e921e15941	2026-08-28	[fix][MC3-13263] resolve assign_extend_cache_locs kernel trapping issue under overlap_schedule, mtp and overlap_plan_stream
+3cc27254df65d3084970a4b5782a27595392b6b1	2026-08-28	Revert "fix: fixed out of host memory."
+3fed616d9d6353bd956513446be6185f0210fd40	2026-08-28	fix: Remove redundant mcoplib op   1. remove grouped_gemm_mctlass_int8   2. remove sgl_moe_fused_w4a16
+40d63cefb4234186dc854bead19630ea8403c107	2026-08-28	fix: Remove redundant mcoplib op   1. remove grouped_gemm_mctlass_int8   2. remove sgl_moe_fused_w4a16
+49e86ccb425744c7449cdca6eb46b5db727b1141	2026-08-28	feat: [Kimi K3 W4A8][Decode][PAE-15326] Support Kimi K3 W4A8 decode deepep+deepgemm+low_latency
+75c9bd61ec2bf462b0fc2bf3d77b7d8c27c9c26e	2026-08-28	fix:PR-29754 validate V4 Mooncake host pools
+85990af5bbc29de15711258dd90bb41391e38de3	2026-08-28	[feat] support dsv3.2
+86c071fe9c2d21a92af84f6b75a93392cd05c972	2026-08-28	Revert "fix: fixed out of host memory."
+d06858a99bffdefdad57f8ffffe51dd1dd3a5bcd	2026-08-28	fix: Remove redundant mcoplib op   1. remove grouped_gemm_mctlass_int8   2. remove sgl_moe_fused_w4a16
+e0b8594523e7fd5d7289c3ee00b6a66f5a33f73f	2026-08-28	[base] [PAE-15549] update glm53 sgl_kernel part
+f261eb651c5a72ddc4d729dea4a77585056112a0	2026-08-28	del mx-ext, sgl-kernel-custom
+1b984156dd5f03871a9c02fab36fb4d354f0c17e	2026-08-27	fix: MC3-13488 resolve Failed to attach ipc share memory handle
+2ef6bf05d782d459122dcaaf8fd8d424c1ba49aa	2026-08-27	[fix][MC3-14209][MC3-13101][MC3-13544] fix dsv4 crash
+3ef01b4eb90c79adaf9952da33b0883e70645fdc	2026-08-27	fix:PAE-15511 fix UnifiedRadixCache prefetch
+5473229e76fc7167afbe6723cc4bfdd17d9e27e6	2026-08-27	fix:PAE-15511 fix UnifiedRadixCache prefetch
+95ccb4e93566c1a7ee1a4174d728f20e4d45cdb1	2026-08-27	fix: MC3-13488 resolve Failed to attach ipc share memory handle
+9d0da87f44c332e161b41bbad174adac6ccb9f3d	2026-08-27	[fix][MC3-14209][MC3-13101][MC3-13544] fix dsv4 crash
+c11f93d814230bc4f8c610a2d4b010db476d812e	2026-08-27	[merge][PAE-13876] Support DeepSeek-R1-W4A8
+c0d46cbe6baf17c18675e78cef36b2fe8bf21164	2026-08-26	perf:MC3-13812 optimize _combine_kernel
+08eab621016cd6468986db22473cf5d52dfc9cab	2026-08-25	feat: PAE-15473 support dspark attn_tp.
+189cfcb5c2d33ce7e889e713ec273716a1affc8e	2026-08-25	[fix] prevent RMSNorm INT8 tuples from entering FP8 linears
+2765dab9920b14210f744297d2d427a0053cf89b	2026-08-25	fix:MC3-11497 SGLang environment variable substitution
+3bbd1f63dbab6afedab9da83bf5aed53a4997018	2026-08-25	fix:MC3-11497 SGLang environment variable substitution
+746b33ec9f2d07797bb53ed4511d2a186369df48	2026-08-25	fix: [Minimax-M3] change bsq and bsk
+77b8115cac2112569f4b3ce09f544e7ee6bc2928	2026-08-25	perf:MC3-13370 optimize _score_kernel
+aa877de5b1232b02d1b3834c50839e67b14e87fa	2026-08-25	feat: PAE-15473 support dspark attn_tp.
+b0c53b70afd51ab24756c4a8507415ae4e463d45	2026-08-25	[fix] prevent RMSNorm INT8 tuples from entering FP8 linears
+bacca0b1cfa7bd119dbe0443124d713a8e0d8efe	2026-08-25	fix: [Minimax-M3] change bsq and bsk
+6d011f14c8498adae16f9aa882a024f7e8596264	2026-08-24	fix:PAE-15417 use DSA for CP KV index filtering
+71cb1eabcd3461ce99e4f65420429fd9b97cbd51	2026-08-24	fix:PAE-15417 use DSA for CP KV index filtering
+e31556b94612a24dfe083601f6f9a97dc352306e	2026-08-24	feat: MC3-13864 add /get_model_info endpoint in minilb.py
+f357a19366f2472826ef0506e2e31e2ec93419ec	2026-08-24	feat: MC3-13864 add /get_model_info endpoint in minilb.py
+255e25e9dc55a65cb464edc7f56343dd49db58ff	2026-08-21	fix: MC3-12882 move model loader worker env to environ and set default value
+a0009363ad19539d85a268a70d49d4d857d3134f	2026-08-21	fix: MC3-12882 move model loader worker env to environ and set default value
+0d2ab7033b8b6c4f72b27851347d05bda5c4188e	2026-08-20	[fix] fix mamba conv state tranfer mismatch
+60c00f2d6d78d6e25523624412b40dd14a6fdfa6	2026-08-19	feat: enable fused RMSNorm+quant and fused silu+mask+quant for MiniMax M3
+a8cf54a3697e6a2e29acabb6829feb9eab57cfe1	2026-08-19	feat: enable fused RMSNorm+quant and fused silu+mask+quant for MiniMax M3
+48a28d3fd2fb968c3d60a19eab52abc468afdfef	2026-08-17	set default SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT to 60
+7b9056b341b6373c2bf2d2f23910fd1cca326661	2026-08-17	set default SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT to 60
+7bbcda33e8d2003cb16e61c2c0e913bc77b696db	2026-08-17	set default SGLANG_UVICORN_WORKER_HEALTHCHECK_TIMEOUT to 60
+468331c0ee50bd0c78854dbea497e007301e75d6	2026-08-14	[fix] lm head custom tp bugfix for nextn model
+78379870ffbcaae827394a3a0a0bcb99f88efd54	2026-08-14	[fix] lm head custom tp bugfix for nextn model
+86c311e4d8c0e4f5d9a73b6c6467f162169d255d	2026-08-14	[MC3-11893][fix] add mimo-v2.5 pure text path ctrl
+abf3ff1badb5d92298d0979d4d39bc3f204b871e	2026-08-14	[fix] lm head custom tp bugfix for nextn model
+c793765d25db4855a83f06c4a39e2a9cec25b8f7	2026-08-14	feat: support mimo_v2 mtp and fa3
+db8930ae5ff165a26bce3355e18260378c021295	2026-08-14	[fix][MC3-10748] scaling q and padding result when max_seqlen_q==1 in prefill
+14b6b13fd5eafc84bec43435e3563c636175b8d2	2026-08-13	[build][PAE-15347] Update get_version_tag.py to pin the base version to 0.5.19.
+17ba3fb6f9a073d863f379364cefdab0c693ee85	2026-08-13	[build][PAE-15347] Update get_version_tag.py to output the version as {version}+{branch}-{commitid}-{maca_version}, and adjust setup.py to adopt the native SGLang versioning  scheme.
+3dba35de4162d6c898fb7dd6ba24d91b880c6c1e	2026-08-13	[build][PAE-15347] Update get_version_tag.py to output the version as {version}+{branch}-{commitid}-{maca_version}, and adjust setup.py to adopt the native SGLang versioning  scheme.
+42131bb21a42d0e9c92df2ba1f6dd0f901842f99	2026-08-13	fix: fix accuracy issue for MiniMax M3 fused quant
+467e84205062aad0a61329218519b751a5bd582a	2026-08-13	[build][PAE-15347] Update get_version_tag.py to output the version as {version}+{branch}-{commitid}-{maca_version}, and adjust setup.py to adopt the native SGLang versioning  scheme.
+5d6229673762520e15bf13c1e9a16f4a76fe8541	2026-08-13	fix: fix accuracy issue for MiniMax M3 fused quant
+94eddd5551ecc98bad35a8e9aa305e66eedcfe56	2026-08-13	[build][PAE-15347] Update get_version_tag.py to output the version as {version}+{commitid}-{maca_version}, and adjust setup.py to adopt the native SGLang versioning scheme. version:sglang0519
+96f04ec43811eb8492ad7d2a2bb8f9787bf4e000	2026-08-13	[build][PAE-15347] Update get_version_tag.py to output the version as {version}+{commitid}-{maca_version}, and adjust setup.py to adopt the native SGLang versioning scheme. version:sglang0519
+979e4bc691a0d4defd49224024642e065c73baa6	2026-08-13	[build][PAE-15347] Update get_version_tag.py to pin the base version to 0.5.19.
+4e6c2fac237563c523797a0a6917bd5e3e4f1f3d	2026-08-12	perf:MC3-13136 optimize per_token_quant_int8 with multi-row processing for prefill
+64dd1a0bdcb798bc1656a3ea72a0aa82d9c6a076	2026-08-12	perf:MC3-13136 optimize per_token_quant_int8 with multi-row processing for prefill
+7254fabec4007273740a15287f14d31d89b45326	2026-08-12	[feat] support sbo
+c85a9474ae0f3c8ddc75c2518642a0e1d8c4e81d	2026-08-12	[feat] support lm head custom tp size
+189f9b8c04b35abe8f4e9c5e6f75c1b6653271b4	2026-08-11	feat:MC3-11876 Support enabling TP QKNorm Fusion
+1d76850f545f4eb0ea593eccee8395bf9549937b	2026-08-11	fix: fix dsv4 dspark graph capture crash.
+258db215c44454e99b4798fe631c60b3745d44a8	2026-08-11	[fix] fix bug for mimo-v2.5-pro
+68a38c66521315a831d142eddb363520c541eda1	2026-08-11	fix: rebuild DSA PCP KV after fused MLA prepare
+8832d622bf62490a0b3381aa318952ed3c5ed41b	2026-08-11	feat:MC3-11876 Support enabling TP QKNorm Fusion
+8de92b04de3b1e772659a513bde6404875d03f4d	2026-08-11	fix: remove redundant adjustment of max_bs for dp_size in ServerArgs
+92bd91a2efcfb6851f69b62609f591e078e3edd5	2026-08-11	fix: remove redundant adjustment of max_bs for dp_size in ServerArgs
+b8e337a483621c5429d53d54973168df1831d1bd	2026-08-11	fix: fix dsv4 dspark graph capture crash.
+cf1fcf1f39adb3e5b09308c77d9d0e0ed25162dd	2026-08-11	fix: rebuild DSA PCP KV after fused MLA prepare
+dad71d73bddf7efe45cfec2a48bcbd862f4bcf2d	2026-08-11	[fix] fix bug for mimo-v2.5-pro
+3ca5e0c43b4745106cfa5c2f96e56b5d46d2facd	2026-08-10	[feat] support fused_quant for prefill mctlass moe and update gdn params for decode
+3d314e338994d70c4005f9a198dc0314e464a5d8	2026-08-10	feat: support PP for MiniMax sparse index in pd-disagg
+c678d56f1811b6991ebc2ed731d836e9abe90852	2026-08-10	feat: support PP for MiniMax sparse index in pd-disagg
+3a7ae4fe9d845ae5bce8333c19c30f2ec60052f4	2026-08-07	[Opt] revert the changes in commit<224038> and use wait() instead of synchronize() to ensure performance, need to set the env variables MACA_LAUNCH_MODE=0 and MACA_DIRECT_DISPATCH=1 to avoid driver bugs
+3e17a318a45bc4000bd3a674de3b4d2ce9f2dfaf	2026-08-07	[opt] modify triton-op to tilelang-op for fp8_paged_mqa_logits
+595b66eb2b3d040c3fb0a93d6bd70b5dce9f1a9a	2026-08-07	feat:PAE-15156 Adapted model weight loading for KIMI-K2.5-FP4
+82ed9ef860e8d45dc0b7d24ccac2a9bbab7bc477	2026-08-07	[base] [PAE-15549] update glm53 python  part
+cd45cd856bcb4f80e69a45fbae8a1d8153e0b34a	2026-08-07	[Opt] revert the changes in commit<224038> and use wait() instead of synchronize() to ensure performance, need to set the env variables MACA_LAUNCH_MODE=0 and MACA_DIRECT_DISPATCH=1 to avoid driver bugs
+d17699213f7d247eb9079655c1e4d97588ea42d8	2026-08-07	[opt] modify triton-op to tilelang-op for fp8_paged_mqa_logits
+fcc9faef20335695221f6228ce7b0382bdece3a8	2026-08-07	feat:PAE-15156 Adapted model weight loading for KIMI-K2.5-FP4
+05e888415e4f6fc1f2a6db798bf20905c18119c2	2026-08-06	[feat] support glm5.2 dspark
+0c8ad8bd2ab59a6652be4a8166fc26dfb2a3682b	2026-08-06	[fix] handle fused-quant tuple in FP8 linear
+534d6a39969eaf52e3dd2c888082351035ce4050	2026-08-06	[feat] support glm5.2 dspark
+791b647f00c54b6f9b69c3e00f53d3c9b755c558	2026-08-06	Merge "[feat] support glm5.2 dspark" into mx/dev-0.5.14
+e0a9e72c4dec3119a2c14a66d99ae40e4078f125	2026-08-06	[fix] handle fused-quant tuple in FP8 linear
+f6cbd18f33c1d7960a27ca448a978d29c78c5460	2026-08-06	Merge "[feat] support glm5.2 dspark" into mx/dev-0.5.14
+17d85f9eac4834ba6256288730d185c7a2d98f5a	2026-08-05	"support fused_quant for qwen35 in decode post_attn and shared expert"
+34e50868bbb3ce5d700b62cac97fbb066c99d71e	2026-08-05	[opt] port d55756fdef Indexer single-stream profiling gate
+37daecbca1a8435cc1d58d5ad16c876f86341bda	2026-08-05	support fp8 for deepseek-v3
+4bf3c27e921aa09f2423d95cac177892ff1b22df	2026-08-05	fix: fix attribute error
+60e9969a14bd8e7ad146939460a9bb47b7fdfb77	2026-08-05	fix: fix nonetype attribute error for PD Disaggregation
+61c9cc543e4df81362cd1df5c9acafef5b3f2757	2026-08-05	feat:PAE-15049 [MiniMax H3] add model support for multimodal generation
+6309dddac8dedc16763523fa21339781a5a46387	2026-08-05	[opt] port d12882054e Indexer single-stream profiling gate
+65d687331229a32c828c618d7c5fe422e5f04c02	2026-08-05	fix: fix nonetype attribute error for PD Disaggregation
+67c4ab3a383d07632c0b7c582f4d54be4fb33644	2026-08-05	fix: adapt L2/L3 Mooncake fixes for PP and CP
+6de426cfbe181e0b6af37e9f6ca0b8a4e3e3357e	2026-08-05	[feat] modify MX_ENABLE_TILELANG_INT8_MQA_LOGITS to MX_INT8_MQA_LOGITS_BACKEND
+a0f135a0b83e7bb3bc73c2370c0bfd30b2dc9791	2026-08-05	feat:PAE-15049 [MiniMax H3] add model support for multimodal generation
+a9e38f543ebfeb63e243b45d128c42496f3a22e7	2026-08-05	fix: adapt L2/L3 Mooncake fixes for PP and CP
+b2a1b6413f13b07bde4bc27f9a206cc091590e82	2026-08-05	[feat] modify MX_ENABLE_TILELANG_INT8_MQA_LOGITS to MX_INT8_MQA_LOGITS_BACKEND
+c05ae097a9c863fc8d85afae7b72b9bb8c28e329	2026-08-05	fix: fix attribute error
+ec3d6d1d9044320b5060b569a5863b8796905ae4	2026-08-05	[feat][MC3-12841] support DSV4 by slicing out_cache_loc_swa per draft step in draft_forward
+ff4238d5cbd5893c09b21334fdbc1ad4871cad17	2026-08-05	[feat][MC3-12841] support DSV4 by slicing out_cache_loc_swa per draft step in draft_forward
+0e28cec3ff3e02e35e867415fd5b96d4a61ade68	2026-08-04	Revert "[fix] fix dp + dspark kernel trap"
+2d1d4a81231ad76e385785c9bcbb3d3c019c6816	2026-08-04	[Fix] resolve the sync issues between scheduler and forward stream, and add the missing metadata for spec-v2 and overlap schedule situation with cudagraph on/off
+2eeaaa9e5944284fece3e5fe41bea810a0824776	2026-08-04	Merge "Revert "[fix] fix dp + dspark kernel trap"" into mx/dev-0.5.14
+3a865ddf69a9c55f9d3f241e9d0332c14f926724	2026-08-04	Merge "fix: remove unused draft model KV transfer branch in disagg" into mx/dev-0.5.14
+40dafadb4fb3c3f49650b10c3484db32d727ccf0	2026-08-04	Merge "fix: remove unused draft model KV transfer branch in disagg" into mx/dev-0.5.14
+4bfd5e06b85451c0c9fd4ee165338384c6c4662c	2026-08-04	[feat] support dsv4 fused_quant
+53ffb4365de891e05c92d180ea022e9a7de1567b	2026-08-04	[feat] support pd-disaggregation for dspark
+54170d834a38c045fbb9aababb9d4f3d61685748	2026-08-04	Merge "[Fix] resolve the sync issues between scheduler and forward stream, and add the missing metadata for spec-v2 and overlap schedule situation with cudagraph on/off" into mx/dev-0.5.14
+590f0f8def8ef80c7d2956a6838f5bca6204fbd7	2026-08-04	[feat] support dsv4 fused_quant
+65c50b829901197af1b031f675a19613c23b61d4	2026-08-04	fix: remove unused draft model KV transfer branch in disagg
+6aa4be1cd4f02ba3cfa5b7bffa95565ebb087584	2026-08-04	[Fix] resolve the sync issues between scheduler and forward stream, and add the missing metadata for spec-v2 and overlap schedule situation with cudagraph on/off
+6bd462a73372495adb30874ce1dc8e6a71b5a2e2	2026-08-04	Revert "[fix] fix dp + dspark kernel trap"
+895c64951518fdaaedfd2a794cafdbe04b7d1ee1	2026-08-04	fix:PAE-15102  Fix TypeError in DeepseekV2 MLP with compressed_tensors
+ac116fc078ffd9f7b423a11d6a6433a42447b8f1	2026-08-04	[feat] support pd-disaggregation for dspark
+b21861d05149215845937d3d567d234f56c1a43d	2026-08-04	Support piecewise CUDA graph with NSAThis reverts commit 364c1b51524c5c7da78108b502146180f1e7c16c.Change-Id: I5e5f71ed23b25499173a568139c5e613a1b5d925Change-Id: I79365742e93f48e7e62ece2b5c97a23dc646100a
+bd21a1300ffbe33c857ca12ef9bbeea67c65b9e0	2026-08-04	fix: remove unused draft model KV transfer branch in disagg
+c7e620bb1b5ac5ffe6a95f50e5a17993fcaf6b87	2026-08-04	Merge "Revert "[fix] fix dp + dspark kernel trap"" into mx/dev-0.5.14
+e33e9ee6aa845b58ebc2b925e0df10bee49dfde2	2026-08-04	Merge "[Fix] resolve the sync issues between scheduler and forward stream, and add the missing metadata for spec-v2 and overlap schedule situation with cudagraph on/off" into mx/dev-0.5.14
+e5b47bcbd0b9d0ac68f17fe5df5f86a6a525e588	2026-08-04	fix:PAE-15102  Fix TypeError in DeepseekV2 MLP with compressed_tensors
+1ed69f74e05763114c2aaa8ad4ae09306a9b3ff1	2026-08-03	[Feat] Support SBO combine feature
+28211d3d7d93d19fa7b58c1c74ce8af21415893c	2026-08-03	[fix] fix qwen3-397b  dp attention error
+3da63cb78bd416162a95bb9a619ab6bd0fc3b786	2026-08-03	fix: fix fast prefill plan missing arguments error
+44eafe1edcd7d7bf6116117de69dd06673b0b3b1	2026-08-03	fix: fixed out of host memory.
+46f29e095fa913189ad6dc1f9fb7601beab3a553	2026-08-03	Merge "[feat] migrate fused RMSNorm FP8 tuple support" into mx/dev-0.5.14
+71ac07febe2d8cdc5ffa70c74b8537136db9563d	2026-08-03	fix: fixed out of host memory.
+a1abc3cc211109901d9aec3def1d1bc387f4ddca	2026-08-03	[Feat] Support SBO combine feature
+a60ded3145a0ffcde1beb23e8aaa95d168030dbe	2026-08-03	fix: fix fast prefill plan missing arguments error
+a765346b74b0c836dcf874e1ed8e179cdc0307bd	2026-08-03	fix: fix fast prefill plan missing arguments error
+abde0f9e283d120c3fdfe16631e37d8f958362da	2026-08-03	[Feat] Support SBO combine feature
+d59479376d7295547a4699aafabc2d13f58eed22	2026-08-03	Merge "[feat] migrate fused RMSNorm FP8 tuple support" into mx/dev-0.5.14
+dd0caf31a5d0ff4d6f52a2f96507364200da994f	2026-08-03	Merge changes Iedce82bd,I544bfcc3 into mx/dev-0.5.14
+e1e5f161a33914decafe0cc8099f354c78207492	2026-08-03	Merge changes Iedce82bd,I544bfcc3 into mx/dev-0.5.14
+f1c2cfc5c87852b8f3954365d741b893f68ec7d0	2026-08-03	[fix] fix qwen3-397b  dp attention error
+f306b74aebcf5e44baee52ab816278cd9c6f113c	2026-08-03	[feat] modify FUSED_RMSNORM_QUANT to MX_ENABLE_FUSE_RMSNORM_QUANT
+f65de2e51e7e99057cb9b744629cffb57d322d48	2026-08-03	[feat] modify FUSED_RMSNORM_QUANT to MX_ENABLE_FUSE_RMSNORM_QUANT
+c36998f2ab5dbc1c80477a2279f622e6199234fa	2026-08-01	fix some pp and add features such as tuncate
+8a6536e4bdd8112b1472ce79e77473b9d752c775	2026-07-31	feat: add MiniMax M3 support with fused quant and sparse attention
+8cbfa280043a92803395e40f6bdeadd7316d22f3	2026-07-31	feat: add MiniMax M3 support with fused quant and sparse attention
+21f12c266bdb7f19bc7558ee61da0a7456be2e7d	2026-07-30	feat: add C550 fused quant support for MiniMaxM2 DeepEP
+2bb9bafadab538d2ee9023161a9b244826929e19	2026-07-30	[fix][MC3-12826]fix the bug list index out of range
+56d1279e348bd52803bfdeb07d78dcf85bb5dd9e	2026-07-30	[fix][MC3-12826]fix the bug list index out of range
+752c190c6313699e782388ef90036cd3e90f981b	2026-07-30	feat: add C550 fused quant support for MiniMaxM2 DeepEP
+763df57cd43e5a4770c6d73128d2ec574154fb06	2026-07-30	feat:MC3-12303 support Qwen3.5/3.6 dspark(static & compact) using flashinfer backend.
+9ab0b31c730696019713d9e4c44380aef4c0344d	2026-07-30	support qwen35
+a03525e328e0a4819c2dece7532751460451cc76	2026-07-30	feat:MC3-12303 support Qwen3.5/3.6 dspark(static & compact) using flashinfer backend.
+b30f576c3e670fd71adc337c0f720b40f0113d7a	2026-07-30	feat: add C550 fused quant support for MiniMaxM2 DeepEP
+c5bea8d198a59848a27caa15ffd24a394c63b5a9	2026-07-30	[fix][MC3-12826]fix the bug list index out of range
+dcf6a53b647806fb425babef77286d727a740a27	2026-07-30	feat:MC3-12303 support Qwen3.5/3.6 dspark(static & compact) using flashinfer backend.
+e7fb99a4c9c9cff8925e9103ae727f5f22fc3057	2026-07-30	[fix][MC3-12826]fix the bug list index out of range
+f95f88ce70cc57a5b0b3ce4f6f379c7563f42c1b	2026-07-30	feat: add C550 fused quant support for MiniMaxM2 DeepEP
+fa225bee40d2e61e6673563b94d98946b0ddeb20	2026-07-30	feat:MC3-12303 support Qwen3.5/3.6 dspark(static & compact) using flashinfer backend.
+0a40bf1b23ae81668519a934e17a4c1e0a4f5588	2026-07-29	Merge "[Feat] add DPLB feature with shortest-queue loadbalance method" into mx/dev-0.5.14
+349db8ef2263deb07004ca7feb9e2f80a24c0d68	2026-07-29	[feat] migrate fused SwiGLU activation quantization
+3602e57458dcb8def55a4afbd5c4e08753a39b93	2026-07-29	[feat] migrate fused SwiGLU activation quantization
+46c8471d63187020068430a3fd64848d1a9d511d	2026-07-29	feat: support DSpark with EP
+5371251f38cd010ad125961d5be898cd4fa9bb19	2026-07-29	feat: add fused quant and DP attention support for MiniMaxM2
+6af60de7abb27f83a4ee7754046204c4190d851f	2026-07-29	Merge "[Feat] add DPLB feature with shortest-queue loadbalance method" into mx/dev-0.5.14
+6e0683eb56ec0e5f4f7d5804054ca2aa117594c4	2026-07-29	feat: support DSpark with EP
+7dd010a2528247d5d5b0129f514724ffcac2e6a7	2026-07-29	[fix] migrate 29f2d276dd to fix DeepEP/MxMesh dispatch mismatch
+83857797ef28dcd52153c96e17513c001187fefb	2026-07-29	feat: add fused quant and DP attention support for MiniMaxM2
+86399e3028c1e96ba7fdeaca5506c50287aa7f3c	2026-07-29	[fix] migrate 3b9b7b26e6 to fix DeepEP/MxMesh dispatch mismatch
+8c74191559c9e42cf4a508f851d2de03fb553109	2026-07-29	feat: support DSpark with EP
+e4ebe879c1545dad88ce962a14abbcd70e47789c	2026-07-29	[feat] migrate fused RMSNorm FP8 tuple support
+f728452db352db17d3ecd12bb4df55a05fe5e23b	2026-07-29	[feat] migrate fused RMSNorm FP8 tuple support
+fd516aabf930c31e610f6fbf7ccb764d7269b28e	2026-07-29	feat: support DSpark with EP
+0c40365857340bd156f23e7cd2037d29cc7a095f	2026-07-28	[Feat] add DPLB feature with shortest-queue loadbalance method
+24cd996d19d5223e248230b16bb3537dc072b5ff	2026-07-28	[Feat] add DPLB feature with shortest-queue loadbalance method
+54d2033c0f6b995571f43133313e1e28543bc067	2026-07-28	[feat][PAE-14952] Support Kimi-Linear-48B-W8A8
+9ef219d71f46f15f0dd546339b64c95f41925ff7	2026-07-28	[feat][PAE-14952] Support Kimi-Linear-48B-W8A8
+c233767eac885e790420ea90a3ae4203673ba036	2026-07-28	[Feat] add DPLB feature with shortest-queue loadbalance method
+161b39043a551ce8e2047f5d6130e263c9e319a0	2026-07-27	Merge "[Feat] support lm head custom tp size" into mx/dev-0.5.14
+19a78b494672694f74e8e2b5485a830790445cf4	2026-07-27	Merge "add fused quant feature for SiluAndMul and resolve the warm-up issue in dsa backend" into mx/dev-0.5.14
+27b85ec7fd9c5fe30eaac487b15cb2469ee05f67	2026-07-27	Merge "[fix][MC3-11819] fix silu_and_mul_masked with swiglu_limit" into mx/dev-0.5.14
+2a35f6f89aaaeda2f062c42034daa78721c51967	2026-07-27	add fused quant feature for SiluAndMul and resolve the warm-up issue in dsa backend
+3cfa9f8df747ab83ec1c5a492f61d1fcbb562963	2026-07-27	add fused quant feature for SiluAndMul and resolve the warm-up issue in dsa backend
+510fb813171a2831b80ebe0ab720df86148da2ce	2026-07-27	Merge "add fused quant feature for SiluAndMul and resolve the warm-up issue in dsa backend" into mx/dev-0.5.14
+51d2a039f94d5b27db90e00c39d89c7d7732fc6d	2026-07-27	[PAE-14951]feat Kimi-Linear-48B-A3B-Instruct
+70e410d36e662437b0905748585241f8c3bde054	2026-07-27	[fix][MC3-11819] fix silu_and_mul_masked with swiglu_limit
+7b5cae1d7b5f740bb1cdd9e5d65806848197110e	2026-07-27	[fix] fix dp + dspark kernel trap
+a208b6aaeb759bb25244eda58a90f9f1519d316c	2026-07-27	[fix][MC3-11819] fix silu_and_mul_masked with swiglu_limit
+a52309deeef05157c82f86cddf0202ceeede4cc8	2026-07-27	[Feat] support lm head custom tp size
+d7c2af2db4517cf6d5d82b94dcd3888515dc66d9	2026-07-27	Merge "[fix][MC3-11819] fix silu_and_mul_masked with swiglu_limit" into mx/dev-0.5.14
+dffdea3ae046fdc5af5e296a5b9e97e9b552fd49	2026-07-27	[PAE-14951]feat Kimi-Linear-48B-A3B-Instruct
+e4ded48a42d8b8e2b6de47f684cd300da8264699	2026-07-27	Merge "[Feat] support lm head custom tp size" into mx/dev-0.5.14
+f3a141bc67623eb50e934637305e13d0bdc9a34a	2026-07-27	[fix] fix dp + dspark kernel trap
+f75c42ea5b888e770a8bad259114bbca1a84e5e2	2026-07-27	[Feat] support lm head custom tp size
+0ece3068fb6f002882db587a0fe7547e0f734dad	2026-07-24	del extra function in deepep.py and add the missing is_hybrid_swa declaration in schedule_batch.py
+146c94f52edce0e4d7ed86782b7d0653e6bef16f	2026-07-24	Merge "[fix] Remove deprecated modification from SBO" into mx/dev-0.5.14
+14b568aa4e15d8b56ed5f2c7c8f76eddf7a0f44c	2026-07-24	[fix] Remove deprecated modification from SBO
+be6bae9bd0c0278bd885102c7d8652e91fb491b4	2026-07-24	[fix] Remove deprecated modification from SBO
+ca8d3ec653f33ea6678117947f39b88d3599b1db	2026-07-24	del extra function in deepep.py and add the missing is_hybrid_swa declaration in schedule_batch.py
+f365250656c97f354f6de2a9fc62825da9b2f521	2026-07-24	Merge "[fix] Remove deprecated modification from SBO" into mx/dev-0.5.14
+87135d20b8f1559b2fc038bac74749d9959b3403	2026-07-22	[Feat] add glm5.1 model support and optimization
+c017f8c5c1c73222c905d2cda01a5d16138c39be	2026-07-22	[Feat] add glm5.1 model support and optimization
+27b5238ca9e3588da3c54d1bc72bf33c56d2a638	2026-07-21	[fix] Add OpenAI dependency and fix profile request type bugChange-Id: I1a05546c58346845deba457a1405b2086c6f1c38
+2874a65311cdcbcd4afda313f943b268c37cac0f	2026-07-21	[fix] Add OpenAI dependency and fix profile request type bugChange-Id: I1a05546c58346845deba457a1405b2086c6f1c38
+53ede9a3a56ad6b678751668ee7f25bf270bef7e	2026-07-21	feat: PAE-15639 add glm5.1 model support and optimization
+93779ea88a17ce00ee51c1418b471649a217f1c3	2026-07-20	[revert] DSA indexer fusion bug causing excessive memory consumption. (#29576)
+9dd41a65bb627b348b99e83727738614497a052c	2026-07-20	[revert] DSA indexer fusion bug causing excessive memory consumption. (#29576)
+bc0c23c81f117b1e2226b1c584e794231fde4885	2026-07-20	Merge "[feat] Support glm52 ep." into sglang-0.5.12_rel3.7.1-dsv4
+5c709cf9bab9e8079e53bf10e885806b711dcfff	2026-07-19	Merge "[feat] support MX_SGLANG_OPT_MQA_CHUNK." into sglang-0.5.12_rel3.7.1-dsv4
+209818f6979b14e88eb3a123934dcbef3f1f44e0	2026-07-17	[feat] support MX_SGLANG_OPT_MQA_CHUNK.
+57b2340478b10ee30f266217cbe1e06bb5c2cc1e	2026-07-17	[fix][MC3-12419] fix the triton.runtime.errors.OutOfResources: out of resource: shared memory
+906d6f4aa3b751c195ac449174edfd5e60cc67ba	2026-07-17	[fix][MC3-12419] fix the triton.runtime.errors.OutOfResources: out of resource: shared memory
+bfbf860f7c861f13da29c7b3c16087125c892d37	2026-07-17	[fix] Remove prefill judgement for fused_quant & deepgemm
+c195868577de6be866629cad37b342ba3c03638c	2026-07-17	[fix] Remove prefill judgement for fused_quant & deepgemm
+1f3abac419b789a55eb8e45acba3f584d296b16a	2026-07-16	[feat][PAE-14514] w4a16 perf opt  600U
+21775092b73a8dcb03ebe3d755fb69f54e1ff4f6	2026-07-16	[fix] fix compressor not impleymented error and dspark load weights error
+4d2cb49e4555d0243db67da664f35efc8b4add06	2026-07-16	[fix][MC3-12087] set default model loader woker to 4
+73b995f7ece3bf232a8b176bb18d2ecabc5eb847	2026-07-16	[fix] fix compressor not impleymented error and dspark load weights error
+bba419ced6092c51d308e8597f804a4d1e146593	2026-07-16	[docs] delete unused tutorial
+e06e5c5718e8e6553f4aca4440d1ba9bc54a1dc2	2026-07-16	[feat][PAE-14514] w4a16 perf opt  600U
+426640bf5d47d8c6469cdcae753308f2010fa0df	2026-07-15	[feat][PAE-14514] support dsv4 w4a16
+583f334722eb52de6119118d985b71ee779d5e5f	2026-07-15	[feat][PAE-14514] support dsv4 w4a16
+601e2b094021127a0a417d746100156f0ea3cdbb	2026-07-15	[feat][PAE-14514] support mxmesh/deep_ep for 600U/600
+8445ead59ccc55126edbbbcd5e03a78636634f76	2026-07-15	[fix] glm kernel trap
+c2372381918386412b6849a1a070efe7e20dc01f	2026-07-15	[feat][PAE-14514] support mxmesh/deep_ep for 600U/600
+03cc74ab12d4db9cee6da955fa101a894ad8c552	2026-07-14	[fix] fix load weight error for ds v4 block quant model
+05cb102a67938b97e1400e7affc4280ecd6a179c	2026-07-14	Revert "[fix][PAE-14431] Issue of pickling duplicate transformers_modules"
+28c3b18d799c0ca9101c4e8fc2be90c6d045100d	2026-07-14	[fix] fix compressor not impleymented error and dspark load weights error
+3e526966e0e14854a66a00cea2ea971b4e96d1c0	2026-07-14	[bug] fix  r1 and minimax m3 error
+41f3c31eb133a647b7bd5d296217f0905965fa85	2026-07-14	Revert "[fix][PAE-14431] Issue of pickling duplicate transformers_modules"
+774c524e3c6cc09a9cba258d13877ef635402ea5	2026-07-14	[fix] fix load weight error for ds v4 block quant model
+ce9ed22e893158ebfaf0a2ad00beffea32978b7b	2026-07-14	[bug] fix  r1 and minimax m3 error
+03490953475a380eb51b284f25d487822440489a	2026-07-13	[fix][MC3-12078] reduce dsv4 load model thread by env
+25fa33eab3442839cfc1fb94cb62c0294ee3bbe8	2026-07-13	[fix][MC3-12078] reduce dsv4 load model thread by env
+2727bfc711510ea9603b652fc91339a04df53728	2026-07-13	[fix][MC3-12078] reduce dsv4 load model thread by env
+7ade63a30035d0820391a9e27b954c4351758e2d	2026-07-13	[PAE-14479][dsv4-spark] temperature sampling support
+ad192405dbd93f22932e5549b61a5b8e4b5f25e0	2026-07-13	[fix] fix dcp + mtp + dp error
+b91dc0054ffe8c3cd95c52553f1aa70e2563c172	2026-07-13	[merge] Enable shared experts multi-stream via export SGLANG_ENABLE_SHARED_EXPERTS_MULTI_STREAM=1
+cc26ab360f55f2ff645a560fd036d3faedc253e4	2026-07-13	[fix] fix dcp + mtp + dp error
+cca899f843ec35ec12434ba122c7dc060ec5f47e	2026-07-13	[PAE-14479][dsv4-spark] temperature sampling support
+d9ca4af7ea8f5a831292b92f2de1a779844a5a50	2026-07-13	[merge] Enable shared experts multi-stream via export SGLANG_ENABLE_SHARED_EXPERTS_MULTI_STREAM=1
+13c06a3bbf15f96ec23ef8a22694854f8f50d2a8	2026-07-11	[PAE-14479][dsv4-spark] 1.add w8a8 support 2. add idle batch proc for dspark
+3d1322c7b453d94c3cd0bb90728f8f71a64ec773	2026-07-11	[PAE-14479][dsv4-spark] 1.add w8a8 support 2. add idle batch proc for dspark
+0f370d1c64bb3a2b63ec4ec78f9c974b1e0aff34	2026-07-10	[fix][MC3-12041] PCG trap fixes and performance enhancements of Minimax-M3
+a8ef213b30e7cbe1f34f20c7f7c89f8f663c8ec6	2026-07-10	[bug] fix mimo merge error
+ac3d46ac4386608a4f3e95336a044496fa837dd8	2026-07-10	[merge] support deep_ep normal
+bb1f4949b63edb8adf231b5aa4db762bf98c28e4	2026-07-10	[fix] mimo merge error
+c83c63b254e4764047ec571d09d847f81cce4edd	2026-07-10	[merge] support deep_ep normal
+d0225524ae835defee280474abb61533a47b1ce4	2026-07-10	[bug] fix mimo merge error
+d22b8097ff4e848419ee7e6650309c3fbbd2141f	2026-07-10	[fix][MC3-12041] PCG trap fixes and performance enhancements of Minimax-M3
+ddc28c50ce144138acb09de484a521bf6a9f12c9	2026-07-10	Support diffusion in 0.5.14 v2
+dee289f07e820da0ecce25ce2b4e2cb069dfdfa5	2026-07-10	[fix] mimo merge error
+eac300cdd0d6f030f28908198fc59626aa5c2209	2026-07-10	Support diffusion in 0.5.14 v2
+2705370cb3add37d4d1bb269cc3aecaef6a07314	2026-07-09	[feat] fixed eplb and align_size.
+317f809f1f42ce18b15e11017cd0792927388494	2026-07-09	[fix] fix dspark patch merge problem
+43615ba51f4897c75b7c130712087a2856ed8faa	2026-07-09	[fix] fix dspark patch merge problem
+f1c735dae2c7f124020a3f8bf81665fb6e65306b	2026-07-09	[feat] Support glm52 ep.
+3a14f96ef7ac0caefd39a5bb102959ce397d8b8b	2026-07-08	[feat] support dcp
+3feb95061098083cde70acdd003783740fb0f355	2026-07-08	[merge] adjust graph max bs default to tp_size/dp_size
+773a9dcf69916410e61c849dc874897d5fa701cc	2026-07-08	[merge] adjust graph max bs default to tp_size/dp_size
+b9d00e2af725c645e0607a19aa478827b05515a9	2026-07-08	[feat] support dcp
+20d05f1694d6cc9ada40e8a5b105a8d357bca8d8	2026-07-07	[feat][PAE-14504] Add mcoplib for 0.5.14     1. Add mcoplib support     2. Fix some new errors from 0.5.14
+dc5bcbe207ac34843fc0518979d76a6abbe97021	2026-07-07	[feat][PAE-14504] Add mcoplib for 0.5.14     1. Add mcoplib support     2. Fix some new errors from 0.5.14
+ddfb66386cffa67b37cdf4ad68835c136a17a8fe	2026-07-07	[fix][MC3-12037] fix glm5.2 precision bug
+02e3e155650908db4198f2f7e3f1a5c600413bf6	2026-07-06	[fix][MC3-12060] let cuda_graph_bs divisible by cp-attn-size
+0ddd77d03159b5af9cee607b8be81a85b8a5641b	2026-07-06	[600U] support fp8 indexer cache
+3dba04d254b58073b876ddaba2f57846dafe0fb9	2026-07-06	[600U] support fp8 indexer cache
+5ce5a4f9f482774b70bfb167ffaa14d80d6116cb	2026-07-06	fix enable-atten-input-scattered
+6949c7dadb566841e156a3f7d159edcd2a2cae7e	2026-07-06	[feat] add env MX_DEEPEP_DISPATCH_PACK_ALIGN_SIZE default to 512.
+c01cbf159965793e78ed654804ad60dc408df625	2026-07-06	[feat][dsv4] base on integrate flash_mla_sparse_fwd (#25418). add bf16 support(native fp8). (cherry-pick from zhezhang  eafd1cd3428d03c6e6f6e69c75869429d661cd8a)
+c313d31d2a2b79b8554a7810afe297b32628b69f	2026-07-06	[fix][MC3-12060] let cuda_graph_bs divisible by cp-attn-size
+d62eeed0b8ad79a21b02aca8059ac5f59763d5ab	2026-07-06	fix enable-atten-input-scattered
+e70ddfd037507c3f8fc55463cf28c240bcce1919	2026-07-06	[feat][dsv4] base on integrate flash_mla_sparse_fwd (#25418). add bf16 support(native fp8). (cherry-pick from zhezhang  84ec13a1abec98267fc253cf05f01e35edac5091)
+f0b7bc18198cdf727dd47d11736e7000fc736157	2026-07-06	[fix][MC3-12060] let cuda_graph_bs divisible by cp-attn-size
+15ec21a5b0d6213cbaa6c404936207a1a2a58bef	2026-07-05	[opt][dsv4] Add fused_hc_head for DeepSeekV4ModelNextN
+5ac4075bb543caaeb938cf54e377b326a5f7a531	2026-07-05	[MC3-11027][dsv4] 1.norm rope fused op add bf16 support for compressor_v2  2. q_indexer_rope_hadamard add int8 quant  3. fused_store add int8 support for compressor_v1
+6c7827855091eea8a982716b27eda898f1d51f0d	2026-07-05	[PAE-14642][dsv4] support ds-v4 1.kv-cache add bf16 support (native fp8) 2.index-cache add int8 support (native fp8) 3.fix moe shared_expert repeated accumulate 4.avoid mhc_pre + norm precision problem
+6f09c2b825ff8cc716a5dd32fb1806629b7c05fd	2026-07-05	[dsv4] support  dsv4 mtp. draft model is w8a8 quant.
+7bdd91f50f089866d362e627decbaebdd359b9eb	2026-07-05	[dsv4] support  dsv4 mtp. draft model is w8a8 quant.
+9380be623fb7a9ae46456985d936f0175ccc52ae	2026-07-05	[PAE-14642][dsv4] support ds-v4 1.kv-cache add bf16 support (native fp8) 2.index-cache add int8 support (native fp8) 3.fix moe shared_expert repeated accumulate 4.avoid mhc_pre + norm precision problem
+a038f5ec1f2aee8739859ec73160996c679ec246	2026-07-05	[fix][dsv4] dp+mtp hang
+a1d33664e5dd0eccb81b8d474876df959dd3e737	2026-07-05	[dsv4] 1.dp-attention support dp_size!= tp_size. cherry-pick from pull 23933     2.dp idle_batch proc
+b1482352f63b4444b96db5f56a3f0707977cab56	2026-07-05	[MC3-11027][dsv4] 1.norm rope fused op add bf16 support for compressor_v2  2. q_indexer_rope_hadamard add int8 quant  3. fused_store add int8 support for compressor_v1
+d0bb25917229e85dd4711eda0e0470ac2dd9c4e4	2026-07-05	[dsv4] 1.dp-attention support dp_size!= tp_size. cherry-pick from pull 23933     2.dp idle_batch proc
+e0dd9d0781055b8124873a5eace6fc1627f71f3a	2026-07-05	[opt][dsv4] Add fused_hc_head for DeepSeekV4ModelNextN
+f64ae9f76a7586804ace192f5f45b402bd7f2e10	2026-07-05	[fix][dsv4] dp+mtp hang
+3c0adc9ed0ba2c6c62e7ce788963d660a258281c	2026-07-03	[feat][PAE-13863] revert set_key_buffer_fused judge
+67f60576314296ad75ec45adb53eadbcf894e769	2026-07-03	support fp8 for deepseek-v3
+77e390cd1e222701897432adecabf4e6ec939600	2026-07-03	support fp8 for deepseek-v3
+883f87ae3d800f219b323663436f86fc78ffe020	2026-07-03	[feat][PAE-13863] revert set_key_buffer_fused judge
+91e326d7bb515b583eb1da06b7620e843226d0c5	2026-07-03	[fix] fixed bug for glm5 ep.
+af777f3e00f032ea564e63c246c6dab2d390c464	2026-07-03	[fix] fix deepseek-v3.2 errror
+b835cce1c26067f6b2fd04c269fbb7939e930848	2026-07-03	[fix] fix deepseek-v3.2 errror
+b87bba0a673fb100d084bb53c13260469897b13d	2026-07-03	[feat][PAE-13863] support ds-v4-flash-fp8 and mxmesh ll for 0.5.13
+e390a4d66dcc1a08ac19f9de0cfd9d85350d2f0f	2026-07-03	[feat][PAE-13863] support ds-v4-flash-fp8 and mxmesh ll for 0.5.13
+3e57a200445240175560e348b9fa3e73962987be	2026-07-02	[MC3-11893][fix] add mimo-v2.5 pure text path ctrl
+9024beadf6430db164d9b1d8c76c6e5ebc03ec49	2026-07-02	[merge] Add ttft p50 and p90 to bench results so so
+c7c8e7a361535e7abcba0c1ac54b750421369434	2026-07-02	[merge] use metax moe_fused_gate and add mctlass api Change-Id: If25b73c10ca88a3d47117a94ee025436bbbe15bd
+cf5ca6c84292acfab2ff488a0112e5455eb966f0	2026-07-02	[merge] use metax moe_fused_gate and add mctlass api Change-Id: If25b73c10ca88a3d47117a94ee025436bbbe15bd
+dc29214323eabbc8df5770827c9e2cfbfdcd3677	2026-07-02	[MC3-11893][fix] add mimo-v2.5 pure text path ctrl
+dccb8eb7cef892859763f393969f9131ca6548e3	2026-07-02	[merge] Add ttft p50 and p90 to bench results so so
+fe7ac69439be12c9153b603ff745914dfa0669fb	2026-07-02	[merge] Add ttft p50 and p90 to bench results so so
+161a416d68aaddf821eb94353c8b239f66e0ebaa	2026-07-01	[PAE-14400]Update ContinuousGroupedGEMM call for dsv4 deepep normal mode
+2211cfe85365653a400d5801321a2ca9caf620b7	2026-07-01	[PAE-14400]Update ContinuousGroupedGEMM call for dsv4 deepep normal mode
+22d654e70e2d933ff1d94589879e24292150e172	2026-07-01	Support piecewise CUDA graph with NSA
+81ce03ee146728e1ee40c4d986956624418c3606	2026-07-01	[fix][PAE-14298] Fix the accuracy issue in All2All + PP
+83643e1bf6786eb83806ffd259251c1634f70fd1	2026-07-01	[600U][MC3-11864][MC3-11709] fix dsa model occasionally AttributeError
+9412037e4087c362a7697c8767e2c5320ddeb5f9	2026-07-01	Support piecewise CUDA graph with NSA
+a4b316c1cbd7d9a7cac6c420b2c69655e9fc2bd7	2026-07-01	[fix][PAE-14298] Fix the accuracy issue in All2All + PP
+b599965c3e609a9f48e76aab6ab8e7e8586c1b92	2026-07-01	[fix][PAE-14298] Fix the accuracy issue in All2All + PP
+0fcb7092fc017aa5ecbd47634af2afd4618899d4	2026-06-30	update transformers to 5.12.0 for acc test
+111ef48d4b3ec9b9a7f731762b318e5a5f752387	2026-06-30	[feat] support glm5 EP.
+27c8357864670f801a0b588d78e43e592e7e4423	2026-06-30	[fix] fix qwen3.5 397b error
+30119cb5a2b6530213c361e02ab9ba7c01f8cd4d	2026-06-30	[fix] fix qwen3.5 397b error
+3c52e6e15f2ca71dc25959ad91193698ac3421eb	2026-06-30	support mxmesh ll for 600U
+51dbc4b41317aab2b084c743edcaa2a4336d7979	2026-06-30	[fix] fix qwen3.5 397b error
+6076a61c3c14c91a6481e357e02d78f900870def	2026-06-30	[feat][PAE-14412] support mtp + dp + dcp on flashmla backend
+618d6d3b4c0c38025f8405271ea461a6d4f993b0	2026-06-30	[feat][PAE-14412] support mtp + dp + dcp on flashmla backend
+8f82d2ce23049f9238fe1ef459786a1a561925e7	2026-06-30	update transformers to 5.12.0 for acc test
+a4251a2b1091c29b05c7b87ba41f02757fde832d	2026-06-30	support mxmesh ll for 600U
+cb245643df84220d0308802bd6cc040ce0ce6858	2026-06-30	[fix] MC3-11819: fix silu_and_mul_masked with swiglu_limit
+e1e9e4e40247059964fc9a7a9286f85b1953ff30	2026-06-30	update transformers to 5.12.0 for acc test
+44f26e3d9a9260cf45f62c7bf0858d502736f9e3	2026-06-29	[feat][PAE-13340] support hicache and hisparse for GLM5.1
+71916cc6f01e722e101b0d2fcc6408c7e3c46803	2026-06-29	[600U] [PAE-13992] support mctlass moe python api
+b6373da8826a191606b8b8cab85e9a0ac06c8a48	2026-06-29	[fix] MC3-11697: fix EPLB mapping for TopK path
+d060d1974b227a7970a005ed2b111c7c9879fbbc	2026-06-29	[feat][PAE-13340] support hicache and hisparse for GLM5.1
+e013a28d437eac180137a642e37dd7c127388641	2026-06-29	[600U] [PAE-13992] support mctlass moe python api
+5a078b8e4c1ca0440b057410bfe1098ff867814b	2026-06-28	MSA prefill triton ops tuning
+7b7ddbbe30770d0c9ae217d0413715cb7cca3814	2026-06-28	MSA prefill triton ops tuning
+9b5caea681ba28693dec5b9556cf2e15fd254504	2026-06-28	[fix] support minimax-m3 PCG
+d3bd7a153fef5f4e98e9cfe0e05b44ebe1c70e9f	2026-06-28	[fix] support minimax-m3 PCG
+063436401958d20c47c9fadb5d5e473534559f21	2026-06-26	support mimo_v2 mtp and fa3
+14cb917e653b797edf6ed1dc5619cf5adf2cb585	2026-06-26	[merge] triton support mimo flash
+3d6ca6a25d6e48bff0a68d2dfcf621eb2e95a362	2026-06-26	[fix][MC3-10660] make sure prefill and decode batches not be mixed when dp-attn in mimo
+88e90117eac2c91c51dd9199d74e4fa94eef8769	2026-06-26	[fix][MC3-10748] scaling q and padding result when max_seqlen_q==1 in prefill
+8fe383869f74e0aeb76c930ec65c48b950e7ecb5	2026-06-26	support mimo_v2 mtp and fa3
+9e4d6c6287e68da35437091ebbdcbe736d4c77d1	2026-06-26	[merge] triton support mimo flash
+a7ebbc9b0ad9cad57100892fe8203c0bd4ea6d2a	2026-06-26	[fix][MC3-10748] scaling q and padding result when max_seqlen_q==1 in prefill
+adc8cb2c9397beb096b0337ee9f5fc0f57728db0	2026-06-26	support mimo pd disaggregation
+dd357eb9e9b84361d31c553db62631285c01f224	2026-06-26	[fix][MC3-10660] make sure prefill and decode batches not be mixed when dp-attn in mimo
+ea7f5372a99b078667d7026cca6daefb37dc18a7	2026-06-26	support mimo pd disaggregation
+f440f1c5a48c1e92c7301cc479989e936e6a970b	2026-06-26	[fix][MC3-10660] make sure prefill and decode batches not be mixed when dp-attn in mimo
+f606f38001365a2cce3cac832c863d83742796c3	2026-06-26	[fix][MC3-11786] dsv4 topk share mem too large for C550
+03e28fd19239efcf746ccaa7789c8c6d2d7f0087	2026-06-25	[fix] fix qwen3.5 397b index error
+12f86deda25a0de05c0e4fd11c5db08c6bc2d3fc	2026-06-25	[fix][PAE-14431] Issue of pickling duplicate transformers_modules
+3710e3a77ea3f9fdf59223c798d2cf3de8344bbc	2026-06-25	[feat][CCPM-8919] add C500-tuned maca_attn vision attention backend
+7288682c60735cd5a5f30c64e942f8d885c67bcc	2026-06-25	[fix] fix qwen3.5 397b index error
+7e6d77f3bc8e04b465ce4ce9d422b810d844f5d2	2026-06-25	[fix][PAE-14431] Issue of pickling duplicate transformers_modules
+8711e0ace6fd9e3e9e08a2b5f456497d82ec2526	2026-06-25	[feat][CCPM-8919] add C500-tuned maca_attn vision attention backend
+b53d7f54525b35f7580251178104e8c1d27b47d5	2026-06-25	[feat][CCPM-8919] add C500-tuned maca_attn vision attention backend
+ca651f39ad3ff80580d58bf10eb6443918889ee7	2026-06-25	[fix] fix qwen3.5 397b index error
+f3347a4b5a540d8f083e16da2183545d11d7ad93	2026-06-25	[fix] fix qwen3.5 397b index error
+f366a03ddefe1191ae8f8951bf0aa8548903566d	2026-06-25	[fix][PAE-14431] Issue of pickling duplicate transformers_modules
+0133c52cb7bd819b818e2eaad68779c838c238a6	2026-06-24	[feat] support sbo
+1de8faed518466694bcd32633815681466aff40e	2026-06-24	[fix][dsv4] 1.remove dsv4 env in none-dsv4 path in index_buf_accessor 2. fix str judgment in dsv4-index-pool
+51c3caad71293897da406e7e364298f467f10b75	2026-06-24	[feat] support dplb shortest_queue
+551ceafe4cd0729fbebe758b6e864aac0a4f90bc	2026-06-24	Merge "[feat] support dplb shortest_queue" into sglang-0.5.12_rel3.7.1-dsv4
+b099f1ca4e193ec04ea953d0fc8ff1f78e9d950d	2026-06-24	Merge "[feat] support sbo" into sglang-0.5.12_rel3.7.1-dsv4
+b742e0bec47b1ab80ba36412091fcfe932c6897b	2026-06-24	[feat] support piecewise  cuda graph with NSA
+485861cea2ad81083f9c2a4dff22814c8a7042fa	2026-06-23	[fix] Modification of minimax-m3 JIT decode_topk
+613144a134f68d8e3cf4272fb42c001a3420147c	2026-06-23	[fix] Modification of minimax-m3 JIT decode_topk
+da475a65a164269977aa4606789d3fc634d58505	2026-06-23	[opt] support FUSED_RMSNORM_QUANT_PREFILL
+04d9ddd58bcff1cab485dda08426d4b387e37888	2026-06-22	[feat] Support MiniMax-M3
+1c64ecac677b10cfb0dff4ef685230ffa60229fa	2026-06-22	[feat] Support MiniMax-M3
+24c9764d3df3b56539469ead519a9dd65fcc28f6	2026-06-22	[fix] change dependence to static version
+2ed362cc53a9f774db04032ade5ebf5974dbdc1b	2026-06-22	[feat] support cache hit for bench_serving
+4f241502a1becdf85190b857c81c4d7a7ac11ab8	2026-06-22	[fix] Triton impl adaptation of MSA
+5075e9b00080bb90f5a14f2d2a78cc66ff1eb0d9	2026-06-22	[fix] Triton impl adaptation of MSA
+78295c7a394655718ca480f0e95aeadb6cf3ab33	2026-06-22	[fix] change dependence to static version
+d8749821a72d0406b9a68d67671962db56f90c13	2026-06-22	[opt] enable SGLANG_ENABLE_JIT_DEEPGEMM
+12bc4745c5db81d008698127855771e9884b0b3f	2026-06-21	[feat][dsv4] support PD Disaggregation
+69a556ba59953fe7041629f411ff38f767897743	2026-06-18	fix perf
+6fcc965fb5040f21c91d71d036e93c7b7de26a75	2026-06-18	fix perf
+8eb9b6fb4124f582744f1e2b67ebc92ed0b5ae43	2026-06-18	[fix] fix mimov2.5 pro layout mismatch with qkv_proj, deinterleave to [all_Q | all_K | all_V]
+a0a554849daac616a4c320df9ab8db33a8d46fcd	2026-06-18	fix perf
+b429b1e0916253cc8ef802e836eba1b47d440bcb	2026-06-18	[feat][PAE-13340] support hisparse for GLM5.1
+d9f2495801147d6dbfe448a5b46f2415294cd12d	2026-06-18	[feat] GLM-5.1 HiCache
+f0fb0bb2f17f036565de39ed48f0d7555fc23b57	2026-06-18	[fix] fix mimov2.5 pro layout mismatch with qkv_proj, deinterleave to [all_Q | all_K | all_V]
+f6df6047abff94a7cb56ec26c7b2cd69ff878aeb	2026-06-18	fix perf
+0f2c3d659837a6b3a4a9385fcfcb5d547fde2d61	2026-06-17	[merge] add custom function profiler
+2d27e396e45cbbafc234b605fd9589ffbb6ec94b	2026-06-17	[merge] add custom function profiler
+9c3ca34387286057745304415c4473356d081f28	2026-06-17	Merge branch 'mx/master-0.5.12' into sglang-0.5.12_rel3.7.1-dsv4
+f49f7bca618c4073f64fb6f57463ac32d534280e	2026-06-17	[feat][dsv4] enable hc_pre opt
+0febb135413edafb75eaa93765b02de4e63bf470	2026-06-16	[fix] MC3-10937: fix dirty kv_score_buffer
+2ce80aef66c706c0776b9aa5ab34ae96ca0a7bef	2026-06-16	[base] [PAE-14336] update 0513 python  part
+3dfc3f73d31f9afeb45e376f464e4c17e75b927a	2026-06-16	[fix] MC3-10937: fix dirty kv_score_buffer
+482db1d992d4939b27bc6cedf0eac2fe87f55536	2026-06-16	[fix] support deep_ep normal
+56af4a09eb8469ffdc97b0887e0a401261aea04c	2026-06-16	[feat][PAE-14483] add eplb, mtp, cudagraph related features and bug fixes for 0514
+5c44a8cb2193cc9f12e8b27bc246c529d44838ad	2026-06-16	[fix] MC3-10937: fix dirty kv_score_buffer
+6f3f312d22551a96b57afeafe71304b06b82e1fb	2026-06-16	[feat] add joyAI_llm_flash nextn
+8477e1b58a385164931aa74ddcb4f60bdce236c6	2026-06-16	[feat] add joyAI_llm_flash nextn
+86f15f02e499e364be502426e0e1044ccfc91fbb	2026-06-16	[feat] add joyAI_llm_flash nextn
+8857ac347c74b63d315d119338b659022937597e	2026-06-16	[base] [PAE-14336] update 0513 sgl_kernel part
+8c2222a234c96e2b498c3f393589e1ce7e8d39f6	2026-06-16	[fix] MC3-10937: fix dirty kv_score_buffer
+a6d5568cdbdefef15b1de5bdd6a96ca12ded81e4	2026-06-16	[fix] dsv4 dp+mtp hang
+adb9241c7954dac18b21b5d7c70a7288088ca27b	2026-06-16	[feat][PAE-14483] add eplb, mtp, cudagraph related features and bug fixes for 0514
+b274f9ef219e1dcc3793649465b17f24873bc80e	2026-06-16	[feat] add eplb, mtp, cudagraph related features and bug fixes for 0519
+bc24627d94ba3db9874388e46d708e62a882420b	2026-06-16	[feat] add joyAI_llm_flash nextn
+ddf335efb9bdae8c5e0e3ae225c10cfb9458e1b8	2026-06-16	[base] [PAE-14336] update 0513 python  part
+e2b7e433b67a95be7784a9fe85ed85176fe85bac	2026-06-16	[fix] MC3-10937: fix dirty kv_score_buffer
+e6d47e4e6428b0ac8a298c2a34d502e5aa0906dd	2026-06-16	[feat][dsv4] 1. enable compressor_v2. 2. q_indexer_rope_hadamard add int8 quant 3. fused_store add int8 support for compressor_v1
+e904905c465c1754bd90981c829b17f67786ba29	2026-06-16	[fix] support deep_ep normal
+f85c169c5dcd5ab0e5d41da5d78de125d0dde295	2026-06-16	[base] [PAE-14336] update 0513 sgl_kernel part
+fa3ca93b575ba988745acdfde13a22b9421cf10c	2026-06-16	[feat] add joyAI_llm_flash nextn
+0e8e57ca6037b59da91a303a7904e399bed851b8	2026-06-15	[fix] tvm version
+0f210cc962e62f28d9639d17f1f78f948e2f24ae	2026-06-15	[feat][dsv4] control deepep ll dispatch bf16 data with env
+3aedb13bceadf8e16e800637d1e164aa74b973d6	2026-06-15	[feat][dsv4] control deepep ll dispatch bf16 data with env
+49d91ed3d960bc2773110ee08708ac1fadbfb27f	2026-06-15	[fix][glm5.2] Restore overridden HF config fields and support index_skip_topk_offset for DSA topk sharing
+7784dd142c11ffdd20c33706b7d408b119efa4a4	2026-06-15	[fix] tvm version
+7e86574cb4ac079db72fdb90d47245d4c3a216fb	2026-06-15	[fix][glm5.2] Restore overridden HF config fields and support index_skip_topk_offset for DSA topk sharing
+12711c58841e8e6d17eb8f117c2151d132c9b933	2026-06-12	modify linear attn triton op parameters
+21dde19824d74ac7fac575581021d8521cd09918	2026-06-12	modify linear attn triton op parameters
+3774b7ecf3f5cb5a017c05f07572b5ebaabc7294	2026-06-12	modify linear attn triton op parameters
+3ce384207d9cb3c1bbdee75177a54a0a41a5f5be	2026-06-12	[feat][dsv4] DeepSeek V4 MTP Support CP (#24934) cherry-pick from 1f8aa71068cea81ef2c6def713bfb04402202844
+4c94046cdf6722a13d189b421caab73180ccf6ed	2026-06-12	[fix] deepgemm and xgrammar dependencies
+613e200fff8e47795531bd7c9582b88e305261fd	2026-06-12	modify linear attn triton op parameters
+69e649a12222ae55ccfee2da022223d68433c587	2026-06-12	[feat][dsv4] pcp support for moe-tp mode
+e94da521450ce5d989ac1d8ced05c543d48440b3	2026-06-12	modify linear attn triton op parameters
+feed65aa457b88ffb0c13f88c60923011de8108b	2026-06-12	Revert "add int8/fp8 paged_mqa_logits opt"
+276cb735b1c2b70da71eb718bdd47ef44d77ff40	2026-06-11	add: add dump_kernel_tensor helper function for kernel tensor dumping
+3156379c16d735e0b4ec4b4f2c7abe3b864028e4	2026-06-11	add int8/fp8 paged_mqa_logits opt
+447ffaad104e989f3f8cb364b6ce17d42b9adca7	2026-06-11	add: add dump_kernel_tensor helper function for kernel tensor dumping
+5954009a5e285587250d6f395355cf1f241bd7e1	2026-06-11	add: add dump_kernel_tensor helper function for kernel tensor dumping
+8ad2001af95b880dac9ee153f7cf9e51f6ca41f2	2026-06-11	Revert "[fix] change parallel_state/forward_batch_info/utils.py"
+f296eda8f723a0133fc6680bad87e6498a738f2d	2026-06-11	add: add dump_kernel_tensor helper function for kernel tensor dumping
+01f77e7bad302fbbc83d647dcab3b8ce7bca02d4	2026-06-10	[MC3-11027][dsv4] norm rope fused op add bf16 support for compressor_v2
+06d94c631fe7f6f33974340cbe309ac56004f670	2026-06-10	[fix][MC3-11264] default enable cutlass python api
+1d5f88b73a72011e5b376f6b3901dcf2502621d2	2026-06-10	[fix][MC3-11264] default enable cutlass python api
+30b22e3ff406927d453b7b192648aa7590e029e0	2026-06-10	[MC3-10936] default enable MX_ENABLE_NSA_INT8
+3107c1a97ccf04e98d9be84b107aafb74130c9ed	2026-06-10	fix int8 sparse fwd crash
+37c1eff4357070a2011d48d4d051bd6f3389d080	2026-06-10	[fix][MC3-11264] default enable cutlass python api
+681e55dea3bbc1db243051b3fceaa92ec50cf34a	2026-06-10	[MC3-11027][dsv4] norm rope fused op add bf16 support for compressor_v2
+981ebf52c2999436c76c4f34d1d0cbc5f2d0830b	2026-06-10	[fix][MC3-11264] default enable cutlass python api
+a5e7b51774034a54f5f4f5a4c19f6ee05865c3ec	2026-06-10	[fix](dsv4): upgrade forward metadata on main stream for large PP size (#25729).cherry-pick from 5960e7e10a929d7647406e227e2c40d310658ac4
+b4bda97ed52abeacd03268c6c7dd49706995962b	2026-06-10	[fix][dsv4]: make pool configurator PP-aware (#25750).chery-pick from 0ab1198d8af60c86113500559a6adfacaf836731
+0abea5844b3262d5f84f84c05e3dbca5b577f519	2026-06-09	[fix][PAE-14085] fix C600 GLM5.1 w8a8 acc by migrating cutlass_scaled_batch_mm from mcoplib to mctlass
+0dfd08f43b3323f0612976c541318eceb93d8109	2026-06-09	[fix] enable mha with kv chunking for better performance
+21039d4193a1fdb6a56478e59d6f305b20da21e9	2026-06-09	[fix][PAE-14085] fix C600 GLM5.1 w8a8 acc by migrating cutlass_scaled_batch_mm from mcoplib to mctlass
+3cd5ccaf65a89a78fe43e7981d4aff51d1d468e5	2026-06-09	[600U] [PAE-13992] support fp8 glm5.1
+4f136ebfe0745d143f59342a270227d914982f78	2026-06-09	[fix][PAE-14211] fix Mimo-flash daily fa dp extend batch err
+5106828e9a1aecb345b8fff5146755811b8b5bfe	2026-06-09	[fix] enable mha with kv chunking for better performance
+5a9066af05a5a81de58a05c868bf3e259a773eb8	2026-06-09	[fix][PAE-14211] fix Mimo-flash daily fa dp extend batch err
+6837c05755cdd8a6c42488a3ee392251e550c7fe	2026-06-09	[fix][PAE-14085] fix C600 GLM5.1 w8a8 acc by migrating cutlass_scaled_batch_mm from mcoplib to mctlass
+68f3b2981185088d68c8174deeb1d14a690fb65f	2026-06-09	[fix] enable mha with kv chunking for better performance
+75a8398a6fac57a14f945815a4fcb696dabfb8f6	2026-06-09	[fix][PAE-14211] fix Mimo-flash daily fa dp extend batch err
+7680be448275a167e065d74c57a0be0b7acb168f	2026-06-09	[fix][PAE-14085] fix C600 GLM5.1 w8a8 acc by migrating cutlass_scaled_batch_mm from mcoplib to mctlass
+84ec13a1abec98267fc253cf05f01e35edac5091	2026-06-09	support ds v4 prefill for sparse fwd
+8a7a41f899128ed09500d56713ed01e9703ea534	2026-06-09	[fix][PAE-14211] fix Mimo-flash daily fa dp extend batch err
+caacb08c0584eb0777e65c16d6dde13416612d0d	2026-06-09	[fix] enable mha with kv chunking for better performance
+d097f038747d506dadfb8fd658eaa6013d437af6	2026-06-09	[fix][PAE-14085] fix C600 GLM5.1 w8a8 acc by migrating cutlass_scaled_batch_mm from mcoplib to mctlass
+f8b70392bf79b6d3ef1ee738cd486d5e8efd1581	2026-06-09	[dsv4] 1.dp-attention support dp_size!= tp_size. cherry-pick from pull 23933     2.dp idle_batch proc
+1a3ac2b504345a2e0c5507d6581d4b18b228a7d8	2026-06-08	[fix][MC3-10748] scaling q and padding result when max_seqlen_q==1 in prefill
+29a2989757b4ce3d8ecfa28927f4e46e21604671	2026-06-08	[dsv4] support  dsv4 mtp. draft model is w8a8 quant.
+5f25bae7a499b2cbbf83c79c12248313bac7b278	2026-06-08	[dsv4] fix multi-step draft on non-cuda-graph path (#26239) cherry-pick from ba4060edaa88c8fb2e64e399048be8f846972794.Already merge in open-source.
+8316d52fdefd1f5e2043bb161d5cbc65c77f139c	2026-06-08	[opt] Add fused_hc_head for DeepSeekV4ModelNextN
+93f1fa92015e875dc195604ac90544be8b1bed31	2026-06-08	[fix][MC3-11154] limit kernels and kernels-data version==0.14.1
+24a32e95a40c8521bd73eab04fbfc512a85bffd9	2026-06-05	[fix] [PAE-14021] Support the new feature SGLANG_ENABLE_OVERLAP_PLAN_STREAM
+3646f477091eebf9efa4a6b32c51fbcdc64c6a09	2026-06-05	[fix] [PAE-14021] Support the new feature SGLANG_ENABLE_OVERLAP_PLAN_STREAM
+51e0ccb13cfbd8c527da45f0f1347e609a48aa50	2026-06-05	support fp8 for dsv4
+b8a12ffcf0febbdb2918de548e839fc6e057c739	2026-06-05	[fix] [PAE-14021] Support the new feature SGLANG_ENABLE_OVERLAP_PLAN_STREAM
+d8345bbf309c876e3d4ae6164b035adcb35de980	2026-06-05	[fix] [PAE-14021] Support the new feature SGLANG_ENABLE_OVERLAP_PLAN_STREAM
+57c9b318665350bc56e58d097dbce50933eb22b7	2026-06-04	[dsv4] support ds-v4 1.kv-cache add bf16 support (native fp8) 2.index-cache add int8 support (native fp8) 3.fix moe shared_expert repeated accumulate
+54309d71ceb7b482ba3bc9d5d1b704534484b9b0	2026-06-01	[feat] support deepep ll fp8 on C600u
+57caa19589c814c780d9dba0a356623a072fc42b	2026-06-01	[fix] compress-tensor version
+6657fccd3416f7e006d50331de4b4e56d2d975f0	2026-06-01	[fix] compress-tensor version
+bd3d8ef3249510940b329993c0cb20b7821bd09c	2026-06-01	[fix] compress-tensor version
+dd630cf1e78ea0eebdebfe23141e41bae2a69958	2026-06-01	[fix] compress-tensor version
+3bff2dd207f1a1e257216a422e47cd171dd5bed6	2026-05-29	[fix] support mtp + dp + dcp on flashmla backend
+2b03dcfde85fe42bfa44fd49a6275a26523dd8f1	2026-05-28	[feat] support dcp + tp
+b0f6eca3dee0a6cd2109f515f29accdebb137887	2026-05-28	Add mcoplib for 0.5.12
+0827306ae2d355f88776c6fae45477b69029d33b	2026-05-27	[fix] Dynamic chunking causes a hang when using CP-NSA
+163aecc0aefb1573d777438614385c74cc28d478	2026-05-27	[fix] Dynamic chunking causes a hang when using CP-NSA
+17d1146c10a8b069f9779603ad1376af64f77938	2026-05-27	[fix][MC3-10770] Updated random-repeat-num parameter form
+3199864dbac14f61b55a983926768041764bf1af	2026-05-27	[fix] Dynamic chunking causes a hang when using CP-NSA
+4e85a1955b7116db2509f817c016d5acea12afd0	2026-05-27	[fix][MC3-10770] Updated random-repeat-num parameter form
+ac9160306553b1d353e76e8cc955e963213d0368	2026-05-27	Merge branch 'sglang-0.5.10_rel3.7.1' into sglang-0.5.10_rel3.7.1_open_source
+b17a07d0fa92c582a59d6f313b255e320d4f9ed6	2026-05-27	[fix] Dynamic chunking causes a hang when using CP-NSA
+b3573113a3a872e4478682dc3a1be55c149b90ee	2026-05-27	[fix][MC3-10660] make sure prefill and decode batches not be mixed when dp-attn in mimo
+c613c2379bd1524eb9e1d3aaccaf30b7284578d7	2026-05-27	[fix] Dynamic chunking causes a hang when using CP-NSA
+cfa144207f90756d8fc477cff59a0925a75c0395	2026-05-27	[Feat] Support diffusion in 0.5.12
+f3e10b82c20bdb816751e6960da91ed21c656cb5	2026-05-27	[fix][MC3-10770] Updated random-repeat-num parameter form
+fdd5a48ad9fa962eab6aac38814ec30cce92f9f0	2026-05-27	[fix][MC3-10770] Updated random-repeat-num parameter form
+244150da6aea64f3effb95763a7926ad01b59e1b	2026-05-26	[Fix] acc fix of kimi_k25 with enable_tp_input_scattered
+47f6a5d683a4e291352d4175a034e5a48170dc5c	2026-05-26	[fix][PAE-13470] qwen3 moe PCG acc err
+727681cc38e1241341b6674bcb60fdff292f3cdd	2026-05-26	[fix] dynamic chunking with NSA-CP
+7be38eee38c122a19a5730c4fb2f65b122ea38ea	2026-05-26	[Fix] acc fix of kimi_k25 with enable_tp_input_scattered
+81ca9c314de7a2db655d7379adf05193c02660e5	2026-05-26	[Fix] acc fix of kimi_k25 with enable_tp_input_scattered
+906356d14f12b31f621dde088803c1073c66f510	2026-05-26	[feat] support dsv3.2
+970d9899bcb5281b34e0030d36d90beb1d92ed10	2026-05-26	[fix] dynamic chunking with NSA-CP
+9ee094d03403dab8852423417c22e3f0959318ca	2026-05-26	[Fix] acc fix of kimi_k25 with enable_tp_input_scattered
+b4efc22740191a32a0940e12b2c453a7be14b543	2026-05-26	[fix] dynamic chunking with NSA-CP
+c4e36839f43fd0733fe2421a5d057b2573255f22	2026-05-26	[fix] dynamic chunking with NSA-CP
+c65e5374aa2459ac492a32ba0ce3d7c3440ab582	2026-05-26	[fix] fix ds v3.2 overlap error
+c702cd04e4bf8eaa3336706abae27fd9e7f2ca39	2026-05-26	[fix][PAE-13470] qwen3 moe PCG acc err
+c9fc3c7bc31001bf9e320e37220d68854aea38aa	2026-05-26	[fix][PAE-13470] qwen3 moe PCG acc err
+ca22bc1e3073387ee47d344a45701a64ba2da551	2026-05-26	support fp8 for deepseek-v3
+d03d8ca24c8e59b9bb9259631c44cb8690d63dfd	2026-05-26	[fix][PAE-13470] qwen3 moe PCG acc err
+d455553ed08f2b4b4165bcec7be3601706c66b2a	2026-05-26	[fix][PAE-13470] qwen3 moe PCG acc err
+e2ecf11909037357e4930aeae5a7d09fe52f4a45	2026-05-26	[fix] dynamic chunking with NSA-CP
+ed24a305a832c45ad2514cda258584ff13c10039	2026-05-26	[feat] support dsv3.2
+f27bb81f066034bc57452e0bc7c976b168dbf4c3	2026-05-26	[Fix] acc fix of kimi_k25 with enable_tp_input_scattered
+ad70ce523ef89a3a5462ef1f5c546c344eb8ed5b	2026-05-25	[fix][MC3-10456] minimax_m2.5 can not use tp16
+11101ec500072737f4036ce8b09efa272e64c3cb	2026-05-22	[feat] support config work num for ds model load
+28d7e4bf5989e50dc2629e910b3ec4a54703b470	2026-05-22	[feat] support config work num for ds model load
+8bbe2429ed3b836645bfdfdf9e8172e3fc432ce0	2026-05-22	[feat] support config work num for ds model load
+9afcc67fbed3d883b33a1aecaa541fbd4853d482	2026-05-22	[feat] support config work num for ds model load
+a271693c00df27096cd8b98711572fd74648f6dd	2026-05-22	[fix][MC3-10504]fix qwen3 next w8a8 precision bugs
+c54a7bd57f767f0d54e29b49fb289b382fe09b8f	2026-05-22	[feat] support config work num for ds model load
+1a9b3c60724821364d4f958bbf115be7e764a839	2026-05-21	support mimo pd disaggregation
+4ff9fd744a4df06da0f3ba355adc9ffcd4af3ade	2026-05-21	support mimo_v2 mtp and fa3
+586f2284347f742b0b68420aa579af2b53bca51c	2026-05-21	[feat] kimi k2.6 eagle3 mla support
+614c5165a9ab7013f1f78f249c052c7977f6520b	2026-05-21	[feat] kimi k2.6 eagle3 mla support
+69f8bfefeaf3816c564d75051901eb481a278c9b	2026-05-21	[feat] kimi k2.6 eagle3 mla support
+75547d06e8cbc6a2940cc0020545627c4226f328	2026-05-21	[feat] kimi k2.6 eagle3 mla support
+8fd17527ceaea74e7917c54b121fcb56cb057782	2026-05-21	Revert "[fix] change parallel_state/forward_batch_info/utils.py"
+a3196423693dbd7bcce83ea78dffeca62a36c117	2026-05-21	[merge] use metax moe_fused_gate and add mctlass api
+a5052b29fe5828b62f3a7b3e704e51ad863a8f6c	2026-05-21	[fix] Disable multi-stream operation in apply_qk_norm
+fa09c5e7df571d3e94601fdd98a6b3d07c0183c9	2026-05-21	del mx-ext, sgl-kernel-custom
+13db32c3e6f67f97f4b5a083926ea5cfad21d8e5	2026-05-20	[feat] add version info
+21253e79af79315bd8c5dd6f9c9892f38884a619	2026-05-20	[fix][MC3-10505] fix GDN bug
+4631627ec9e95af5a83fd78f2a5d89fa903ea15d	2026-05-20	[mod] add opensource copyright and notice for 0.5.10
+580c5af0dcde18c01bc3eddb52a23926f795286d	2026-05-20	Enable shared experts multi-stream via export ENABLE_SGLANG_DEEPEP_MODE_SHARED_EXPERTS_MULTI_STREAM=1
+5e0720bd3b211fe42cee847952cba41e8ba736be	2026-05-20	[Base] [PAE-13868] update 0512 sgl_kernel part
+60f723aba1f446da6c0d0c39c2d75335d389267b	2026-05-20	[fix] Fix the issue of the tokenizer subprocess repeatedly starting
+671231ab685689f91fd930b2145512544c3dbace	2026-05-20	[feat] add version info
+73801b91f94c48978bb8fbe09c0fcc67595f1c61	2026-05-20	[merge] fix oom by correct LogitsProcessor
+9420620acc273c3891a21b7b1ec164cc57806118	2026-05-20	Enable shared experts multi-stream via export ENABLE_SGLANG_DEEPEP_MODE_SHARED_EXPERTS_MULTI_STREAM=1
+976fbbf41db442dce6671fff43727639d0c536cc	2026-05-20	Enable shared experts multi-stream via export ENABLE_SGLANG_DEEPEP_MODE_SHARED_EXPERTS_MULTI_STREAM=1
+a597ac530b0441375d4ad6745fcd08bbc206e046	2026-05-20	[Base] [PAE-13868] update 0512 python part
+a6feca9be42d22761ec34c5e22af0520e5447ac8	2026-05-20	Enable shared experts multi-stream via export ENABLE_SGLANG_DEEPEP_MODE_SHARED_EXPERTS_MULTI_STREAM=1
+abd83cebb52846c7b6d2b66eb265720a481c1f05	2026-05-20	[Base] [PAE-13868] update 0512 sgl_kernel part2
+ae32f2fd5e79294dee4c5801c1c187c61d17f23b	2026-05-20	[opt][PAE-14345] add vllm mhc_pre op
+b5ef0f4b9edff7b93e48e9285f7726b850cc9df0	2026-05-20	[fix][MC3-10505] Make GDN support non-continuous B/A Tensor input to fix the accuracy regression of Qwen3.5-27B
+ceb0f9b57d1f677092a542c7d108533512bf1b9d	2026-05-20	Enable shared experts multi-stream via export ENABLE_SGLANG_DEEPEP_MODE_SHARED_EXPERTS_MULTI_STREAM=1
+d18b0496ee5d8fe46c0536de8254089de020eb94	2026-05-20	[feat] add version info
+e181a43edf290e760b31ba6af0951500f2a606dd	2026-05-20	[merge] fix oom by correct LogitsProcessor
+f7778728146567081f325aaf9dc304fc6b232f66	2026-05-20	[feat] ttft opt. Stream requests, no need to wait transfer done
+fd0b15e96ffe6e45475c45d5cfb1c7bc0cadebb3	2026-05-20	[merge] fix oom by correct LogitsProcessor
+08135e9c01869765311dfb101ec2a6e1d9ca1b8d	2026-05-19	[merge][PAE-13876] Support DeepSeek-R1-W4A8
+28d041496dbade8e8b6e7a636aaca1690ce3fe81	2026-05-19	Revert "[fix][MC3-5719] mtp cache huggingface failed"
+5de4b9eff8bc9a5481baa56c1b2756967e5fc6a3	2026-05-19	[merge][PAE-13876] Support DeepSeek-R1-W4A8
+6799b0c10b76ba00fbae29c3fd4c3d877669184d	2026-05-19	[feat][PAE-14415] Add fused_quant+deepep support for 0514 dpsk & kimi
+74699c893ccdee96dd06ca6276d41f35299dc0cd	2026-05-19	[merge][PAE-13876] Support DeepSeek-R1-W4A8
+83c94748db576cb64514c7eda13aca616de877b1	2026-05-19	[feat][PAE-13958] Add fused_quant+deepep support for 0512 dpsk & kimi
+fa161e60f9baa392f1a8972cdc313c27de295338	2026-05-19	[feat][PAE-14415] Add fused_quant+deepep support for 0514 dpsk & kimi
+0f3eeeceb3bbfbd6046454af1e15e927f32c778d	2026-05-18	[fix][MC3-10353]comment out assert
+4886317105f804d8681c0e7beb5960f3d666b11f	2026-05-18	[fix][MC3-10353]comment out assert
+db88c1e8a76364993187b2f9276e9c6ed09257f8	2026-05-18	Add multi-detokenizer support (#24944)
+385a0c5d7a2b96d7f31734a663055c6a3e8f7fdb	2026-05-15	[fix] fix prealloc symmetric memory error for mimo
+495e99e9593534abab75ff3b6951920334e54ee1	2026-05-15	support ds-r1-awq
+502734e0998cdd1437bd915c95c41907b28780a3	2026-05-15	[fix] fix prealloc symmetric memory error for mimo
+574d4dfc70cac643f6cbb22362bfd2eb546504ed	2026-05-15	[fix] fix prealloc symmetric memory error for mimo
+600eca4d7e0802961f06c830c2c9d49398f624e9	2026-05-15	support ds-r1-awq
+707967ae61ccdfb846d02c6a11b69a030a9d222e	2026-05-15	[fix] fix prealloc symmetric memory error for mimo
+743a981e0a524bb479df5b890aa98462b531d0d1	2026-05-15	support ds-r1-awq
+9fea5d4da29e473cad95e3666162870cc9782086	2026-05-15	support ds-r1-awq
+ae9de78c6c54e249da8abf06834fe79d8d947b9d	2026-05-15	[fix] fix prealloc symmetric memory error for mimo
+d081a354eb26a45c81af64ff16a3e56225a6a5d1	2026-05-15	[feat] support dsv3.2
+2106246e821ef3835543e91002be8ce30c597120	2026-05-14	[feat] Support specifying the number of unique non-duplicate requests
+2a9ac35ce55ea2830d97f1ae73163998e865a935	2026-05-14	[feat] Support specifying the number of unique non-duplicate requests
+3f30978ce2dd100f7763e1935af899c8df700215	2026-05-14	[fix] delete flash-attn 4 in dependencies
+8b4ef959d433596f7b89fef48f3e9ec400a79a97	2026-05-14	[feat] Support specifying the number of unique non-duplicate requests
+ac4e1639e2e16d0d39aafd7102605a3d2c3c4e82	2026-05-14	[feat] Support specifying the number of unique non-duplicate requests
+e588b2c037d11845ebdaba7e08a6a82f6b1d7c3b	2026-05-14	[feat] Support specifying the number of unique non-duplicate requests
+fa7fe4b936e8e67f8f633d287cfd66a0c1f4e258	2026-05-14	[fix] fix tvm requirement in pyproject.toml
+3d0848ae38e3934128d6781e1cba3ab7a1c4990c	2026-05-13	[opt] Turn off multi stream for kv cache copy
+71ad08e9779fb6af2dfe16bcac8f4bda1eeb8e83	2026-05-13	[opt] Turn off multi stream for kv cache copy
+75f967bca1b7a598e09c8261a6e1573658f632fb	2026-05-13	[opt] Turn off multi stream for kv cache copy
+7d86ba6be611c85656623b7fb8324ec851548781	2026-05-13	[opt] Turn off multi stream for kv cache copy
+91d98d01afb1e03f3210b4d8599ed0ecbe41792c	2026-05-13	[opt] Turn off multi stream for kv cache copy
+de1f835525d1d8adaf3d2da65a6592b671f86a5f	2026-05-11	[feat] kimi k2.6 eagle3 mla support
+0f91aa4db63f9e5dbf87befca695ab41795cd9ae	2026-05-09	[merge] Add ttft p50 and p90 to bench results so so
+c02e9decd5647cb6ccf9e075293726706e7e2a64	2026-05-09	Revert "[feat] support tp + dcp for deepseek v2/v3"
+e97230594b20505633fb458724b0924dec5e6719	2026-05-09	[feat] add p50_tpot/p90_tpot in benchmark result
+0a76a62661ea3b3fac8f54f63e3596c1c01588e2	2026-05-08	[opt][PAE-12592] Add mctlass python api support for Kimi-K2.5
+10acd95bba6cbb8e264bc9f160fd0862f74ae73f	2026-05-08	[fix] change assert SGL_CUDA_ARCH==__CUDA_ARCH__ to warning
+1b312df984dc44f41a6baa4483d05b41f17e694b	2026-05-08	[opt][PAE-12592] Add mctlass python api support for Kimi-K2.5
+2ec1e52df17607c94c11cf8620e55297fc18df83	2026-05-08	[opt][PAE-12592] Add mctlass python api support for Kimi-K2.5
+4b76daa0d52bd1321eacbbde939291bc2b325042	2026-05-08	[opt][PAE-12592] Add mctlass python api support for Kimi-K2.5
+55c570e777bf84db0ba4f731d2d4cefd73aa6e89	2026-05-08	[merge] change communicator style to reduce gpu mem
+6655d5e4d42898c3dc0e3c51b213adfc8622cbbe	2026-05-08	[merge] change mem frac, overlap qk norm
+66ed1c382620f2aaf167bdf4cc195137cdb72b0f	2026-05-08	[fix] Remove tvm dependency to fix build break.
+7c446dbadbbcc86cd5636028f37d1d9ed6b1c2bf	2026-05-08	[merge]Add mctlass FusedMoeGEMM api support for BF16 W8A8 for 059
+81d54d6ad39f58f1be5ed7d768f1c19fcb4e2774	2026-05-08	[merge] enable qwen3 moe torch_compile,memcpy_triton_kernel ATU fault and rampup bench method
+8d91832f6d72caa492950c94f70dc124de1f6d38	2026-05-08	[merge] minimax  support eagle3
+9bc7863416343f721cecddce17782778fd093057	2026-05-08	[merge] change mem frac, overlap qk norm
+a3d5e3702887e844e60d60cef39c3ad7568a6bea	2026-05-08	[merge]Add mctlass FusedMoeGEMM api support for BF16 W8A8 for 059
+a4ab22967bb135fc2a4941fa751d37c504d995b2	2026-05-08	[merge] change mem frac, overlap qk norm
+adece2e748df706bb815bf14172689033476cfe7	2026-05-08	[merge] minimax  support eagle3
+b6ca19e68a043fc1c094ab4e0b809e2dae4352b2	2026-05-08	[merge] enable qwen3 moe torch_compile,memcpy_triton_kernel ATU fault and rampup bench method
+b7ef96049422a98648fb2587b8480999e9a3fb24	2026-05-08	[merge] change communicator style to reduce gpu mem
+c09ede3f5b63c62d4ea02203399bbec218626df6	2026-05-08	[merge] minimax  support eagle3
+cd76d608c3b01ab1543ac63548f14ebf799343af	2026-05-08	[fix] change assert SGL_CUDA_ARCH==__CUDA_ARCH__ to warning
+d1a7dc7b21077b3be8309378950a5176ed17166c	2026-05-08	[merge]Add mctlass FusedMoeGEMM api support for BF16 W8A8 for 059
+da9f07e3c556b1571013e992d6ccb62e735aaef1	2026-05-08	[merge] change communicator style to reduce gpu mem
+dea5272f74e57b8edc81428deed25bee313e1a9f	2026-05-08	[merge] enable qwen3 moe torch_compile,memcpy_triton_kernel ATU fault and rampup bench method
+ccf05048a6a72d34bc61fbabeae25f4975fd72e3	2026-05-07	[fix][MC3-10014] Increase flashinfer workspace size for Qwen3.5
+de39b97bb2b348076e2b91dd2aff91ae54fccc11	2026-05-07	[fix] change apache-tvm-ffi version >= 0.1.2 in requirement
+5ba1612f23e3e64d19e9780742350da8c44d8520	2026-04-29	Add ttft p50 and p90 to bench results
+0e15678d3606faf0e0c05924973f1eb404374575	2026-04-27	[Fix] Fix SGLang Diffusion benchmark peak_memory bug
+20183ee6ecf890b95d3bf568ddfe8366d9feeeca	2026-04-27	[fix][MC3-5719] mtp model cache huggingface failed
+4e3435c92c1be591f174caf5511831e7fbd4dd28	2026-04-27	[feat] support tp + dcp for deepseek v2/v3
+517d865e26526289e926fe51443cbd4903f3e1c8	2026-04-27	[fix] Fix dpsk fused_quant+deepgemm error
+959442907e73b93ce23bc9bf88e4fe4275041007	2026-04-27	[fix] change parallel_state/forward_batch_info/utils.py
+9dda92fa73dbfd156579d06d4373250ed7d25aa6	2026-04-27	[fix] change parallel_state/forward_batch_info/utils.py
+aff81a5601055a308cc6b679848ea2b789a81871	2026-04-27	[fix] NameError: name 'get_bool_env_var' is not defined
+55c2b31007f70afca9bd7eba9dd06375e65f6371	2026-04-24	[Feat] Support JoyAI-Image-Edit
+57c3c8a42812d7f46a0b30d7b5b2e9551b0a4f19	2026-04-24	support fused quant for ds
+b3673118d9a02f291b8f0d948fd2a1c63f4bf34e	2026-04-23	support mimo pd disaggregation
+009ee30a7b92120995a53e4e7fe8eb6ee588309c	2026-04-21	support index bf16 and int8 cache. cherry-pick from following commit 1.opt ds-v3.2 prefill length < 2k(8df2a632d2015ab63917d15b07bef4a236ace432) 2.support dsv3.2/glm5 indexcache(08cce3463945176ab428a25ed823691ab62f6977) 3.support indexer cache for int8(36523f39f1084e27a9afb9f159fec0616c55c7e5)
+6393066c118164a84022a491e9cb628a3fb2e37f	2026-04-21	[Fix] Fix bug in Deepseek-R1-awq
+fab3fa2c2ae719f73b8237924c00fd79f8dc2ff8	2026-04-21	support mimo_v2 mtp and fa3
+b1aa9f00ed331dd04776079a7ef3d2e4578f5a7e	2026-04-20	support SUFFIX speculative algorithm and Revert to using torch.utils.cpp_extension.load() to compile ngram_cpp
+bec079d69b82307f36cba256cb1b2dbc19378a90	2026-04-20	[Feat] Support mcoplib in 0.5.10
+01111f0aabff7ff6b15d7254e89b15527ff85cda	2026-04-16	[feat] add custome op regist for ds-r1 w4a8 piecewise-graph
+3ec87d5a370252768c31a7c86e1de0f0c948fbb4	2026-04-16	support ds-v3.2 for 0510
+4a04d0714d3e1382d6054f4dd77e81303f005ea4	2026-04-16	[fix][MC3-5719] mtp cache huggingface failed
+6a9578ce6838cfb822be76390a862aca627dfb59	2026-04-16	[day0] support mimo pro
+7e85310cb12200113f335e0a68620d33cd374e33	2026-04-16	[merge] triton support mimo flash
+98030b63da3659b31b24150559a28c663d83eb27	2026-04-16	[fix] Enabled by default: piecewise_cuda_graph
+ef7d3aa227737f041d82017c4e6af8673dc4184b	2026-04-16	[Feat] Support diffusion in 0.5.10
+f7930b39cefee28865b327584e96d8972f907fef	2026-04-16	[merge] triton support mimo flash
+1bfa3abe17b8a6970f9bb5f978acf518451b016d	2026-04-15	[fix][MC3-9301] support gptq by using mcoplib
+28fe8577129a8228d46ea6a158c195ba6a12e2a9	2026-04-15	[fix][MC3-9301] support gptq by using mcoplib
+542f1a20c4d6acda3c791a14beb9ccd49a93844e	2026-04-15	[merge] Support piecewise-cuda-graph in TP
+5e10f2fc507558ad15dd6a97d7491324edf2979e	2026-04-15	[merge] Support piecewise-cuda-graph in TP
+76c8c4674f0b1659b21b0edac934e421460cb83e	2026-04-15	[merge] Support piecewise-cuda-graph in TP
+848f5f2e57fb30ede0045a42adc2692147313b2e	2026-04-15	[Feat] Support google gemma 4
+8e0f6eb072b718e65e37c6d16dbf668e11f7a410	2026-04-15	[fix] KVCACHE storage and flashmla_metadata calculation
+9d25651a39c6ae554455f9963e1e10fe5c58bb4a	2026-04-15	[fix][MC3-9301] support gptq by using mcoplib
+9fedd0079cf945b871e3ef6c23cca9969ebcd4ae	2026-04-15	[merge] Support piecewise-cuda-graph in TP
+e456f7aac36ba138473c4689b8cbfd65fae42680	2026-04-15	[fix][MC3-9301] support gptq by using mcoplib
+e7a8108fbd874e05ea95051e448dc861a5e91950	2026-04-15	[fix] KVCACHE storage and flashmla_metadata calculation
+ee75dc47712fa6edf37612cbdc7491e18d9d9b75	2026-04-15	[fix][MC3-9301] support gptq by using mcoplib
+fabb2ac00f71518eb02b89b400ad5a67e2c7a02f	2026-04-15	[merge] Support piecewise-cuda-graph in TP
+0793990df78d3fdaa9448436e58ecd279581c2b5	2026-04-14	[merge] support qwen3 next 80b
+39a94dadfc4a2dbd513b92bd674de1f8f851e1b2	2026-04-14	[opt][PAE-12592] Add mctlass python api support for Kimi-K2.5
+52b99002bfe2274be5d58bff20c1a753267e05d7	2026-04-14	[merge] support qwen3 next 80b
+b320996d513d861764431cc046983b55a2937050	2026-04-14	[merge] support qwen3 next 80b
+db6679db4941838ff659de564426e903f00df116	2026-04-14	[merge] support qwen3 next 80b
+ed8d77524fb3fa073dd73ceb913fe87e2758f567	2026-04-14	[merge] support qwen3 next 80b
+1e60b46f397f678fcad7e57515931e6e84d941f7	2026-04-13	[fix][MC3-8226]default disable qwen3 qwen3_moe qwen3_next qwen3_5 alt cuda stream
+4bc4256072177e271991b54e695592e74a0dfdb7	2026-04-13	[fix] dp4 bs 256 not use cuda graph
+77240981f0076a695478a935b40c24494dfa9749	2026-04-13	[fix] dp4 bs 256 not use cuda graph
+78d90a4fe3b1abd926968c35e3595ce2d034b78a	2026-04-13	[fix][MC3-9301] support gptq by using mcoplib
+7a0db96c850fb9a4de8b3b3beda6342c3e6790b6	2026-04-13	[fix][MC3-8226]default disable qwen3 qwen3_moe qwen3_next qwen3_5 alt cuda stream
+dea3a8fddf9e34a11df1c3d596509abbde9ef4fb	2026-04-13	[fix][MC3-8226]default disable qwen3 qwen3_moe qwen3_next qwen3_5 alt cuda stream
+fc24278b64d3de428db2452dbd0aba5b91223e7a	2026-04-13	[fix][MC3-8226]default disable qwen3 qwen3_moe qwen3_next qwen3_5 alt cuda stream
+07e6984147ca7834c8adc13af01d4ffc2965f912	2026-04-10	[merge] minimax m2.5 support dp and pp
+2df51e1372acaefe9cef09087de422ff10682163	2026-04-10	[merge] adjust graph max bs default to tp_size/dp_size
+9ff80d5cd51748a717d5ce86975cbd82bc519ef9	2026-04-10	[merge] adjust graph max bs default to tp_size/dp_size
+ea217c131f179b9033bfc07ba25fd7f00e7cdc94	2026-04-10	[merge]Add mctlass FusedMoeGEMM api support for BF16 W8A8 for 059
+18dd5d8c23305309021e03ffa6a776debe5b9f7d	2026-04-09	[fix][MC3-8379]default disable qwen3 alt cuda stream
+1aefe933cab1ce757f11579dd79331f42154f8a6	2026-04-09	[merge][keyopt] optimize  minimax model and support eagle3
+285d9b2005b55e12683d5ab16ca426866b4d1b4f	2026-04-09	[merge] export server args and mem info to json
+2a20641e1c50ccfc9f18816538febc6ad5f22955	2026-04-09	[merge] change nccl stream to high priority , pin memory and add package
+2c6d61ef49d6ca9d7ebb40a13e4191799a25e284	2026-04-09	[merge] export server args and mem info to json
+4550e67a6dd9f52bec39d68705c3a76b33aed840	2026-04-09	[merge] change nccl stream to high priority , pin memory and add package
+68cdd3cdb857c329ce685e1863f505c2f3c9ff2d	2026-04-09	[fix][MC3-8379]default disable qwen3 alt cuda stream
+6b0e9aed7a832d44fd602dd68a8626cfec27c9d4	2026-04-09	[fix][MC3-8379]default disable qwen3 alt cuda stream
+7973e94e26b5343290f6fc77616e7e20261bd901	2026-04-09	[merge] change nccl stream to high priority , pin memory and add package
+8dd3c64640a005f0f2de054fb71d1c1cddffeccd	2026-04-09	[merge] export server args and mem info to json
+95acd18b427a9adb0023cd9cae26a9188bed3b4c	2026-04-09	add bench_serving.py for Kimi-K2.5 multi-modal test
+bf9c5d464ee0be62f79bc553b21a667b56b4d76b	2026-04-09	[merge] export server args and mem info to json
+c1321060cba185701a97715355b2e6ba2be1cb3e	2026-04-09	[merge] change nccl stream to high priority , pin memory and add package
+cafa7a26eca625bf687752c4740b33131c71d166	2026-04-09	[merge] change nccl stream to high priority , pin memory and add package
+ea1f8bd2d82c5576a8054b1c453252cd6e1236eb	2026-04-09	[fix][MC3-8379]default disable qwen3 alt cuda stream
+0390d890edbaefde031267b5c1b1f117ed9781cc	2026-04-08	[fix] Remove possible redundant TopK computations
+0c05f6dd26fea33bc544bb041938a5f9e6b89787	2026-04-08	[merge] change dp_padding, timeout and arm build errror
+12192d7e22f0502162cb57918c6b6c8f8b3fc4e7	2026-04-08	[base] update 0510 python part
+1874f1ab12814f7a3a339a38713ed6d7f8fb2a90	2026-04-08	[merge] change mem frac, overlap qk norm and add fused_moe_kernel config
+1d87d3fbc7a96e8cdc92a6bbe077907fb66cc3c2	2026-04-08	[feat] add version info
+700c33b468ae116eae0956afef7dc2be6ed92317	2026-04-08	[merge] change dp_padding, timeout and arm build errror
+7584e7b8fe9acb6993ec68a8d93b5b28e7f51b42	2026-04-08	[fix] Remove possible redundant TopK computations
+7ab3c0e09bf8b8b28acbfad2f3f0dcec665b48f5	2026-04-08	[merge] change dp_padding, timeout and arm builderor
+83755bcaf40b77404627bc3ea00195a811e4f2c9	2026-04-08	[merge] enable qwen3 moe torch_compile,memcpy_triton_kernel ATU fault and rampup bench method
+8d1158f5516254859c8e3b87d62d5d7782224c48	2026-04-08	[fix] Remove possible redundant TopK computations
+8d7587911f8d76fda951db373a9a108808c1812c	2026-04-08	[merge] fix oom by reuse and correct LogitsProcessor
+8f71ba00123f85761b442f15bf610dead758b24a	2026-04-08	[merge] support glm
+e19efa1945e03fff39f583adff2dd90f1c26c2d8	2026-04-08	[fix] Remove possible redundant TopK computations
+e49020f43698a5bc4f8baf926571cc49f76a5300	2026-04-08	[merge] change communicator style to reduce gpu mem
+ed0a3694ec020adde93adcc8782774864facd336	2026-04-08	[merge] change dp_padding, timeout and arm build errror
+ed95c775eb78a1909c5e26a8064659a256062c82	2026-04-08	[merge] use metax moe_fused_gate and add mctlass api
+ffa09520c4cf9713b54ca4277ebd757fc4932158	2026-04-08	[fix] Remove possible redundant TopK computations
+42f79345da061e940a6042fd8a573ef67f179530	2026-04-07	[base] update 0510 sgl_kernel part
+662914688865fad7841aa7667d9f745ddbb1dadb	2026-03-31	[fix] fix NVIDIA-Nemotron-3-Super-120B-A12B-BF16 precision bug
+7e93a42113424861cc282ddbaf597e63f3791c29	2026-03-31	[fix] fix NVIDIA-Nemotron-3-Super-120B-A12B-BF16 precision bug
+b9bfbea37c134152c063c6a42069e0b01b3c404c	2026-03-31	[fix] fix NVIDIA-Nemotron-3-Super-120B-A12B-BF16 precision bug
+d3c586346fc9fca5d476d6492754fb23b43a2453	2026-03-31	[fix] fix NVIDIA-Nemotron-3-Super-120B-A12B-BF16 precision bug
+d53f3fa8dcee5638a370d265bd928675af6fa8a3	2026-03-31	[fix] fix NVIDIA-Nemotron-3-Super-120B-A12B-BF16 precision bug
+399902818bd7534161803aa4db8f1955ecc0320e	2026-03-20	Support DeepSeek-R1-W4A8
+1b48a19a1274f3892382848c68fcf307d6e88e9e	2026-03-17	fix glm5 crash
+406800e2c877b01ee68fb4f275af8ae9edfabd61	2026-03-17	fix glm5 crash
+51ed2eea0eb0fdaf6305cdd35dd491866677d04d	2026-03-17	fix glm5 crash
+60d2d6a67514d2e2216e6ecd37c49ccd0a00dc19	2026-03-17	fix glm5 crash
+9f6e9953a365a4bcdcc3d204f5bbd24634076bd5	2026-03-17	fix glm5 crash
+96c05f94dca65c2a873c12a1de7272d2d144f7da	2026-03-12	[feat] Default disable Qwen3.5 alt CUDA stream
+ceacb8b68c3578934d50a65e8d86344868a61c36	2026-03-12	[feat] Default disable Qwen3.5 alt CUDA stream
+ceedb79ce7e38e4b3b4f684c0909ebb72cec578a	2026-03-12	[feat] Default disable Qwen3.5 alt CUDA stream
+dc8d6a0ecc45d49da2c7912cc2713db6bf6faa83	2026-03-12	[feat] Default disable Qwen3.5 alt CUDA stream
+0040f54f804623ae5802495792c2eec5766d47aa	2026-03-10	[fix] fix qwen3.5 397B error when disable cuda graph
+26f1a72999dbc799fffeb62f1f5602e84df0aa03	2026-03-10	[fix] fix qwen3.5 397B error when disable cuda graph
+55a9569e0ed62654e73d5b022e2e258527401ae5	2026-03-10	[fix] fix qwen3.5 397B error when disable cuda graph
+74cf9b3c3f645419f0f8806b75bcce003a8ad7bf	2026-03-10	[fix] fix qwen3.5 397B error when disable cuda graph
+bb7de71d72af08c28f71b4670619762fe69c8adf	2026-03-10	[fix] fix qwen3.5 397B error when disable cuda graph
+4709591b9a41b85087a37244c0cf3ab86e173024	2026-03-04	[feat] support Kimi-K2.5
+4b791ba3b44e7f49a8c83a1f4fb5333cb50b58bd	2026-03-04	[feat] support Kimi-K2.5
+a8c58d74f931b1a760158b9fb856d9ca0eae92ec	2026-03-04	[feat] support Kimi-K2.5
+eb21979e1cea5759c7d5841e5ad300eb548ed71e	2026-03-04	disable SGLANG_USE_FUSED_METADATA_COPY to close error log
+eb87184b81a5fd01f0d91b0f5677363b0ae1d748	2026-03-04	[feat] support Kimi-K2.5
+ed6aad09b9e6d9007dcc25212809c3043af0fad7	2026-03-04	[feat] support Kimi-K2.5
+2a04c9a8f4c36fa118c51b18dcc7af6942d1226c	2026-03-02	[merge] support compress-w8a8
+99ec52f0ccbef6e46ead82f5d2b93be6f015d341	2026-03-02	[merge] support compress-w8a8
+caa57b882e20eed970777f6c323dc1ea7ba51872	2026-03-02	[merge] support compress-w8a8
+e35958314b12b0633db87830530aa69353d0b311	2026-03-02	support compress-w8a8
+55d67a0e68a26d8847557d068e8856023353babb	2026-02-04	[feat] Add fused_moe_triton config for DS&Qwen3
+d0b23974b87bc53269446a54557aa6f53dea302e	2026-02-02	[feat] support awq bf16;add mx_awq_dequantize;add mctlass_fused_moe_kernel_w4a16;float16 data type is not supported
+69b46ec4526596189f692b141916cf34a5e8c951	2026-01-26	[feat] support tp+dcp
+0e9c81578fcbb035810b34efec62a954c0217011	2026-01-23	[feat] Add fused_moe_kernel opt and autotune config
+8dcd709c57eb7bc27d33ce0a1fc1ec9a5fa16a6a	2026-01-23	Disable flashmla nsa opt by default for maca 3.3.0
+6283a679ef690fe2ea320c62e2881fd08cb3f36b	2026-01-22	[bug] fix c600 glm accuray
+b302e7154edcc185183b1352552e261aa5569f76	2026-01-22	fix dsv3.2 crash
+d21ba229e73dfa840f3a3daab2e079ece8294588	2026-01-20	[diffusion] support hunyuan
+e6ed949725278c41f41c121df9899bd056a58c34	2026-01-20	[revert] remover redunt suffix change
+0be28fd4a280f6e9256112f698019276c05bbc14	2026-01-19	support dsv3.2 flash_mla opt for 057
+6248556d6b629eb472095235ef3285b99d1779d2	2026-01-19	perf: Improve the performance of small BS in some scenarios
+a1e6c1d043d24a1d8dd8e106bf897681782f7427	2026-01-16	improve qwen-next performance
+376d65e0714f7093c4def907320800ba16b7daff	2026-01-15	[fix] fix glm-4.7-w8a8 acc
+6209ba183e33870763c9c92d43fd27e302ff20ec	2026-01-15	[fix] enable qwen3 moe torch_compile
+b260a11b89d6cec490fae664055e75a2c5e4f6b3	2026-01-15	[diffusion] support TurboWan2.1-T2V-14B-Diffusers
+e88aad6aabb3358c84fb38e4e30580f731d816a0	2026-01-15	support dsv3.2 for 057
+f45c57845164ce24ed6be49a4b87079a1cd0bca3	2026-01-15	[fix] Fix logger not found
+4018538a6643dcc2399715d1abb7cf5bbbaec345	2026-01-14	[diffusion]  fix multimodal_gen nccl library error
+72f60ef09e6aae1b052ab7a3e2cd9a3993a79bf0	2026-01-14	Revert "Revert "[feat] mcoplib adaption for 0.5.7""
+bcdcccdfc5869935ff57cbfd340964e48b0bc14b	2026-01-14	[feat] Add Operator Fusion Optimization
+d0bcff9caf7eab77f551466ee3354c43c2dcfa96	2026-01-14	[feat] Remove sgl-kernel cuda code & Add sgl-kernel-custom
+e098c383fd3c309e73b41a6565657bab251b98be	2026-01-14	[fix]  support NGRAM with cuda graph padding
+0048293839ef54b0617df3d6b6333c6a2c444cc2	2026-01-13	SUFFIX speculative algorithm and Qwen3-80B flashinfer kernel trap workaround
+2e49506a60cba76d0646ffd443f7202be66c8c76	2026-01-13	[feat] mcoplib adaption for 0.5.7
+6ed75880a4801bae7cd5cb11b762f7caceee8039	2026-01-13	[feat] support qwen3-80b
+da9d27bfd2a9d41dd5521cc63d28cf92508e4ebd	2026-01-13	[feat] Add fused_moe mctlass python api support for C600
+ec5e23037b1a83fbbbeb8f31a5d649b71b24b4e5	2026-01-13	[feat] support glm4.7
+f2c8581d1273b149dabc773379c840aa8c9b9591	2026-01-13	Revert "[feat] mcoplib adaption for 0.5.7"
+1625e693764d96529f629ee88f5c853737a22a82	2026-01-09	[merge] add custom function profiler
+4b3f308ac787a890a643b52c2608dbf86f80d5bc	2026-01-09	support compress-w8a8
+8f691a19ea69603c48bd31f1df76e1c7fb605e2f	2026-01-09	[merge] add custom function profiler
+ae19bcd8d4f33518b7e81aa48119ddbe1aaf613d	2026-01-09	[merge] add custom function profiler
+26ddcc14e4921d11b74d5fda2daeb8fc5d95c150	2026-01-08	[feat] support awq bf16;add mx_awq_dequantize;add mctlass_fused_moe_kernel_w4a16;float16 data type is not supported
+4a4f47b6846da126e839a5ad4af9f5066196e424	2026-01-08	update qwen30B fused moe config
+6e5ccff71ba1e8a48f742b5260fa5db480ceac66	2026-01-08	[merge] change mem frac, overlap qk norm and add fused_moe_kernel config
+47149ad9a5400875cd742c3c4ce4a7817c668d2b	2026-01-07	[feat] add version info
+f0d5361236381440577aaa849df2181731410b46	2026-01-07	[merge] change nccl stream to high priority , pin memory and add package
+09f9a3a86f4aafea82107faa135bad0bae350737	2026-01-06	[base] update sglang 0.5.7
+105397fb02813c0875059ac05bd72b07bae1179c	2026-01-06	[merge] adjust graph max bs default to tp_size/dp_size
+1dc43802aadaa489bfe0f432dabf995ab43af40f	2026-01-06	[merge] support config custom_tp_size for embedding/lm_head
+39685bd32b9ad5bad559f2caaf469b76e02940bc	2026-01-06	[merge] change dp_padding, timeout and arm builderor
+75a77b034db25bac74701db2f0bb991decc5bfb6	2026-01-06	[merge] export server args and mem info to json
+79e542a87b98377ed005a2ff06443d6a807448d8	2026-01-06	[opt] use metax moe_fused_gate and add mctlass python api
+7bfa056b3309fded9602458a257ae0e7485daace	2026-01-06	[merge] change communicator style to reduce gpu mem
+a14534e375d9cc2e436432ad0c11547758824a91	2026-01-06	[opt] cutlass moe replace fusedmoetriton kernel
+e0da506c4350e5fb90343f4efe4848993bd90c7b	2026-01-06	[base] update sgl_kernel 0.5.7
+fdc012de5e4c67a5e8fcca38f299ad5e5e07090b	2026-01-06	[merge] fix oom by reuse and correct LogitsProcessor
+64e62262d972b3073fa487c3c9eb852d80ab8c3f	2025-12-31	[feat] Add adaption for ngram with flashinfer kernels 0.5.6
+0b4f8ce8ea0f72de5d342ea8982c564edacb2bce	2025-12-22	[feat] support text generate image diffusion models
+5c02b5930ee561d9eb014fdc1cd1c29b09e0113c	2025-12-12	[fix][MC3-5422] fix memcpy_triton_kernel ATU fault
+6cc3b043c06e52a7f6c72a88eb903691d4934143	2025-12-12	[fix][MC3-5422] fix memcpy_triton_kernel ATU fault
+7177e5f439db0de1ca7bb10e7e9816fb31423ace	2025-12-12	[fix][MC3-5422] fix memcpy_triton_kernel ATU fault
+c91d40097251aedb1358994590a2e4d85f321101	2025-12-12	[fix][MC3-5422] fix memcpy_triton_kernel ATU fault
+f6ac7f2298fd90b244b7cde7fcfa09c9427248a1	2025-12-12	[fix][MC3-5422] fix memcpy_triton_kernel ATU fault
+a93ddb528a1611268e3f5db5acee4834e30b8dfb	2025-12-09	[fix] qwen3 kernel exception cause by cuda not support new attr
+2af00178e4661f0f8955a3a12d74b07e22dab7db	2025-12-03	[base] add mx-ext and tutorial
+56e3a31c33782ecd110e9f5b4efacf8dd52a46b4	2025-12-03	[base] add mx-ext and tutorial
+971a572a20f59b6498b4da992b70f66d1ca9fd0f	2025-12-03	[base] add mx-ext and tutorial
+a0a9c97c1954b5a8839a4ec77c7f4297f3552844	2025-12-03	[base] add mx-ext and tutorial
+cf871196aaa76e4d9574629f4b2f02606398cb63	2025-12-03	[base] add mx-ext and tutorial
+f3dc8d62cc10901d144827747d3baa99c2cd3752	2025-12-03	[merge] Add rampup bench method

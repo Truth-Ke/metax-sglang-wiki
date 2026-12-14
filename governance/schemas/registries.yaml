@@ -1,0 +1,19 @@
+# Controlled registries for the MetaXWiki knowledge bundle.
+domains:
+  generic:
+    technologies: [vllm, sglang]
+  metax:
+    technologies: [maca]
+
+platforms:
+  c500: {kind: metax-gpu}
+  c550: {kind: metax-gpu}
+  c600u: {kind: metax-gpu}
+  agnostic: {kind: cross-platform}
+
+branches:
+  cr1: release/v0.5.22-cr1
+  v0522: release/v0.5.22
+
+statuses: [stable, draft, deprecated]
+tasks: [design, implementation, debugging, optimization, testing, migration, lookup]

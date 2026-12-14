@@ -1,0 +1,37 @@
+id: cap-deepep-normal
+knowledge_scope: mixed
+title: DeepEP-v1 normal 现代调度契约（需 JIT DeepGEMM）
+type: capability
+status: supported
+public_api:
+- SGLANG_ENABLE_JIT_DEEPGEMM
+- --moe-a2a-backend
+- --deepep-mode
+internal_implementation: 'JIT DeepGEMM 打开且量化配置为 Fp8Config、CompressedTensorsConfig 或 W8A8Int8Config 时，ep_moe/layer.py 用 use_modern_deepep_normal_path() 决定 deprecate_flag：normal 模式保留现代契约（forward_impl -> dispatch -> run_moe_core -> forward_normal），dispatch 的 expert_alignment 取 1，combine 自建 per-token buffer。谓词在 layers/moe/utils.py:658-673，是 ep_moe/layer.py 与 token_dispatcher/deepep.py 的单一判定源。'
+model_support: 'DeepSeek-V4/V4.1 的 fp8、compressed-tensors、W8A8 专家路径；其它量化模型需显式开 JIT DeepGEMM。0522 把 Mxfp4Config 并入同一判定，cr1 走单独的 mxfp4 分支。'
+hardware_support: 'MACA C500/C550/C600U（依赖 mxmesh 或 deep_ep 包）；NVIDIA 同契约，不在本 wiki 范围'
+constraints:
+- '需要 --moe-a2a-backend deepep 且 --deepep-mode normal；low_latency 与 auto 不进入该分支'
+- '包自检：`pip list | grep -E "mxmesh|deep_ep"`；两者都没有时 DeepEP 后端不可用，normal 契约也走不到'
+- 'SGLANG_ENABLE_JIT_DEEPGEMM 默认 False（environ.py:1255）；MACA + fp8 DSV4 由 deepseek_v4_hook.py:53-62 自动置 True，其它模型需显式开启'
+- '谓词 except 时返回 False，取不到 flags 会回退 legacy FusedMoE；同一谓词供 `ep_moe/layer.py` 与 `deepep.py` 两处调用（`utils.py:658-673`），分支判定不会各自漂移'
+- '仅 0522 的 SGLANG_DEEPEP_MODE_NORMAL_USE_INT8_QUANT 决定 normal dispatch 前是否 permute/量化；cr1 无该变量'
+- 'W4A8/CompressedTensors 的 normal 形态只在 `--moe-runner-backend auto|triton` 下可达：`deep_gemm` 会在 create_moe_runner 因 strict low_latency 拒绝 normal；modern `forward_normal` 直接走 GroupedGemmRunner，不使用 Triton runner'
+source_paths:
+- python/sglang/srt/layers/moe/ep_moe/layer.py:199-210
+- python/sglang/srt/layers/moe/utils.py:658-673
+- python/sglang/srt/layers/moe/token_dispatcher/deepep.py:772-780
+- python/sglang/srt/layers/moe/token_dispatcher/deepep.py:799-848
+- python/sglang/srt/arg_groups/deepseek_v4_hook.py:53-62
+- python/sglang/srt/environ.py:1255
+tests:
+- test/registered/unit/layers/quantization/test_int8_moe_runner.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-moe, upstream-metax-quant]
+related: [topic-maca-moe, topic-maca-quant, cap-jit-deepgemm, cap-w4a8-ll, cap-w8a8-ll, pitfall-branch-capability-mismatch]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

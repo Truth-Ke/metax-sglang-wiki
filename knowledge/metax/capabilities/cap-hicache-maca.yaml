@@ -1,0 +1,37 @@
+id: cap-hicache-maca
+knowledge_scope: metax
+title: MACA HiCache 主机内存 IO
+type: capability
+status: internal_only
+public_api:
+- --enable-hierarchical-cache
+internal_implementation: 'MACA 上注册主机内存的设备地址不等于 host VA，一律走 get_device_accessible_ptr；is_maca() 且 allocator 不是默认 HostTensorAllocator 时，pin 分配改走 alloc_with_host_register（mmap 加 register），并强制 page-first JIT load-back。cr1 的 cuda 键指向 alloc_with_pin_memory（pool_host/common.py:441-448），后者只在 allocator 非默认时才转 alloc_with_host_register（:364-372），默认 allocator 仍用 torch.empty(pin_memory=True)；0522 改为默认工厂按 SGLANG_HICACHE_USE_PIN_MEMORY 在 pin_memory 与 host_register 间二选一（0522 同文件 :431-436）。JIT 地址查询在 wheel 缺 op 时回退 kernels/ops/memory/host_pointer.py 的 JIT 实现；ALLOC_MEMORY_FUNCS 在 MACA 把 cuda 键指向 pin 分配。'
+model_support: '所有使用 HiCache host pool 的模型（DSV4/DSA/通用 MLA/MHA）'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- 'cr1 默认 allocator 走 torch pinned；只有非默认 allocator 才转 host-register，没有 pin_memory 开关。0522 用 SGLANG_HICACHE_USE_PIN_MEMORY 在两种分配间二选一（0522 pool_host/common.py:431-436）'
+- 'MACA + 非默认 HostTensorAllocator + page-first 时，group_bytes % 16 != 0 先由谓词 warning+False，再由池构造抛 RuntimeError（memory_pool_host.py:350-359 与 :922-929）；默认 HostTensorAllocator 走 wheel reader，不对齐也不会 raise'
+- 'PyTorch 自有 pinned buffer 必须打 _sglang_cuda_host_registered_ranges=[]，否则 destroy 会 cudaHostUnregister 非本进程注册的内存'
+- '默认 HostTensorAllocator 仍走 wheel reader，不进入 JIT load-back'
+- 'MACA 上 is_cuda() 为真，只有 is_maca() 能区分；不能按非 CUDA 推断路径'
+source_paths:
+- python/sglang/srt/arg_groups/fields/memory.py:98
+- python/sglang/srt/mem_cache/pool_host/common.py:364-375
+- python/sglang/srt/mem_cache/pool_host/common.py:389-392
+- python/sglang/srt/mem_cache/pool_host/common.py:440-449
+- python/sglang/srt/mem_cache/memory_pool_host.py:350-359
+- python/sglang/srt/mem_cache/memory_pool_host.py:620-635
+- python/sglang/srt/mem_cache/memory_pool_host.py:922-929
+- python/sglang/kernels/ops/kvcache/hicache.py:531-545
+- python/sglang/kernels/ops/memory/host_pointer.py:20-24
+tests:
+- test/registered/hicache/test_hicache_variants.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-pd, upstream-metax-memory]
+related: [topic-maca-pd-hicache, topic-maca-kv-memory, cap-mooncake-ssd, pitfall-hicache-group-bytes]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

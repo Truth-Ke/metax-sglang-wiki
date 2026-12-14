@@ -1,0 +1,37 @@
+id: cap-hisparse
+knowledge_scope: mixed
+title: HiSparse 分层稀疏注意力
+type: capability
+status: supported
+public_api:
+- --enable-hisparse
+- --page-size
+- SGLANG_RAGGED_VERIFY_MODE
+internal_implementation: 'C4 页固定 64 槽，BF16 行 1024B，FP8 行 584B；verify 时把完成压缩的 C4 边界绑到请求的 verify 尾槽，接受前缀备份到 host 并提升为持久项，再清 provisional route。spec 的 scratch/device buffer 计入固定显存预算。'
+model_support: 'DeepSeek-V4 DSpark/EAGLE（cr1）；DSA GLM 的 linear EAGLE/STANDALONE 走另一条子路径'
+hardware_support: 'MACA（__MACACC__ wave64）；NVIDIA 的 inline-asm 传输路径未启用，非 MACA 实际路径未核实'
+constraints:
+- '任何 --enable-hisparse 都要求 --disable-radix-cache（hisparse_hook.py:156-158）'
+- 'DSV4 投机另要求 --page-size 256（64 个 C4 槽）与 --speculative-eagle-topk 1'
+- 'DSPARK 需 SGLANG_RAGGED_VERIFY_MODE=static'
+- '只支持 584（FP8 V4）与 1024（BF16）两种行宽，其它 item_size 直接 ValueError'
+- '该路径的平台检查只判 is_hip/is_xpu，MACA 放行'
+- 'host 槽 0 可分配，被拒条目必须用 -1 跳过'
+source_paths:
+- python/sglang/srt/arg_groups/fields/memory.py:225
+- python/sglang/srt/arg_groups/hisparse_hook.py:86-131
+- python/sglang/kernels/ops/kvcache/hisparse.py:283-292
+- python/sglang/srt/arg_groups/fields/schedule.py:139-141
+- python/sglang/srt/environ.py:1471
+tests:
+- test/registered/unit/mem_cache/test_hisparse_slot_translation.py
+- test/registered/unit/model_executor/test_hisparse_pool_configurator.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-dspark, upstream-metax-memory]
+related: [topic-maca-spec, topic-maca-kv-memory, cap-dspark, pitfall-hisparse-constraints]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

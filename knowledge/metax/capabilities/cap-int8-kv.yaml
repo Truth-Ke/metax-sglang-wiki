@@ -1,0 +1,37 @@
+id: cap-int8-kv
+knowledge_scope: metax
+title: INT8 主 KV cache
+type: capability
+status: partially_supported
+public_api:
+- --kv-cache-dtype
+internal_implementation: 'configure_kv_cache_dtype 把 --kv-cache-dtype int8 映射到 torch.int8；DSV4 池按 V4 布局分配 576B data 加 32B scale，即 608 B/token。0522 另有 GLM DSA 的 656B/行 packed 布局与 Kimi-K3 的 528B/行加 RoPE 布局。'
+model_support: 'cr1：仅 DeepSeek-V4 家族（DSV4 池）；0522：扩到 GLM DSA 与 Kimi-K3。cr1 的 DSA 仍只允许 bf16/fp8_e4m3，Kimi-K3 实现只在 0522'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- 'cr1 的 DSA override 只接受 bfloat16/fp8_e4m3，开 int8 会 assert（overrides.py:517-520）'
+- 'INT8 不比 FP8 省：608 B/token（576 数据 + 32 scale）对 584 B/token（FP8）'
+- 'int8/bf16 主 KV 只允许 V4 布局，非 V4 在 pool_configurator.py:1398-1404 抛 ValueError'
+- 'cr1 的 --kv-cache-dtype 是全局枚举，但只有 DSV4 pool 处理 int8'
+- '0522 的 GLM DSA int8 KV 只在 flashmla_sparse/flashmla_kv 下放行，HIP 直接报错；Kimi-K3 int8 的 group_size 固定 128，输入必须 bf16（0522 的 kimi_k3_int8.py:12-28）'
+- '0522 另有 Kimi-K3.1-PRO（W4A16，PP/TP 与 TP/DP DeepEP），但它不接受 INT8 主 KV：`--kv-cache-dtype` 只允许 auto|fp8_e4m3（0522 overrides.py:790-799）；`--enable-hisparse`、`--dcp-size>1`、`--enable-unified-memory` 均直接 ValueError（:802-818、model_overrides/kimi_k3.py:204-209）'
+source_paths:
+- python/sglang/srt/arg_groups/fields/model.py:191-213
+- python/sglang/srt/mem_cache/kv_cache_dtype.py:64-65
+- python/sglang/kernels/ops/attention/dsv4/kv_layout.py:94-113
+- python/sglang/kernels/ops/attention/dsv4/kv_layout.py:162-173
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:337-344
+- python/sglang/srt/model_executor/pool_configurator.py:1398-1404
+- python/sglang/srt/arg_groups/overrides.py:515-520
+tests:
+- test/registered/unit/mem_cache/test_dsv4_int8_layout.py
+- test/registered/kernels/ops/attention/test_dsv4_int8_cache.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-quant, upstream-metax-memory]
+related: [topic-maca-kv-memory, topic-maca-quant, cap-kv-geometry, cap-index-cache, pitfall-int8-kv-not-smaller, pitfall-branch-capability-mismatch]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

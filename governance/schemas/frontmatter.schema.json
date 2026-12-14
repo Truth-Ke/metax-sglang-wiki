@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Design-only reference. The enforced contract is data/schemas.yaml; validate does not load this JSON schema.",
+  "title": "MetaXWiki knowledge card frontmatter",
+  "type": "object",
+  "required": ["id", "type", "title", "description", "status", "sources", "platforms"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "type": {"type": "string"},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "maxLength": 400},
+    "status": {"enum": ["stable", "draft", "deprecated"]},
+    "sources": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"type": "string"},
+          {
+            "type": "object",
+            "required": ["resource"],
+            "properties": {
+              "resource": {"type": "string"},
+              "role": {"type": "string"}
+            }
+          }
+        ]
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "items": {"enum": ["c500", "c550", "c600u", "agnostic"]}
+    },
+    "branch": {"type": "array", "items": {"enum": ["cr1", "v0522"]}},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "versions": {"type": "object"},
+    "verified": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["by", "at"],
+        "properties": {
+          "by": {"type": "string"},
+          "at": {"type": "string"},
+          "how": {"type": "string"}
+        }
+      }
+    },
+    "related": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

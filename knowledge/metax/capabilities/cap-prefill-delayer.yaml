@@ -1,0 +1,42 @@
+id: cap-prefill-delayer
+knowledge_scope: metax
+title: prefill delayer 6 字段与 TP 同步
+type: capability
+status: supported
+public_api:
+- --enable-prefill-delayer
+- --prefill-delayer-token-usage-low-watermark
+- --prefill-delayer-max-delay-passes
+- --prefill-delayer-queue-min-ratio
+- --prefill-delayer-max-delay-ms
+- SGLANG_NCCL_ALL_GATHER_IN_OVERLAP_SCHEDULER_SYNC_BATCH
+internal_implementation: 'upstream 的 delayer 同步 4 个字段；沐曦补丁扩成 6 个状态（新增 waiting_queue_len、queue_timeout_expired）并加 queue 触发。DP-attention 下用 token 水位触发延迟 prefill，每轮把 6 个状态（prefillable、token_watermark_force_allow、running_batch、max_prefill_bs、waiting_queue_len、queue_timeout_expired）all-gather 到 TP 组，取每个 DP 组内 TP0 行作为全局视图统一决策。队列触发由 --prefill-delayer-queue-min-ratio 开启；prefill_delayer_max_delay_ms 字段默认 None，代码内 5000ms 兜底。'
+model_support: '所有 DP-attention 部署（DeepSeek 系为主）；与具体模型无关'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '必须开 overlap 调度：assert not disable_overlap_schedule（prefill_delayer.py:140-142）'
+- '默认用 gloo/CPU group 每轮 all-gather；SGLANG_NCCL_ALL_GATHER_IN_OVERLAP_SCHEDULER_SYNC_BATCH=1 或关 overlap 才走 NCCL device group'
+- 'token 触发需设 --prefill-delayer-token-usage-low-watermark；queue 触发需设 --prefill-delayer-queue-min-ratio'
+- 'buffer 形状 (dp_size_dim, attn_cp_size*attn_tp_size, 6) 是 DP-major 布局，tp0_info 依赖 rank 排布，改并行拓扑最容易错'
+- '--prefill-delayer-max-delay-ms 默认 None，代码内 5000ms 兜底；只在设了 --prefill-delayer-queue-min-ratio 时被读取'
+- '`--prefill-delayer-min-tokens` 只存在于历史线（提交 https://github.com/MetaX-MACA/sglang/commit/9bb9049094bafc7abb2150c3a98fd63bc5f146e6 引入），cr1 的 `srt/arg_groups/fields/schedule.py:226-260` 与 `prefill_delayer.py` 都没有该参数；当前 cr1 只有 6 字段 TP 同步、watermark、queue 与 max_delay_passes。不要按旧文档给 cr1 配这个 flag'
+source_paths:
+- python/sglang/srt/arg_groups/fields/schedule.py:226-261
+- python/sglang/srt/managers/prefill_delayer.py:78-142
+- python/sglang/srt/managers/prefill_delayer.py:170-201
+- python/sglang/srt/managers/prefill_delayer.py:354-381
+- python/sglang/srt/environ.py:669
+tests:
+- test/registered/unit/managers/test_prefill_delayer_gather.py
+- test/registered/unit/managers/test_prefill_delayer_high_watermark.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-dist, upstream-metax-server]
+related: [topic-maca-distributed, topic-maca-serving, cap-numa]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+- https://github.com/MetaX-MACA/sglang/commit/9bb9049094bafc7abb2150c3a98fd63bc5f146e6
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus:
+- https://github.com/MetaX-MACA/sglang/commit/9bb9049094bafc7abb2150c3a98fd63bc5f146e6

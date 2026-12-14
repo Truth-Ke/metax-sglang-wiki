@@ -1,0 +1,31 @@
+id: pitfall-sbo-device-whitelist
+knowledge_scope: metax
+title: 'SBO 设备名白名单：首次 forward 才抛 ValueError'
+type: pitfall
+symptom: '开启 SBO combine-down-GEMM 两流重叠后服务能正常启动，但第一个 forward 才抛 `ValueError: Current sbo only support C550/C500`；C600U、OAM、vGPU 或任何设备名不在白名单的卡型都会触发。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'python/sglang/srt/batch_overlap/single_batch_overlap.py:123 用 `torch.cuda.get_device_name(0)` 与 `("MetaX C550", "MetaX C500")` 做精确字符串比较，不匹配就 raise（:124）。这段代码在 `compute_overlap_args` 的 forward 路径内（函数起于 :81），只在 `SboFlags.enable_combine_down_gemm_two_stream_overlap()` 为真且非 Blackwell 时执行（:32-38、:115-124），因此不在启动校验阶段暴露。0522 同构，行号 :124-125。'
+diagnosis:
+- '打印 `torch.cuda.get_device_name(0)` 的原始字符串，注意空格与后缀（OAM/vGPU 名称不同）。'
+- '确认是否真的走到该分支：`--enable-single-batch-overlap` 已开且 SboFlags 条件满足（:32-38）。'
+- '看报错栈是否落在 `compute_overlap_args`（:81）而不是启动参数解析。'
+- '`MX_ENABLE_SBO_OVERLAP_DISPATCH`（cr1 environ.py:748，0522 :747，默认 False）控制的是 dispatch 重叠，不是这条 combine-down-GEMM 路径，别改错开关。'
+fix: '用白名单内的 C550/C500；或关闭该重叠路径（不启用 SBO，或显式 `--enable-single-batch-overlap 0`）。确需在其它卡型上启用时，先验证 mctlassEx 的 MIN_BLOCK_M=128 与 combine_signal 布局在该卡上成立，再把设备名加入白名单，不要只删校验。'
+verification:
+- 'cr1 single_batch_overlap.py:123-124 与 0522 :124-125 是同一段白名单校验。'
+- '在目标卡上打印 `torch.cuda.get_device_name(0)` 与白名单逐字比较。'
+- '开启 SBO 后发一个请求复现首次 forward 的 ValueError，关闭后不再出现。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-kernels, topic-maca-moe, topic-maca-deploy-checklist]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

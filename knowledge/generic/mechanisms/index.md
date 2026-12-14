@@ -1,0 +1,23 @@
+# 通用知识 / Mechanisms
+
+- [adapter-serving](adapter-serving/index.md)：4 页：Adapter Memory、Distributed Adapter Serving、Heterogeneous Adapter Batching 等。
+- [attention](attention/index.md)：5 页：Attention Algorithms、Attention Architectures、Attention Backend Dispatch 等。
+- [communication](communication/index.md)：5 页：Collective Algorithms、Communication Cost Model、Communication Primitives 等。
+- [disaggregation](disaggregation/index.md)：8 页：Attention/FFN Disaggregation、Encoder-Prefill-Decode Disaggregation、Frontend Disaggregation 等。
+- [graph-compile](graph-compile/index.md)：3 页：CUDA Graph、Runtime Graph Management、torch.compile。
+- [input-reduction-adjacent](input-reduction-adjacent/index.md)：3 页：Input Reduction、Model Cascade、Semantic Cache。
+- [kernel-gpu](kernel-gpu/index.md)：5 页：GEMM and GEMV、Kernel Dispatch、Kernel Fusion 等。
+- [kv-cache-state](kv-cache-state/index.md)：10 页：Eviction and Admission、Hybrid KV and Recurrent State、KV Layout and Addressing 等。
+- [moe](moe/index.md)：6 页：Combine、Expert Compute、Expert Load Balance 等。
+- [multimodal](multimodal/index.md)：4 页：Audio Serving、Multimodal Runtime、Video Serving 等。
+- [observability](observability/index.md)：6 页：Cache and State Metrics、Communication Metrics、Diagnosis Maps 等。
+- [parallelism](parallelism/index.md)：9 页：Attention Data Parallelism、Data Parallelism、Decode Context Parallelism 等。
+- [pooling-reranking](pooling-reranking/index.md)：2 页：Non-generation Serving、Pooling。
+- [quantization](quantization/index.md)：5 页：Activation Quantization、Numerical Quality、Quantization Runtime Compatibility 等。
+- [reliability-capacity](reliability-capacity/index.md)：3 页：Admission and Backpressure、Capacity Planning、Failure and Recovery。
+- [request-frontend](request-frontend/index.md)：4 页：CPU Scheduler Critical Path、Chat Template and Tokenization、Detokenization and Postprocess 等。
+- [routing-control-plane](routing-control-plane/index.md)：5 页：Admission Control、Cache-aware Routing、P/D Routing 等。
+- [sampling-structured-output](sampling-structured-output/index.md)：2 页：Sampling、Structured Output。
+- [scheduling](scheduling/index.md)：7 页：Chunked Prefill、Continuous Batching、Distributed Scheduling 等。
+- [speculative-decoding](speculative-decoding/index.md)：4 页：Adaptive Speculation、Draft Methods、Speculative Runtime Integration 等。
+- [weight-memory](weight-memory/index.md)：3 页：GPU Memory Planning、Weight Loading、Weight Residency and Offload。

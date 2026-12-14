@@ -1,0 +1,29 @@
+id: cap-qwen-workspace
+knowledge_scope: mixed
+title: Qwen3.5 FlashInfer workspace 512MB
+type: capability
+status: internal_only
+public_api:
+- SGLANG_FLASHINFER_WORKSPACE_SIZE
+internal_implementation: '512MB/2048MB 的 workspace 预算逻辑来自 upstream；Qwen3.5 与 Qwen3.5-MoE 架构行是 fork 增量。FlashInfer backend 初始化时，对 Qwen2ForCausalLM、Qwen3ForCausalLM、MiMoForCausalLM、Qwen3VL、Qwen3.5 与 Qwen3.5-MoE 架构把 SGLANG_FLASHINFER_WORKSPACE_SIZE set 为 512MB；其它模型保持默认 384MB。若开 --enable-deterministic-inference，backend 会无条件把所有模型的 workspace 提到 2048MB（flashinfer_backend.py:426-435），覆盖上面的 512MB 与 384MB。'
+model_support: 'Qwen2/Qwen3/Qwen3-VL/Qwen3.5/Qwen3.5-MoE 与 MiMo'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '模型内无条件 set，用户环境变量会被覆盖；没有独立开关'
+- '未开 deterministic 时多占 128MB（512 对 384MB）；--enable-deterministic-inference 会把所有模型提到 2048MB'
+- '只影响 FlashInfer attention backend，用其它 backend 不生效'
+- '该 set 也覆盖 MiMo 与 Qwen2/Qwen3，不只是 Qwen3.5'
+source_paths:
+- python/sglang/srt/layers/attention/flashinfer_backend.py:401-415
+- python/sglang/srt/layers/attention/flashinfer_backend.py:426-435
+- python/sglang/srt/environ.py:1134
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-misc]
+related: [topic-maca-attention, topic-maca-kv-memory]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

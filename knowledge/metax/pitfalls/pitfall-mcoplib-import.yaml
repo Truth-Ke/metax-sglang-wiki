@@ -1,0 +1,31 @@
+id: pitfall-mcoplib-import
+knowledge_scope: metax
+title: 导入即失败：mcoplib 硬依赖
+type: pitfall
+symptom: '在未安装 mcoplib 的环境里 import sglang 或首次 forward 时直接 ImportError；NVIDIA 上移植本 fork 也会触发。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'python/sglang/srt/layers/layernorm.py:49 无条件执行 from mcoplib.custom_ops import ...，没有 SGLANG_USE_MCOPLIB 守卫；同文件后续的 fused RMSNorm/SiLU 量化路径也依赖 mcoplib。'
+diagnosis:
+- '确认报错栈是否落在 layernorm.py:49 的 import。'
+- '检查镜像内是否安装 mcoplib，以及 mcoplib 与当前 torch/MACA ABI 是否匹配。'
+- '对比 SGLANG_USE_MCOPLIB 的值：该开关控制的是使用路径，不是这条 import。'
+fix: '使用带 mcoplib 的 MetaX 镜像；不要把 cr1 的 python/sglang 直接移植到无 mcoplib 的环境。需要纯 CPU/非 MACA 调试时，先改代码加守卫，而不是只关 SGLANG_USE_MCOPLIB。'
+verification:
+- 'cr1 与 0522 的 layernorm.py:49 都是无条件 import。'
+- 'SGLANG_USE_MCOPLIB 默认 True（cr1 environ.py:1009，0522 :1006）。'
+affected_versions:
+- cr1
+- v0522
+verified_at: '2026-11-26'
+sources: [upstream-metax-misc]
+related: [topic-maca-build, topic-maca-kernels, cap-fused-quant]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

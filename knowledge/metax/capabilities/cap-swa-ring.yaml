@@ -1,0 +1,33 @@
+id: cap-swa-ring
+knowledge_scope: metax
+title: SWA/compress ring 尺寸与 PD 对齐
+type: capability
+status: supported
+public_api:
+- --speculative-num-draft-tokens
+- SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS
+- SGLANG_OPT_USE_ONLINE_COMPRESS
+internal_implementation: 'get_compress_state_ring_size 按压缩比与 draft 数定 c4/c128 state ring：非投机 c4=8、c128=128，投机 c4=16、c128=256，online c128 收敛为 1。get_swa_ring_size 返回 sliding_window + max(local, peer, 0)，local 与 peer 都取 draft_tokens-1；_pd_peer_num_draft_tokens 只在 PD prefill 使用声明值，非 PD 与 decode 返回 0。'
+model_support: 'DSV4/V4.1 的 c4/c128 压缩状态与 SWA 窗口；DSpark/EAGLE 投机共用同一套 ring'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- 'ring 形状必须与 decode 端逐字节一致，否则 PD 会话报 swa item length mismatch'
+- 'local 与 peer 都用 draft_tokens-1；非投机 PD 必须把 SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS 设 0'
+- 'online c128 需 SGLANG_OPT_USE_ONLINE_COMPRESS=1，投机还需 MTP 或 DSPARK 的 experimental 开关'
+- 'encoder SWA bounded replay 的 bf16 支持只在 0522（0522 的 dsv41_request_window.py:126-153 按 element_size 分行宽）；cr1 按 layout 字节宽，没有 bf16 的 element_size 分支'
+- 'decoder replay 的 PCP global_rows 仅 0522；cr1 无该字段'
+source_paths:
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:66-89
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:92-136
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:170-176
+- python/sglang/srt/environ.py:727-734
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-memory, upstream-metax-dspark]
+related: [topic-maca-kv-memory, topic-maca-spec, cap-pd-peer-draft, cap-online-c128, cap-kv-geometry, pitfall-pd-swa-mismatch]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

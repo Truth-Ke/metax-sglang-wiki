@@ -1,0 +1,32 @@
+id: pitfall-pd-swa-mismatch
+knowledge_scope: metax
+title: 'PD peer draft 数不等于 gamma+1：swa item length mismatch'
+type: pitfall
+symptom: 'PD 分离下 prefill 与 decode 建链后会话被拒，报 `swa item length mismatch for paired/positional entries`；decode 侧或 prefill 侧状态传输的 stride 对不上，请求失败（不是崩溃）。该报错是代码路径推导，未在 GPU 上复测。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'PD prefill 节点不加载 draft 模型，但它的 c4/c128 compress-state ring 与 SWA ring 必须与 decode peer 的形状逐字节一致，否则传输按 `dst_ptr + dst_index * src_item_len` 寻址时长度不等。`SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS` 默认 5（python/sglang/srt/environ.py:725-734）；compress-state 的 draft 输入取 `max(local, declared)`（python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:120-128），再由 `get_compress_state_ring_size` 映射成实际宽度（c4 投机=16、online c128=1、c128 非 online=256，`:66-89`）；SWA ring 取 `sliding_window + max(local, declared-1, 0)`（`:170-176`）。而 decode 的 `--speculative-num-draft-tokens` 是 gamma+1（python/sglang/srt/arg_groups/fields/spec.py:78-80：DSpark 的 verify window 为 gamma+1）。默认 5 既不是 gamma=5 的 6，也不是 gamma=7 的 8；非投机 PD 若保留默认 5 也会与 decode 的 0 不一致。校验点与报错在 python/sglang/srt/disaggregation/mooncake/conn.py:802 的 `_state_stride_mismatch`（:856、:884），NIXL 同样有该报错（nixl/conn.py:1808）。'
+diagnosis:
+- '打印两端实际生效的 draft 数：prefill 看 `_pd_peer_num_draft_tokens()` / `_effective_num_draft_tokens()`（deepseek_v4_memory_pool.py:92-128），decode 看 `--speculative-num-draft-tokens`。'
+- '确认 env 是否被设置：默认 5（environ.py:734）不代表 decode 的期望值。'
+- '对照 gamma：DSpark gamma=5 时 decode 值为 6，gamma=7 时为 8；非投机 decode 为 0。'
+- '看报错是 paired entries 还是 positional entries（mooncake/conn.py:856 与 :884），两者都指向同一 ring 宽度不一致。'
+fix: '在 PD prefill 节点把 `SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS` 显式设为 decode 的 `--speculative-num-draft-tokens`：DSpark gamma=5 设 6，gamma=7 设 8；非投机 PD 必须显式设 0。prefill 与 decode 两侧一起重启，让 ring 预算与分配同时生效。'
+verification:
+- 'cr1 environ.py:734 与 0522 environ.py:733 的默认值都是 5。'
+- 'cr1/0522 的 deepseek_v4_memory_pool.py 都用 `max(local, declared)` 计算 draft 输入，再由 `get_compress_state_ring_size` 映射实际宽度；SWA 取 `sliding_window + max(local, peer, 0)`。'
+- '设置正确后重跑 PD 会话，mooncake/conn.py 的 `_state_stride_mismatch` 不再返回错误串。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-pd-hicache, topic-maca-spec, cap-pd-peer-draft]
+notes: '报错与 stride 校验来自 mooncake/conn.py:802/856/884、nixl/conn.py:1808 的代码路径，未在 GPU 上复测；默认 5 与非投机 0 的分配差异见 deepseek_v4_memory_pool.py:92-128、:170-176。'
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

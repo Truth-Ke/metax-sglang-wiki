@@ -1,0 +1,39 @@
+id: cap-w8a8-ll
+knowledge_scope: metax
+title: W8A8 DeepEP low_latency（masked INT8 GEMM）
+type: capability
+status: supported
+public_api:
+- SGLANG_ENABLE_JIT_DEEPGEMM
+- --moe-runner-backend
+- --moe-a2a-backend
+- --deepep-mode
+- --quantization
+internal_implementation: 'DeepEP 保持 BF16 wire format，接收后做 per-token INT8 量化，再走两次 masked INT8 GEMM（W13、W2）。get_int8_moe_runner_backend 在 DeepGEMM backend 下要求 MACA + deepep + low_latency，否则 ValueError；非 deep_gemm backend 直接返回 TRITON（int8_utils.py:19-21）。'
+model_support: 'GLM-5.3-flash W8A8 与 DeepSeek-V4 的 W8A8 INT8 专家。0522 额外支持 masked INT8 接收已 fused_quant 的输入（0522 的 deep_gemm.py:484-498），cr1 无该补丁'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '判定看 quant_config.get_name() 内部名 compressed_tensors；CLI --quantization 只接受 compressed-tensors（choices.py:55、fields/model.py:175-180），下划线是内部名不是 CLI 拼写'
+- '使用 DeepGEMM runner 时必须 --moe-a2a-backend deepep --deepep-mode low_latency；其它组合在 get_int8_moe_runner_backend 抛 ValueError。triton backend 不受这条限制，get_int8_moe_runner_backend 直接返回 TRITON（int8_utils.py:19-21）'
+- '仅 MACA 且 activation 只支持 SiLU（deep_gemm.py:453-454）'
+- '需 `--moe-runner-backend deep_gemm`：默认 auto 在 `get_int8_moe_runner_backend` 里直接返回 TRITON（int8_utils.py:18-20）；只有 deep_gemm 才检查 deepep+LL'
+- '需 SGLANG_ENABLE_JIT_DEEPGEMM=True；该 env 默认 False'
+- 'cr1 的 LL+INT8 与 fused_quant 组合没有 use_fused_quant 分支：packed 路径返回 bf16 view（layernorm.py:97-107）；非 packed int8 输出才触发 deep_gemm.py:458 断言。0522 的 :484-486 接受已量化输入'
+source_paths:
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:444-495
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:403-407
+- python/sglang/srt/layers/quantization/int8_utils.py:9-30
+- python/sglang/srt/layers/moe/ep_moe/layer.py:199-217
+- python/sglang/srt/arg_groups/choices.py:55
+- python/sglang/srt/arg_groups/moe_hook.py:104
+tests:
+- test/registered/unit/layers/quantization/test_int8_moe_runner.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-quant, upstream-metax-moe]
+related: [topic-maca-quant, topic-maca-moe, cap-deepep-normal, cap-fused-quant]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

@@ -1,0 +1,136 @@
+## Canonical term -> aliases. Used by query expansion and validation.
+metax:
+  - MetaX
+  - 沐曦
+  - metax-tech
+maca:
+  - MACA
+  - MXMACA
+  - maca
+  - 沐曦软件栈
+mxmaca:
+  - mxmaca
+  - maca sdk
+cr1:
+  - release/v0.5.22-cr1
+  - 0.5.22-cr1
+  - cr1
+v0522:
+  - release/v0.5.22
+  - 0.5.22
+  - v22
+c500:
+  - MetaX C500
+  - C500
+c550:
+  - MetaX C550
+  - C550
+c600u:
+  - MetaX C600U
+  - C600U
+mcoplib:
+  - mcoplib
+  - MetaX op library
+mctlassex:
+  - mctlassEx
+  - mctlass
+deepgemm:
+  - DeepGEMM
+  - deep_gemm
+deepep:
+  - DeepEP
+  - deep_ep
+  - mxmesh
+eplb:
+  - EPLB
+  - expert parallel load balancing
+w4a8:
+  - W4A8
+  - int4 w4a8
+  - INT4xINT8
+w8a8:
+  - W8A8
+  - int8 w8a8
+kv-quant:
+  - KV quantization
+  - kv cache dtype
+index-cache:
+  - index cache
+  - DSA index cache
+  - DSV4 index cache
+pd-disaggregation:
+  - PD
+  - P/D
+  - prefill decode disaggregation
+hicache:
+  - HiCache
+  - host cache
+dspark:
+  - DSpark
+  - deepseek dspark
+sbo:
+  - SBO
+  - single batch overlap
+pdl:
+  - PDL
+  - programmatic dependent launch
+tp:
+  - tensor parallelism
+  - tensor-parallel
+dp:
+  - data parallelism
+  - data-parallel
+ep:
+  - expert parallelism
+  - expert-parallel
+pp:
+  - pipeline parallelism
+  - pipeline parallel
+cp:
+  - context parallelism
+  - context parallel
+pcp:
+  - prefill context parallelism
+  - prefill context parallel
+attn-tp:
+  - attention TP
+  - attn_tp
+imp:
+  - is_maca
+  - is_cuda
+  - platform detection
+oom:
+  - OOM
+  - out of memory
+  - 显存不足
+  - 显存不够
+  - 显存爆了
+  - 爆显存
+  - 内存不足
+ttft:
+  - TTFT
+  - time to first token
+  - 首 token 延迟
+  - 首token延迟
+  - 首字延迟
+  - 第一个 token 延迟
+prefix cache hit:
+  - prefix cache hit
+  - prefix cache hit rate
+  - 前缀缓存命中
+  - 前缀缓存命中率
+  - radix cache hit
+  - radix cache hit rate
+apc:
+  - APC
+  - automatic prefix caching
+dcp:
+  - DCP
+  - decode context parallelism
+dsv4:
+  - DSV4
+  - DSV4.1
+  - DeepSeek-V4
+  - DeepSeek-V4.1
+  - DSV4.1-Flash
+  - V4.1-Flash

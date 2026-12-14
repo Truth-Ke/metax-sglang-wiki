@@ -1,0 +1,29 @@
+id: cap-jit-deepgemm
+knowledge_scope: metax
+title: JIT DeepGEMM（MACA 自动开启）
+type: capability
+status: supported
+public_api:
+- SGLANG_ENABLE_JIT_DEEPGEMM
+- SGLANG_JIT_DEEPGEMM_PRECOMPILE
+internal_implementation: 'MACA + DSV4 系列 fp8 checkpoint 在 arg_groups/deepseek_v4_hook.py:53-62 自动置 SGLANG_ENABLE_JIT_DEEPGEMM=True（用户显式设置优先）。预编译分分支：cr1 对任意 fp8 checkpoint 置 PRECOMPILE=False；0522 只在 model_type=deepseek_v41 时置 False，并额外开 SGLANG_OPT_USE_TOPK_V2（0522 tip :54-67）。'
+model_support: DSV4/DSV4.1 fp8 checkpoint 自动开启；其它模型需显式设置
+hardware_support: MACA C500/C550/C600U；NVIDIA 路径不使用这套自动开启逻辑
+constraints:
+- 'env 默认 False（两分支 environ.py:1255），自动开启只针对 MACA 且 quantization_config.quant_method == fp8；自动关预编译的模型范围 cr1 与 0522 不同（见 internal_implementation）'
+- '预编译被关时首次请求才触发 JIT 编译，首包延迟显著高于稳态；用户显式保持 SGLANG_JIT_DEEPGEMM_PRECOMPILE=True 时是启动期预编译'
+- 显式设置 SGLANG_ENABLE_JIT_DEEPGEMM=0 会保留用户值，不会被自动逻辑覆盖
+source_paths:
+- python/sglang/srt/arg_groups/deepseek_v4_hook.py:53-62
+- python/sglang/srt/environ.py:1255
+- python/sglang/srt/environ.py:1276
+tests: []
+performance: 提交口径：JIT 路径用于启用 modern DeepEP 契约；未复核
+verified_at: '2026-11-26'
+sources: [upstream-metax-quant, upstream-metax-moe]
+related: [topic-maca-quant, topic-maca-moe, cap-deepep-normal]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

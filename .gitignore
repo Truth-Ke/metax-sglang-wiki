@@ -1,0 +1,13 @@
+# Local audit/scratch output — never commit.
+/audit/
+/.audit/
+
+# Generated retrieval artifacts (index, graph) — rebuildable, never commit.
+/artifacts/
+/knowledge/graph/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/

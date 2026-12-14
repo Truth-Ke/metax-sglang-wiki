@@ -1,0 +1,40 @@
+id: cap-dspark
+knowledge_scope: metax
+title: DSpark 投机与 DeepEP
+type: capability
+status: supported
+public_api:
+- --moe-a2a-backend
+- --speculative-moe-a2a-backend
+- --speculative-dspark-block-size
+- --enable-dp-lm-head
+- SGLANG_DSPARK_SEPARATE_EMBED_AND_LMHEAD
+- SGLANG_DSPARK_KERNEL_SOFTMAX_TEMP
+- SGLANG_RAGGED_VERIFY_MODE
+internal_implementation: 'DP attention 下允许 deepep target；draft 构建、attention backend 初始化、propose 与 idle participation 在 speculative_moe_backend_context() 与 speculative_moe_a2a_backend_context() 里跑。draft 默认继承 target 的 A2A 后端（flashinfer_megamoe 除外）；显式 --speculative-moe-a2a-backend 必须与 target 相同，deepep_v2 被拒绝。'
+model_support: 'DeepSeek-V4 DSpark draft（cr1 已核实）；Kimi-K2/K3 等 0522 扩展未核实'
+hardware_support: 'MACA C500/C550/C600U（DeepEP 实现来自 mxmesh/deep_ep 包）'
+constraints:
+- 'target 用 --moe-a2a-backend deepep；DP 下需 --enable-dp-lm-head，attn_cp_size>1 被拒'
+- 'target 后端非 none 或开 prefill coordination 时需 SGLANG_RAGGED_VERIFY_MODE=static'
+- 'deepep_v2 不能作 draft 后端（moe_hook.py:558-562）'
+- 'QuaRot/W4A8 checkpoint 必须开 SGLANG_DSPARK_SEPARATE_EMBED_AND_LMHEAD；checkpoint 含独立词表但没开 env 会报错'
+- 'cr1 的 SGLANG_DSPARK_SEPARATE_EMBED_AND_LMHEAD 在 environ.py:553 与 :556 重复定义，后者生效；0522 已去重'
+- 'DSpark 的 PP>1 只允许 PD prefill：`speculative_hook.py:657-662` 对 decode 或非 PD 的 PP>1 直接拒绝；部署 PP>1 时按 PD prefill-only 设计。'
+source_paths:
+- python/sglang/srt/speculative/dspark_components/dspark_worker_v2.py:452-458
+- python/sglang/srt/layers/moe/utils.py:451-461
+- python/sglang/srt/layers/moe/utils.py:481-490
+- python/sglang/srt/arg_groups/moe_hook.py:548-562
+- python/sglang/srt/arg_groups/speculative_hook.py:613-655
+- python/sglang/srt/environ.py:550-558
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-dspark, upstream-metax-moe]
+related: [topic-maca-spec, topic-maca-moe, cap-deepep-normal, cap-online-c128, cap-pd-peer-draft, pitfall-dspark-deepep-v2]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

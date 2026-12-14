@@ -1,0 +1,36 @@
+id: cap-online-c128
+knowledge_scope: metax
+title: online C128 投机
+type: capability
+status: partially_supported
+public_api:
+- SGLANG_OPT_USE_ONLINE_COMPRESS
+- SGLANG_EXPERIMENTAL_ONLINE_C128_DSPARK
+- --speculative-dspark-block-size
+internal_implementation: 'online c128 在投机下 ring_size=1，每个请求按 (1+verify) 个状态 bank 存草稿前缀，只把接受前缀 commit 回请求槽；ragged verify 通过 verify_lens 与 extend_start_loc 传入。'
+model_support: 'DSV4/DSV4.1 的 DSpark，以及 experimental 的 MTP EAGLE topk=1；draft worker 恒关闭该路径'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '两个 env 默认 False（environ.py:1676-1678）；只开 ONLINE_COMPRESS 不会给投机放行'
+- 'verify 上限 8（ONLINE_C128_MAX_VERIFY_TOKENS），开 c128 时 --speculative-dspark-block-size 必须 <= 7'
+- 'verify 上限 8 在 Python 与 C++ 各有一份，修改时必须同步'
+- 'verify 缓冲是共享切片，bs 超长会被 RuntimeCheck 拦'
+- 'MACA 的状态 dtype 由 SGLANG_DSV4_COMPRESS_STATE_DTYPE 控制，默认 float32'
+source_paths:
+- python/sglang/srt/environ.py:1676-1679
+- python/sglang/kernels/ops/attention/dsv4/online_c128_mtp.py:18
+- python/sglang/kernels/ops/attention/dsv4/online_c128_mtp.py:219-260
+- python/sglang/srt/model_executor/pool_configurator.py:1274-1305
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:76-85
+tests:
+- test/registered/kernels/ops/attention/test_online_c128_spec_states.py
+- test/registered/unit/model_executor/test_pool_configurator.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-dspark, upstream-metax-memory]
+related: [topic-maca-spec, topic-maca-kv-memory, cap-dspark, cap-swa-ring]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

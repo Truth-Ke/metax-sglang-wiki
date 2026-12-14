@@ -1,0 +1,31 @@
+id: pitfall-hisparse-constraints
+knowledge_scope: metax
+title: 'HiSparse 启动约束：page-size 256、static verify、584/1024 行宽'
+type: pitfall
+symptom: '按 HiSparse 文档随手配参数时启动被拒：page-size 不是 256、DSPARK 用了 dynamic verify、或 C4 行宽不是 584/1024，分别抛不同的 ValueError/断言；不看校验代码很难猜到是哪一条。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: '硬约束集中在启动校验：HiSparse + DSV4 推测要求 `--page-size 256`（cr1 python/sglang/srt/arg_groups/hisparse_hook.py:128-130）；DSPARK 要求 `SGLANG_RAGGED_VERIFY_MODE=static`（:113-123，默认 static 见 environ.py:1471）；C4 传输只接受 584 B（FP8 V4）或 1024 B（BF16）行（python/sglang/kernels/ops/kvcache/hisparse.py:291-292）。此外还要求 `--disable-radix-cache`（hisparse_hook.py:156-158）、线性推测（`--speculative-eagle-topk 1`、禁 `--speculative-adaptive`，:105-111），以及模型必须是 DSA / DeepSeek V4 / MiniMax M3（:151-154）。'
+diagnosis:
+- '逐条对照启动校验：page_size（:128-131）、RAGGED_VERIFY_MODE（:113-123）、disable_radix_cache（:156-158）、eagle-topk/adaptive（:105-111）。'
+- '确认主 KV dtype：FP8 V4 行是 584 B，bf16 是 1024 B；其它行宽会被 hisparse.py:291-292 拒绝。'
+- '确认 speculative 算法在允许列表内（DSA 支持 EAGLE/EAGLE3/STANDALONE，V4 支持 EAGLE/EAGLE3/DSPARK）。'
+- '看报错文本来自哪个校验函数，避免把 page-size 问题误判成投机配置问题。'
+fix: '按约束配置：`--page-size 256`（DSV4 投机）、DSPARK 保持 `SGLANG_RAGGED_VERIFY_MODE=static`（默认值，不要改成 dynamic）、`--disable-radix-cache`、`--speculative-eagle-topk 1` 且不开 adaptive；主 KV 用 FP8 V4（584 B）或 bf16（1024 B）。'
+verification:
+- 'cr1 hisparse_hook.py:128-131 的 page-size 校验、:113-123 的 static 校验。'
+- 'cr1 kernels/ops/kvcache/hisparse.py:291-292 的 584/1024 白名单；0522 :292-293。'
+- 'cr1 environ.py:1471 默认 SGLANG_RAGGED_VERIFY_MODE=static。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-attention, topic-maca-spec, topic-maca-kv-memory]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

@@ -1,0 +1,30 @@
+id: cap-mooncake-ssd
+knowledge_scope: metax
+title: Mooncake SSD 每 rank 私有子目录
+type: capability
+status: supported
+public_api:
+- MOONCAKE_ENABLE_SSD_OFFLOAD
+- MOONCAKE_OFFLOAD_FILE_STORAGE_PATH
+internal_implementation: 'Mooncake store 在 ssd_offload_path 下再拼 rank_{dp_rank}_{tp_rank}_{pp_rank}_{attn_cp_rank} 子目录并 makedirs；只有 storage_config 非空时才拼，缺少 rank 维度的单一路径会让多 rank 互相截断。'
+model_support: 'PD/HiCache 的 Mooncake SSD 落盘，模型无关'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '每 rank 必须独立子目录；共享目录时 bucket 文件名以 O_CREAT|O_TRUNC 打开，会静默截断别的 rank 的 bucket'
+- '需要 MOONCAKE_ENABLE_SSD_OFFLOAD=1 且 MOONCAKE_OFFLOAD_FILE_STORAGE_PATH 指向共享挂载盘'
+- 'storage_config 为空时不会拼 rank 子目录，需确认调用方传入 storage_config'
+- 'bucket id 每进程各自生成、重启后从同一目录扫描恢复，目录共享等于必踩'
+source_paths:
+- python/sglang/srt/mem_cache/storage/mooncake_store/mooncake_store.py:508-527
+- python/sglang/srt/environ.py:860-863
+tests:
+- test/registered/unit/mem_cache/test_mooncake_ssd_offload_path.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-pd]
+related: [topic-maca-pd-hicache, cap-hicache-maca, pitfall-mooncake-shared-dir]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

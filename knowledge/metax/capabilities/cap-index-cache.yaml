@@ -1,0 +1,40 @@
+id: cap-index-cache
+knowledge_scope: mixed
+title: DSV4/DSA index cache 格式
+type: capability
+status: supported
+public_api:
+- SGLANG_DSV4_INDEX_CACHE_TYPE
+- SGLANG_DSA_INDEX_CACHE_TYPE
+internal_implementation: 'DSV4 侧 get_dsv4_index_cache_type() 在非 MACA 恒返回 fp8，MACA 读 SGLANG_DSV4_INDEX_CACHE_TYPE（int8/fp8/bf16/fp4），DSV4.1 low-ratio 可用 force_fp4 建 68B 行；DSA 侧 IndexerKPool 按 SGLANG_DSA_INDEX_CACHE_TYPE 选 int8/fp8 的 raw 与 real dtype。fp8 checkpoint 且用户未显式设置时，overrides 把 DSV4 改成 fp8（deepseek_v4）或 fp4（deepseek_v41）。'
+model_support: 'DSV4/V4.1、GLM-5.3-flash DSA 与其它 DSA 模型；Kimi-K3 的主 KV 走 0522 的 kimi_k3_int8 独立实现，index 侧仍是 DSA IndexerKPool'
+hardware_support: 'MACA C500/C550/C600U；非 MACA 的旧解析器恒 fp8，0522 新解析器与 low-ratio force_fp4 仍直接读 env'
+constraints:
+- '非 MACA 的 get_dsv4_index_cache_type() 恒 fp8；但 0522 的 dsv4_index_cache_kind() 与 low-ratio force_fp4 仍直接读 env，非 MACA 也可能得到 FP4'
+- 'DSA 侧默认由 `_dsa_index_cache_dtype_default` 按量化选（cr1 `overrides.py:527-545`）：仅 `_DEEPSEEK_FAMILY_ARCHS` 且 `is_deepseek_dsa`；`SGLANG_DSA_INDEX_CACHE_TYPE` 已显式设置时优先（`is_set()` 直接 return）；`w8a8_int8`→int8，其它→fp8。GLM-5.3-flash（`GlmMoeDsaForCausalLM`/`Glm5NextForConditionalGeneration`）在该 family 内；0522 同 hook（0522 `overrides.py:537` 起）。'
+- '两个变量并存：SGLANG_DSV4_INDEX_CACHE_TYPE 与 SGLANG_DSA_INDEX_CACHE_TYPE，设错一个不生效'
+- 'fp4 index 行只允许 V4.1 low-ratio 池，68B/槽；bf16 只允许整页 HiCache 搬运'
+- '0522 新增 dsv4_index_cache_kind()：非 MACA 的 int8 解析成 FP4；结果用 functools.cache 缓存，运行期改 env 需重启进程（0522 的 index_cache_kind.py:45-58）；cr1 无该文件'
+- 'SGLANG_DSV4_INDEX_CACHE_TYPE 默认 int8；0522 仅当无 quantization_config 且 compression_config.format=="int-quantized" 时把 index cache 设为 int8（0522 `overrides.py:1012-1019`）；带 quantization_config 的 checkpoint 只处理 fp8。cr1 同段 `:922-943` 没有 int8 分支'
+source_paths:
+- python/sglang/srt/mem_cache/dsv4_index_cache.py:9-24
+- python/sglang/srt/environ.py:1718-1720
+- python/sglang/srt/arg_groups/overrides.py:527-545
+- python/sglang/srt/arg_groups/overrides.py:922-943
+- python/sglang/srt/layers/attention/dsa/dsa_indexer_kpool.py:71-77
+- python/sglang/srt/layers/attention/dsa/dsa_indexer_kpool.py:246-264
+- python/sglang/srt/layers/attention/dsa/kpool_plan.py:47
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:57-63
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:1468
+tests:
+- test/registered/unit/mem_cache/test_dsv4_index_cache.py
+- test/registered/unit/layers/test_dsv4_nonpaged_indexer.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-quant, upstream-metax-memory, upstream-metax-attn]
+related: [topic-maca-kv-memory, topic-maca-quant, cap-kv-geometry, cap-int8-kv]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

@@ -1,0 +1,20 @@
+total_commits: 1522
+date_range: 2025-12-03..2026-11-24
+primary_counts:
+  quant: 306
+  misc: 162
+  dist: 227
+  attn: 226
+  moe: 161
+  pd: 113
+  build: 108
+  dspark: 102
+  server: 69
+  memory: 48
+pinned_counts:
+  cr1: 49
+  '0522': 75
+  both: 0
+  none: 1398
+pinned_twins: 113
+supersession_candidates: 96

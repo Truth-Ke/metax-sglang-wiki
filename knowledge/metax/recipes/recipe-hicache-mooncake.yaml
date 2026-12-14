@@ -1,0 +1,72 @@
+id: recipe-hicache-mooncake
+knowledge_scope: mixed
+title: 'HiCache + Mooncake SSD 落盘推荐配置'
+type: recipe
+status: recommended
+tags: [recipe, hicache, pd-disaggregation, kv-cache, cr1, c550, c600u, distributed, observability, reliability]
+scope:
+  engine: sglang-maca
+  branch: cr1
+  model: '与模型无关（示例为 DSV4.1）'
+  hardware: [c550, c600u]
+workload: '前缀复用与 KV 多级缓存：host KV 作为二级缓存，Mooncake SSD 作为三级；PD decode 端还需为一次 retract 加一个接收页预留 host 空间。'
+topology:
+  layout: '单机多 rank 或多机 PD 均可；所有 rank 共享同一 SSD 挂载根目录，但每个 rank 的最终叶子目录必须互不相同。'
+  storage: 'Mooncake 分布式存储；SSD 由 MOONCAKE_OFFLOAD_FILE_STORAGE_PATH 指定根目录。'
+config:
+  - key: '--enable-hierarchical-cache'
+    value: true
+    note: '启用 HiCache（fields/memory.py:98）。'
+  - key: '--hicache-storage-backend'
+    value: 'mooncake'
+    note: '内置后端之一；同为 MooncakeStore 的 SSD 落盘入口（fields/memory.py:145-153）。'
+  - key: '--hicache-mem-layout'
+    value: 'page_first'
+    note: '默认值；MACA 上非默认 HostTensorAllocator 的 page-first 才强制 JIT load-back，item 字节必须 16 对齐；默认 allocator 走 wheel reader（fields/memory.py:132-143、memory_pool_host.py:350-359）。'
+  - key: '--hicache-size（或 --hicache-ratio）'
+    value: '按 host 容量设置；PD decode 至少覆盖一次 retract + 一个接收页'
+    note: '--hicache-size 覆盖 --hicache-ratio；PD decode 的预留下限见 clusters/pd.md 开关总表。'
+  - key: 'MOONCAKE_ENABLE_SSD_OFFLOAD'
+    value: 1
+    note: 'Mooncake SSD 落盘开关（environ.py:862）。'
+  - key: 'MOONCAKE_OFFLOAD_FILE_STORAGE_PATH'
+    value: '/data/mooncake_ssd'
+    note: 'SSD 根目录；cr1 在 HiCache 路径会追加 rank_{dp}_{tp}_{pp}_{attncp}，不要让两个 rank 落到同一个叶子目录（mooncake_store.py:511-526）。'
+  - key: 'SGLANG_DISAGGREGATION_ROOM_TTL'
+    value: 60
+    note: '已终结 room 的短 TTL，只清 Failed 或无状态房间；裸 os.environ，默认 60 秒（mooncake/conn.py:2901-2902）。'
+  - key: 'SGLANG_DISAGGREGATION_ORPHAN_ROOM_TTL'
+    value: 600
+    note: '僵尸 room 的长 TTL 兜底；单次传输超过 600 秒会被中途清掉（mooncake/conn.py:2904-2905）。'
+  - key: 'SGLANG_DISAGGREGATION_MAX_PENDING_ROOMS'
+    value: 4096
+    note: '在建 room 上限；超限拒绝新房间并打 warning，decode 端要等 bootstrap timeout 才失败（mooncake/conn.py:2907-2908、3026-3032）。'
+  - key: 'SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT'
+    value: 300
+    note: 'decode 端等待 bootstrap 的默认超时（environ.py:713）。'
+  - key: 'item 对齐检查'
+    value: 'group_bytes % 16 == 0'
+    note: 'MACA + 非默认 HostTensorAllocator 的 page-first load-back 在 group_bytes 不是 16 的倍数时，谓词返回 False 并抛 RuntimeError；group_bytes 取整页 item_bytes，DSV4 强制 page_size=256（NPU 128），主 KV/SWA 非 bf16 页按 576 取整、C4 index 页 8448 只保证 16 对齐，当前各池均 16 对齐，属潜在守卫而非已知触发（kernels/ops/kvcache/hicache.py:537-539、memory_pool_host.py:350-359、kv_cache_page_bytes kv_layout.py:188-195）。'
+baseline: '未实测基线：没有同配置的命中率、落盘带宽、TTFT/TPOT 实测；本页只记录配置约束与失效模式，不作为性能结论。'
+result: '未实测；仅为配置记录'
+limitations:
+  - '多 rank 共享同一个 SSD 叶子目录会静默数据损坏：bucket id 每进程各自生成、重启后从同一目录扫描恢复，bucket 文件以 O_CREAT|O_TRUNC 打开，同名文件会截断别的 rank 的 bucket（mooncake_store.py:511-526 注释）。'
+  - '短 TTL 只清 Failed 或无状态房间；活房间只剩 600 秒长 TTL 保护，单次传输超过 600 秒会被中途清掉。'
+  - '超过 4096 个在建 room 会拒绝新房间并打 warning，decode 端仍要等 SGLANG_DISAGGREGATION_BOOTSTRAP_TIMEOUT=300 才失败。'
+  - 'request_status 保留 Failed 条目，room 数量按 TTL 与在建上限回收（mooncake/conn.py:2901-2908、:3026-3032）。'
+  - 'room TTL 与在建上限是裸 os.environ，未登记 environ.py，无法用 runtime override；排障时要直接看进程环境。'
+  - 'MACA 上注册主机内存的 host VA 不等于 device VA；自定义 allocator 必须走 get_device_accessible_ptr，PyTorch 自有 pinned buffer 必须打 _sglang_cuda_host_registered_ranges=[]，否则 destroy 会误 unregister。'
+  - '若 group_bytes 无法满足 16 字节对齐，不要启用 page-first JIT load-back；换兼容 layout 或先对齐 item 字节。'
+  - 'PD decode 的 host 预留不足时会发生 retract 后再接收页失败，表现为 prefill 成功而 decode 端 KV 写不下。'
+notes:
+  - '日志监控：Rejecting bootstrap room ... warning、Mooncake 客户端连接/落盘错误、room 数量随时间的增长。'
+  - '主机侧监控：每 rank 的 host KV 与 pinned 内存用量；若同时启用 Engram shared，主机内存会随 TP 线性放大（clusters/memory.md 条目 1）。'
+  - '启动自检：确认实际 --hicache-mem-layout 与 item/group_bytes；不是 16 的倍数时启动期会直接 RuntimeError，而不是运行中退化。'
+verified_at: '2026-11-26'
+sources: [upstream-metax-pd, upstream-metax-memory, doc-main-guide, src-metax-docs]
+related: [recipe-dsv4-w4a8-tp8-pd, recipe-dspark-pd, topic-maca-pd-hicache, topic-maca-kv-memory]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

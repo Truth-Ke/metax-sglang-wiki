@@ -1,0 +1,13 @@
+# Pinned source snapshots for the MetaX MACA sglang fork.
+# Update hashes and re-run scripts/add_commit_refs.py after pulling new commits.
+metax-sglang:
+  url: https://github.com/MetaX-MACA/sglang
+  commit: '5e6ce8f91a491df888b9fe07d4339f534c1bfd5e'
+  date: '2026-11-24'
+  branch: release/v0.5.22-cr1
+  checkout: ../..
+  companion:
+    branch: release/v0.5.22
+    commit: 'dab234654b0630d30c7041d0239154188b20c35c'
+    date: '2026-11-24'
+    checkout: ../metax-sglang-0522

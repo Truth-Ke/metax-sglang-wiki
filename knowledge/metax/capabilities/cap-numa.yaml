@@ -1,0 +1,32 @@
+id: cap-numa
+knowledge_scope: branch
+title: NUMA 自动绑核
+type: capability
+status: partially_supported
+public_api:
+- --numa-node
+- SGLANG_AUTO_NUMA_BIND
+internal_implementation: '0522 的 MACA 分支 _query_numa_node_for_maca 通过 pymxsml.mxsml.mxSmlGetNodeAffinity 查询 GPU 亲和节点并交给 numactl；--numa-node 显式覆盖时直接用用户值。cr1 的 numa_utils.py 只有 NVML 与 XPU 分支，没有 MACA 自动探测。'
+model_support: '所有模型；MACA 自动探测仅 0522'
+hardware_support: 'MACA C500/C550/C600U（仅 0522）；cr1 无 MACA 分支'
+constraints:
+- '仅 0522：MACA 自动探测在 0522 的 numa_utils.py:419 与 :464-496；cr1 只有 NVML/XPU 分支，MACA 需显式 --numa-node'
+- 'pymxsml 缺失时告警并返回空，属静默退化'
+- '--numa-node 在 cr1 与 0522 都可用于显式覆盖（device.py:80-83）'
+- '自动绑定还受 SGLANG_AUTO_NUMA_BIND（默认 True）与 NUMA 权限限制；无权限时结果为空'
+- '未在 C600U 上核实节点亲和查询返回值'
+source_paths:
+- python/sglang/srt/arg_groups/fields/device.py:80-83
+- python/sglang/srt/utils/numa_utils.py:125-145
+- python/sglang/srt/utils/numa_utils.py:403-413
+- python/sglang/srt/environ.py:1616
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-misc, upstream-metax-dist]
+related: [topic-maca-platform, topic-maca-serving, cap-prefill-delayer, pitfall-branch-capability-mismatch]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

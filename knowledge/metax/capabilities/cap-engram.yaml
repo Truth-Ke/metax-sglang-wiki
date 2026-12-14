@@ -1,0 +1,33 @@
+id: cap-engram
+knowledge_scope: metax
+title: Engram host table
+type: capability
+status: supported
+public_api:
+- SGLANG_ENABLE_DSV41_ENGRAM_HOST_TABLE
+- SGLANG_DSV41_ENGRAM_HOST_TABLE_LAYOUT
+internal_implementation: 'SGLANG_ENABLE_DSV41_ENGRAM_HOST_TABLE=1 时把 Engram hash 表放主机内存。0522 走 mmap（shared 用 memfd、per_rank 匿名映射）到 cudaHostRegister 再到 cudaHostGetDevicePointer，MACA 必须做地址翻译；cr1 在 MACA 直接 torch.empty(pin_memory=True)，device_ptr 取 data_ptr。per_rank 布局加载按 rank 分片，查表用 row_lo/row_hi 只读本 rank 分片，再靠 TP all-reduce 合成；shared 布局走整表 engram_gather，没有 row 范围/all-reduce。'
+model_support: 'DeepSeek-V4.1（deepseek_v41）Engram 表；0522 另有 INT8 权重加 online Hadamard 旋转（cr1 无 online_rotation.py）'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '默认 False（environ.py:1654），需要同时选 SGLANG_DSV41_ENGRAM_HOST_TABLE_LAYOUT'
+- 'cr1 + MACA 的 shared 布局仍按整表大小分配 pinned 内存，每 rank 一份，主机内存随 TP 线性放大；建议显式设 per_rank'
+- '0522 的 shared 是全 TP 共用一份 memfd，cr1 未前向 mmap 方案'
+- 'pinned 分配可能撞主机 pin 配额；0522/非 MACA 的 shared memfd 还要求 TP rank 共享 PID namespace（engram.py:682-697）；cr1+MACA 的 shared 不走 memfd，受限的是 pin 配额与每 rank 整表内存'
+- 'per_rank 查表路径用 row_lo/row_hi + TP all-reduce；cr1+MACA 的 shared 走整表 gather。代价是每 rank 整表 pinned 的内存放大'
+- '0522 Engram + online Hadamard 旋转要求 checkpoint 的 `online_rotation.inverse=true`，否则加载时 `engram.py:1057-1063` 抛 ValueError；inverse 只把 gate 输入还原到原坐标系，residual 仍保留旋转（`engram.py:1001-1024`、`models/deepseek_common/online_rotation.py:94-210`）'
+source_paths:
+- python/sglang/srt/environ.py:1652-1661
+- python/sglang/srt/layers/engram.py:645-680
+- python/sglang/srt/layers/engram.py:771-822
+- python/sglang/srt/layers/engram.py:863-908
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-memory, upstream-metax-quant]
+related: [topic-maca-kv-memory, topic-maca-quant, cap-pd-peer-draft, pitfall-engram-shared-host-mem]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

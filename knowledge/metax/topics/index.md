@@ -1,0 +1,17 @@
+# metax/topics
+
+- [MetaX MACA attention、indexer 与稀疏解码](attention.md)
+- [MACA 构建差异与工具链（cr1 / 0522）](build.md)
+- [共性 / 沐曦特有 / 分支知识地图](common-vs-metax.md)
+- [部署前检查与症状排查顺序](deploy-checklist.md)
+- [cr1 / 0522 / 上游 / vLLM-MetaX 差异对照](differences.md)
+- [分布式与通信：prefill delayer、MiniMax QKNorm、DeepEP 包与 MACA 平台陷阱](distributed.md)
+- [MACA 内核与算子约束（warp / PTX / PDL / mctlassEx）](kernels.md)
+- [MetaX MACA KV cache 几何与显存池](kv-memory.md)
+- [MetaX MACA MoE：DeepEP 契约、mctlassEx 分派与 EPLB](moe.md)
+- [MetaX MACA sglang 总览与分支基线](overview.md)
+- [PD 分离与 HiCache：ring 对齐、MACA 主机内存、Mooncake 与 Engram](pd-hicache.md)
+- [MACA 平台判定：is_maca / is_cuda / runtime_context](platform.md)
+- [MetaX MACA 量化：W4A8/W8A8、fused quant 与 index cache](quantization.md)
+- [服务与启动：warmup、健康检查、权重加载、PP logprob 与启动参数分组](serving.md)
+- [DSpark 投机解码：DeepEP、online C128、量化 draft 与 HiSparse](speculative.md)

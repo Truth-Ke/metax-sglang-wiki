@@ -1,0 +1,15 @@
+# Path profile -> OKF type mapping for knowledge/ cards.
+profiles:
+  concepts: {okf_type: Concept}
+  mechanisms: {okf_type: Mechanism}
+  topics: {okf_type: Topic}
+  capabilities: {okf_type: Capability}
+  pitfalls: {okf_type: Pitfall}
+  debug: {okf_type: Debug}
+  recipes: {okf_type: Recipe}
+  hypotheses: {okf_type: Hypothesis}
+  hardware: {okf_type: Hardware}
+  unique-changes: {okf_type: UniqueChange}
+
+required_fields: [id, type, title, description, status, sources, platforms]
+metax_extra_fields: [branch]

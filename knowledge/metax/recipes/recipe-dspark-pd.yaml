@@ -1,0 +1,86 @@
+id: recipe-dspark-pd
+knowledge_scope: metax
+title: 'DSpark 投机 + PD 分离推荐部署'
+type: recipe
+status: recommended
+tags: [recipe, dspark, speculative, pd-disaggregation, cr1, c550, c600u, deepep, kv-cache, serving]
+scope:
+  engine: sglang-maca
+  branch: cr1
+  model: deepseek-v41
+  hardware: [c550, c600u]
+workload: '投机解码叠加 PD 分离：decode 端加载 DSpark draft 并做 verify，prefill 端不加载 draft；负载为在线对话与长上下文前缀复用，gamma 由 checkpoint 或显式参数决定。'
+topology:
+  pd: 'P、D 各一组同构实例；两端必须使用同一 block size 与 target/draft KV 布局。'
+  gpus_per_instance: '按模型显存决定（本页不固定 TP）'
+  pp: 1
+  dcp: 1
+  cp: 'decode 端 CP=1；prefill 端仅在 interleave 策略下允许开 prefill CP'
+config:
+  - key: '--speculative-algorithm'
+    value: 'DSPARK'
+    note: 'DSV4 家族只接受 EAGLE 或 DSPARK（deepseek_v4_hook.py:117-127）。'
+  - key: '--speculative-dspark-block-size'
+    value: 5
+    note: '示例值：DSV4.1-Flash checkpoint 的 gamma=5，decode 端使用；对应 peer draft=6。gamma 最终由 checkpoint 或显式参数决定。'
+  - key: '--speculative-num-draft-tokens'
+    value: 6
+    note: 'verify 窗口 = gamma+1；与 gamma 不一致会直接 ValueError（speculative_hook.py:753-765）。'
+  - key: 'SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS（gamma=5）'
+    value: 6
+    note: 'P 端不加载 draft，但 ring 必须与 decode 端一致；默认值 5 会少一个 draft 槽（代码可推导：SWA peer 取 declared-1，decode=6 时 4 vs 5，decode=8 时 4 vs 7；deepseek_v4_memory_pool.py:170-176、clusters/pd.md:80-84），PD 会话被拒为 swa item length mismatch（environ.py:734、deepseek_v4_memory_pool.py:92-128）。'
+  - key: 'SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS（默认 gamma=7）'
+    value: 8
+    note: '未设置 gamma 且 checkpoint 未给出 block_size、并且 `--speculative-num-draft-tokens` 也未显式设置时，DSpark 才回落到 DEFAULT_DSPARK_GAMMA=7，verify 窗口为 8；此时 peer 必须设 8（dspark_config.py:21、speculative_hook.py:746-751）。'
+  - key: 'SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS（非投机 PD）'
+    value: 0
+    note: '非投机 PD 必须显式设 0；非 PD 与 decode 稳态由 _pd_peer_num_draft_tokens() 返回 0，只有 PD prefill 使用声明值（clusters/pd.md 开关总表复核结论）。'
+  - key: '--moe-a2a-backend'
+    value: 'deepep'
+    note: 'DSpark + DeepEP 的 target 后端；draft 默认继承 target，flashinfer_megamoe 除外（clusters/dspark.md 条目 2）。'
+  - key: '--speculative-moe-a2a-backend'
+    value: '与 target 相同'
+    note: '显式指定时必须等于 target；deepep_v2 被拒绝（moe_hook.py:548-562）。'
+  - key: '--enable-dp-lm-head'
+    value: 'DP attention 时启用'
+    note: 'DP attention 下 DSpark + DeepEP 的必需项（clusters/dspark.md 条目 2）。'
+  - key: 'SGLANG_RAGGED_VERIFY_MODE'
+    value: 'static'
+    note: 'DSV4.1 DSpark PD 强制 static（deepseek_v4_hook.py:298-322）。'
+  - key: '--disaggregation-transfer-backend'
+    value: 'mooncake'
+    note: 'DSV4.1 DSpark PD 只允许 Mooncake 或 NIXL（deepseek_v4_hook.py:313-322）。'
+  - key: 'SGLANG_DSPARK_SEPARATE_EMBED_AND_LMHEAD'
+    value: 1
+    note: 'QuaRot/W4A8 checkpoint 必须开；普通 DSpark 保持共享词表即可（clusters/dspark.md 条目 4）。'
+  - key: 'SGLANG_DSPARK_KERNEL_SOFTMAX_TEMP'
+    value: 'triton'
+    note: '默认 triton，可选 auto/torch/flashinfer（clusters/dspark.md 开关总表）。'
+  - key: '--enable-hisparse'
+    value: false
+    note: '如启用 HiSparse DSpark，还必须 --page-size 256、--speculative-eagle-topk 1、--disable-radix-cache、static verify（clusters/dspark.md 条目 5）。'
+  - key: 'SGLANG_OPT_USE_ONLINE_COMPRESS / SGLANG_EXPERIMENTAL_ONLINE_C128_DSPARK'
+    value: false
+    note: 'online C128 默认关闭；两个 env 同时为 1 才启用，且 --speculative-dspark-block-size 不得超过 7（verify 上限为 8）（clusters/dspark.md 条目 3）。'
+baseline: '未实测基线：没有同配置的接受率、吞吐、TTFT、TPOT 实测；gamma 与 peer draft 的取值来自代码约束与文档口径，不作为性能结论。'
+result: '未实测；仅为配置记录'
+limitations:
+  - 'SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS 默认 5，与 gamma=5 的 6、gamma=7 的 8 都不匹配；必须显式设置。'
+  - '设 5 在 decode=6 时少 1 个 draft 槽，decode=8 时少 3 个；两种情况都会报 swa item length mismatch。P/D 两端 draft 数必须逐字节一致。'
+  - 'c4/c128 的 ring 对 5、6、8 都落到 16/256（非 online），真正敏感的是 SWA ring 的 sliding_window + n - 1。'
+  - 'DSV4.1 DSpark PD 要求 static verify、Mooncake/NIXL、DCP=1、decode CP=1；prefill CP 只在 interleave 策略下允许。'
+  - 'draft 的 A2A 后端默认继承 target；绕过 _draft_context 的 draft 前向会退回 target 后端，造成 EP/all-reduce 域不一致。'
+  - '该族提交没有集成测试；DP attention 形态要求两端 block size 与 target/draft KV 布局一致。'
+  - 'online C128 的 verify 上限 8 在 Python 与 C++ 各硬编码一份，改一处会静默跳行。'
+notes:
+  - '自检：decode 端 --speculative-num-draft-tokens 与 P 端 SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS 必须相等；DSpark 在 gamma 已知时会把 num-draft-tokens 强制成 gamma+1（speculative_hook.py:753-765）。'
+  - '症状对照：PD 会话被拒并报 swa item length mismatch，优先检查两端 draft 数与非投机 PD 是否显式设 0。'
+  - '监控：decode 端与 P 端的 KV 池 ring 字节、启动日志的 SWA 池大小；Mooncake bootstrap 拒绝与超时日志见 topic-maca-pd-hicache 的排障项。'
+verified_at: '2026-11-26'
+sources: [upstream-metax-dspark, upstream-metax-pd, upstream-metax-memory, doc-main-guide]
+related: [recipe-dsv4-w4a8-tp8-pd, recipe-hicache-mooncake, topic-maca-spec, topic-maca-pd-hicache, cap-pd-peer-draft]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

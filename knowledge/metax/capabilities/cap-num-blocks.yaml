@@ -1,0 +1,29 @@
+id: cap-num-blocks
+knowledge_scope: metax
+title: W4A8 masked GEMM 网格覆盖（num_blocks）
+type: capability
+status: supported
+public_api:
+- MX_MASKED_INT8_INT4_GEMM_NUM_BLOCKS
+internal_implementation: 'W4A8 masked down-GEMM 进入 SBO 分支时读取 MX_MASKED_INT8_INT4_GEMM_NUM_BLOCKS：值 <=0 回退运行时 SM 数，值 >0 覆盖传给 GEMM 调用的 num_blocks。'
+model_support: 'MACA W4A8 masked MoE（DeepSeek-V4 Flash 等）；与模型无关，取决于 GEMM 路径'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '只在 SBO 的 down-GEMM 分支读取；非 SBO 与 W13 GEMM 不读该值'
+- '<=0 表示按运行时 SM 数（默认 0），不是禁用'
+- '只对直连 mctlassEx 的 W4A8 路径生效，不影响 W8A8 的 grouped_gemm_nt_int8int8bf16_masked'
+- 'cr1 定义在 environ.py:752；0522 的 MX env 段没有该变量，仅 cr1'
+source_paths:
+- python/sglang/srt/environ.py:750-752
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:594-608
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:610-613
+tests: []
+performance: '提交口径：用于覆盖 masked down-GEMM 的 grid 大小（PAE-16943 提交说明）；未复核，待验证'
+verified_at: '2026-11-26'
+sources: [upstream-metax-quant, upstream-metax-moe]
+related: [topic-maca-quant, topic-maca-moe, cap-w4a8-ll, cap-sbo-overlap]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

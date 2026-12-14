@@ -1,0 +1,29 @@
+id: cap-load-workers
+knowledge_scope: metax
+title: 权重加载线程数
+type: capability
+status: supported
+public_api:
+- SGLANG_LOAD_MODEL_WORKERS
+internal_implementation: 'upstream loader 直接用 ThreadPoolExecutor 默认并发；SGLANG_LOAD_MODEL_WORKERS 是沐曦增量，给 DeepSeek V2/V3 公共 loader 与 V4 loader 限并发，默认 4；值 <=0 传 None，回退 Python 默认的 min(32, cpu+4)。'
+model_support: 'DeepSeek-V2/V3（deepseek_weight_loader）与 DeepSeek-V4（deepseek_v4）'
+hardware_support: 'MACA C500/C550/C600U；与平台无关'
+constraints:
+- '只覆盖两个 DeepSeek loader，其它模型无效'
+- '0 不是串行，而是回退执行器默认并发；要串行只能设 1 或改代码'
+- '每个 TP/PP rank 各建一个池，总线程约 rank 数乘 4（按代码推断，待验证）'
+- '无上限校验，大值叠加共享文件系统或页缓存竞争可能更慢'
+source_paths:
+- python/sglang/srt/environ.py:328
+- python/sglang/srt/models/deepseek_common/deepseek_weight_loader.py:265-267
+- python/sglang/srt/models/deepseek_v4.py:5289-5291
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-server]
+related: [topic-maca-serving, topic-maca-build]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

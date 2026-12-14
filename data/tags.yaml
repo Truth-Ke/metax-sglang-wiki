@@ -1,0 +1,110 @@
+## Controlled vocabulary. Every tag in any page must appear here.
+topics:
+  - architecture
+  - serving
+  - build
+  - platform
+  - quantization
+  - moe
+  - attention
+  - kv-cache
+  - speculative
+  - pd-disaggregation
+  - hicache
+  - distributed
+  - observability
+  - reliability
+  - compatibility
+  - upgrade
+  - model-integration
+  - hardware
+  - source
+  - commit-corpus
+  - capability
+  - recipe
+  - pitfall
+  - hypothesis
+
+hardware:
+  - maca
+  - metax
+  - c500
+  - c550
+  - c600u
+  - mxmaca
+  - wave64
+
+interfaces:
+  - cli
+  - env-var
+  - server-args
+  - python-api
+  - openai-api
+  - generate-api
+  - benchmark
+  - health
+  - metrics
+
+parallelism:
+  - tp
+  - dp
+  - ep
+  - pp
+  - cp
+  - pcp
+  - attn-tp
+  - eplb
+  - deepep
+
+quantization:
+  - w4a8
+  - w8a8
+  - fp8
+  - int8
+  - fp4
+  - mxfp4
+  - w4a16
+  - kv-quant
+  - index-cache
+
+branches:
+  - cr1
+  - v0522
+  - v0519
+  - v0514
+  - branch-split
+
+models:
+  - deepseek-v4
+  - deepseek-v41
+  - deepseek-v4-flash
+  - kimi-k3
+  - glm-5.3
+  - minimax-m2
+  - minimax-m3
+  - qwen3.5
+  - mimo
+
+symptoms:
+  - oom
+  - hang
+  - crash
+  - wrong-output
+  - perf-regression
+  - import-error
+  - data-corruption
+  - startup-failure
+
+kernels:
+  - deepgemm
+  - mctlassex
+  - mcoplib
+  - deepep
+  - flashmla
+  - tilelang
+  - triton
+  - jit
+  - aot
+  - pdl
+  - sbo
+  - dspark

@@ -1,0 +1,31 @@
+id: pitfall-mooncake-shared-dir
+knowledge_scope: metax
+title: 'Mooncake SSD offload 共享目录：O_CREAT|O_TRUNC 静默截断别的 rank bucket'
+type: pitfall
+symptom: '多个 rank（或跨节点）共用一个 SSD offload 目录时服务能跑但缓存内容错乱、重启后命中旧数据、输出异常，全程没有报错；单 rank 或每 rank 独立目录时正常。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'Mooncake 每个 rank 各自生成 bucket id，并在重启时从同一 offload 目录做启动扫描恢复；bucket 文件以 O_CREAT|O_TRUNC 打开，文件名一旦相撞就把别的 rank 的 bucket 截断（python/sglang/srt/mem_cache/storage/mooncake_store/mooncake_store.py:511-518 的注释即记录该根因）。代码在 storage_config 存在时把根目录拼成 `rank_{dp}_{tp}_{pp}_{attn_cp}` 子目录（:519-526），0522 与 cr1 完全一致（git diff 为空）。残留风险有两处：手工把 ssd_offload_path 指到所有进程同一路径；以及跨节点共享存储时目录名不含节点号，不同节点的同名 rank 仍然撞名。'
+diagnosis:
+- '检查 Mooncake 配置里的 `ssd_offload_path`（extra_config 或 MOONCAKE_OFFLOAD_FILE_STORAGE_PATH）是否被多 rank/多节点共用。'
+- '看目录下是否存在 `rank_{dp}_{tp}_{pp}_{attn_cp}` 子目录，以及同一子目录是否被两个进程写过。'
+- '跨节点部署时确认根路径是否按节点区分（现有命名只有 rank，没有节点号）。'
+- '对比单 rank 独占目录与共享目录的缓存命中内容/输出，确认是否为数据损坏而非算子问题。'
+fix: '保持每 rank 独立目录：让代码自动拼 rank 子目录（不要把 ssd_offload_path 手工指到同一路径），跨节点共享时在根路径里再加节点标识（例如 `$HOSTNAME/rank_...`）。不要通过删除 :519-526 的分目录逻辑来“简化”配置。'
+verification:
+- 'cr1 与 0522 的 mooncake_store.py:511-527 相同，都内置按 rank 分目录。'
+- '启动后 `ls <ssd_offload_path>` 能看到每 rank 一个子目录，且无跨进程写同一子目录。'
+- '人为让两个 rank 共享同一目录可复现 bucket 截断。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-pd-hicache, cap-mooncake-ssd]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

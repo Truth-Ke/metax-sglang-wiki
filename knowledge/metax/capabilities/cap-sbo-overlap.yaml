@@ -1,0 +1,42 @@
+id: cap-sbo-overlap
+knowledge_scope: mixed
+title: SBO dispatch/combine 重叠
+type: capability
+status: partially_supported
+public_api:
+- MX_ENABLE_SBO_OVERLAP_DISPATCH
+- MX_ENABLE_DSV4_SBO_MOE_SEPARATE_STREAM
+- --enable-single-batch-overlap
+internal_implementation: 'W4A8 masked 的 down-GEMM 在 SBO 下带 signal、single_batch_overlap=True 与 num_blocks，与 combine 事件重叠（deep_gemm.py:593-608）。DeepSeek-V2 侧 MX_ENABLE_SBO_OVERLAP_DISPATCH 把 dispatch 与共享专家放同一 SBO 流（deepseek_v2.py:1504-1514）；DSV4 侧 MX_ENABLE_DSV4_SBO_MOE_SEPARATE_STREAM 创建独立 MoE 流（deepseek_v4.py:4008-4014）。'
+model_support: 'DeepSeek-V2/V4 系列 W4A8 MoE；combine-down-GEMM 重叠只对设备名 C550/C500 生效'
+hardware_support: 'MACA C500/C550（白名单）；C600U、OAM、vGPU 的名称未验证'
+constraints:
+- '两个 MX 开关默认 False（environ.py:748-749）；需先开 --enable-single-batch-overlap（SboFlags）'
+- 'combine-down-GEMM 设备白名单为 ("MetaX C550", "MetaX C500")（single_batch_overlap.py:123-124），不匹配在首次 forward 抛 ValueError，不是启动期'
+- 'block_m=128 在 W4A8 down-GEMM、host 侧 combine_signal 尺寸与 W8A8 masked INT8 三处必须一致（deep_gemm.py:610、single_batch_overlap.py:125、deep_gemm_wrapper/entrypoint.py:211；0522 :212）。改一处会造成 combine_signal 布局或 block_m/threshold 不匹配。CombineOverlapArgs.block_m 默认 64（single_batch_overlap.py:70）'
+- '依赖 W4A8 masked + DeepEP low_latency + JIT DeepGEMM'
+- 'MX_ENABLE_DSV4_SBO_MOE_SEPARATE_STREAM 只对 DSV4 的 MoE 流生效；0522 也定义该 env（0522 的 environ.py:748），0522 生效路径未核实'
+- 'SBO dispatch 的 pinned 证据：cr1 https://github.com/MetaX-MACA/sglang/commit/e658923653 、0522 https://github.com/MetaX-MACA/sglang/commit/9d99135707 （同 Change-Id）；不要按旧提交 189f9b8c0/9bb90490 理解当前实现'
+source_paths:
+- python/sglang/srt/environ.py:748-749
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:575-608
+- python/sglang/srt/layers/moe/moe_runner/deep_gemm.py:610-613
+- python/sglang/srt/batch_overlap/single_batch_overlap.py:115-135
+- python/sglang/srt/models/deepseek_v2.py:1504-1514
+- python/sglang/srt/models/deepseek_v4.py:4008-4014
+tests: []
+performance: '提交口径：SBO 把 W4A8 down-GEMM 与 combine 重叠（deep_gemm.py 注释与提交说明）；未复核，待验证'
+verified_at: '2026-11-26'
+sources: [upstream-metax-quant, upstream-metax-moe, upstream-metax-dist]
+related: [topic-maca-moe, topic-maca-quant, cap-w4a8-ll, cap-num-blocks, pitfall-sbo-device-whitelist]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+- https://github.com/MetaX-MACA/sglang/commit/e6589236535e9bea340bc84a3371b47971a63d98
+- https://github.com/MetaX-MACA/sglang/commit/9d9913570703880bd3c52c4ebbd6afed67122ebb
+- https://github.com/MetaX-MACA/sglang/commit/189f9b8c04b35abe8f4e9c5e6f75c1b6653271b4
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+- https://github.com/MetaX-MACA/sglang/commit/e6589236535e9bea340bc84a3371b47971a63d98
+- https://github.com/MetaX-MACA/sglang/commit/9d9913570703880bd3c52c4ebbd6afed67122ebb
+commit_refs_corpus:
+- https://github.com/MetaX-MACA/sglang/commit/189f9b8c04b35abe8f4e9c5e6f75c1b6653271b4

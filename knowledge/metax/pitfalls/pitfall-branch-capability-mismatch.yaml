@@ -1,0 +1,31 @@
+id: pitfall-branch-capability-mismatch
+knowledge_scope: branch
+title: '按另一条分支的文档/开关配置：cr1 不是 0522 的超集'
+type: pitfall
+symptom: '按另一条分支的文档配服务：参数被静默忽略、启动报未知参数，或行为与文档不符；典型如按 0522 开 `SGLANG_DEEPEP_MODE_NORMAL_USE_INT8_QUANT`、按 cr1 用 torch 2.10 构建 0522，或按 0522 的 index cache 规则配 cr1。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'cr1 与 0522 互不为祖先，各自有独立提交，能力集合不同。可验证的差异包括：`SGLANG_DEEPEP_MODE_NORMAL_USE_INT8_QUANT` 只在 0522 注册（0522 python/sglang/srt/environ.py:1077，cr1 无此 env）；`dsv4_index_cache_kind()` 只在 0522 存在（0522 python/sglang/srt/layers/attention/dsv4/index_cache_kind.py:46，cr1 只有 mem_cache/dsv4_index_cache.py 一套解析器）；构建侧 python/pyproject.toml:6 在 cr1 是 `torch>=2.9`、在 0522 是 `torch==2.14.1`。反向也成立：cr1 的 rust + torch 2.10 构建路径不在 0522（0522 的 build-system 是 torch==2.14.1）。'
+diagnosis:
+- '先在目标分支确认符号/env 是否存在：`git show <branch>:<path> | grep <name>`，不要只查当前工作区。'
+- '启动日志确认 env 是否被读取（未注册的 env 不会出现在参数快照里）。'
+- '构建失败先看 torch 版本与 python/pyproject.toml 的 pin 是否与分支匹配。'
+- '对照 `metax-sglang-dev-differences.md` 的分支能力表，确认所需特性在目标分支。'
+fix: '以目标分支的文档与配置为准，不混用另一分支的 Dockerfile/wheel/环境变量。需要 0522 独有能力时 cherry-pick 该提交或直接部署 0522；需要 cr1 的 torch 2.10 时不要套 0522 的构建脚本。文档与代码必须在同一分支更新。'
+verification:
+- '0522 environ.py:1077 有 SGLANG_DEEPEP_MODE_NORMAL_USE_INT8_QUANT，cr1 无。'
+- '0522 index_cache_kind.py:46 有 dsv4_index_cache_kind，cr1 无。'
+- 'python/pyproject.toml:6 两分支分别为 torch>=2.9 与 torch==2.14.1。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-overview, topic-maca-differences, topic-maca-build, topic-maca-deploy-checklist]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

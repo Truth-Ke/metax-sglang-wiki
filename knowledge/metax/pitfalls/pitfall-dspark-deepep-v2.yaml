@@ -1,0 +1,31 @@
+id: pitfall-dspark-deepep-v2
+knowledge_scope: metax
+title: 'deepep_v2 不能作 draft 后端；显式 draft 后端必须等于 target'
+type: pitfall
+symptom: 'DSpark + deepep_v2 配置启动即 `ValueError: DeepEP v2 MoE is not validated as a speculative draft backend`；或显式 `--speculative-moe-a2a-backend` 与 target 的 `--moe-a2a-backend` 不同被拒。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'DSpark 的 draft 与 target 共用一套 MoE A2A 约束。`validate_deepep_v2_speculative_draft` 明确拒绝 draft backend == deepep_v2（显式设置，或投机算法非 ngram 时从 target 继承而来）：cr1 python/sglang/srt/arg_groups/moe_hook.py:548-562，0522 同函数 :548 起。另一条校验要求 DSpark 的显式 `--speculative-moe-a2a-backend` 必须等于 target 的 `--moe-a2a-backend`（非 NPU）：cr1 python/sglang/srt/arg_groups/speculative_hook.py:647-654，0522 :650 附近。'
+diagnosis:
+- '确认 `--moe-a2a-backend` 是否 deepep_v2；是则任何 draft 复用都会命中拒绝逻辑。'
+- '确认是否显式设了 `--speculative-moe-a2a-backend`，且值与 target 不同。'
+- '看 ValueError 文本来自 moe_hook 还是 speculative_hook，区分“deepep_v2 不允许”与“draft/target 不一致”。'
+- 'npu 平台不走第二条校验，MACA 不走 NPU 豁免，按一般规则处理。'
+fix: 'draft 后端选 deepep/none 等已验证后端，不要用 deepep_v2；显式设置 `--speculative-moe-a2a-backend` 时必须与 `--moe-a2a-backend` 相同。deepep_v2 只用于 target。'
+verification:
+- 'cr1 moe_hook.py:548-562 与 0522 :548 的拒绝逻辑。'
+- 'cr1 speculative_hook.py:647-654 与 0522 :650 的 draft==target 校验。'
+- '按修正后的配置启动，两个 ValueError 都不再出现。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-spec, topic-maca-moe, topic-maca-distributed]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

@@ -1,0 +1,32 @@
+id: cap-minimax-qknorm
+knowledge_scope: metax
+title: MiniMax TP QKNorm 融合
+type: capability
+status: supported
+public_api:
+- SGLANG_USE_FUSED_PARALLEL_QKNORM
+internal_implementation: 'MiniMax-M2 系把每个 rank 的 Q/K RMSNorm 方差通过自定义 all-reduce 融合，一次调用完成跨 TP 方差归约与归一化，避免 norm 后再 all-reduce。每层按 counter 注册一个常驻通信对象。'
+model_support: 'MiniMax-M2 系（MiniMaxM2QKRMSNorm）；MiniMax-M3 的 fused_gemma_qknorm_rope 是另一条路径'
+hardware_support: 'MACA C500/C550/C600U；也可在其它 CUDA 平台使用'
+constraints:
+- 'SGLANG_USE_FUSED_PARALLEL_QKNORM 是裸 get_bool_env_var（未登记 environ.py），启动前设置，无法用 envs.*.override'
+- '只在 world_size>1、_is_cuda 且 CustomAllReduceV2 未 disabled 时启用；MACA 上 is_cuda() 为真，分支打开'
+- '拿不到 occupancy 或 comm disabled 时静默退回 naive，无告警'
+- '每层一个 COMM_MAP[counter] 常驻进程生命周期，层数多时 all-reduce 通信对象不释放'
+- 'max_size 由 chunked_prefill_size（为空则 context_len）与 max_prefill_tokens 推，长上下文模型会放大 push 缓冲'
+source_paths:
+- python/sglang/srt/models/minimax_m2.py:396-455
+- python/sglang/srt/models/minimax_m2.py:457-458
+- python/sglang/srt/models/minimax_m2.py:475-484
+- python/sglang/kernels/ops/communication/all_reduce.py:249-268
+tests:
+- test/registered/kernels/ops/communication/test_tp_qknorm.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-dist]
+related: [topic-maca-distributed, topic-maca-attention, cap-prefill-delayer]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

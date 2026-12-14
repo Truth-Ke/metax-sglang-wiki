@@ -1,0 +1,30 @@
+id: pitfall-int8-kv-not-smaller
+knowledge_scope: metax
+title: 'INT8 主 KV 608 B/token 比 FP8 584 B 更大'
+type: pitfall
+symptom: '把主 KV 从 fp8 改成 int8 以为能省显存，实际每 token 从 584 B 涨到 608 B；小页按 576 B 对齐后折算可达 864 B/token，KV 池容量或可容纳 token 数反而不如预期。'
+environment:
+  frameworks: [sglang-maca]
+  hardware: [maca]
+  branches: [cr1, v0522]
+root_cause:
+  status: confirmed
+  description: 'KVLayout.V4 的 FP8 行是 576 B 数据 + 8 B scale = 584 B（python/sglang/kernels/ops/attention/dsv4/kv_layout.py:29-43）；INT8 行是 576 B 数据 + 32 B int8 scale = 608 B（kv_layout.py:95-106），scale 开销是 FP8 的 4 倍。页大小按 page_align=576 向上取整（kv_cache_page_bytes，kv_layout.py:188-196），小页时额外 padding 会把每 token 折算值继续推高（page_size=2 时 2 行 1216 B 向上取整到 1728 B，折合 864 B/token）。FP8 的 584 B 预算在 deepseek_v4_memory_pool.py:369-374 有断言：448 + 64×2 + 8。'
+diagnosis:
+- '按 dtype 计算 `kv_cache_page_bytes(layout, dtype, page_size)`，不要只记 data_bytes。'
+- '对比 584（fp8）与 608（int8）以及小页对齐后的折算值，检查 --max-total-tokens 与启动日志的 KV 池字节。'
+- '确认是否误把 index cache 的收益当成主 KV 的收益（index 行 int8 132 B 与主 KV 无关）。'
+fix: '容量规划按 608 B/token（小页按对齐后实际值，最大 864 B/token）重算 KV 池与 --max-total-tokens；想省显存优先用 fp8（584 B）或减少并发/上下文长度，不要假设 int8 更小。改 dtype 后用启动日志的 KV Cache 字节数复核。'
+verification:
+- 'kv_layout.py:31/40 的 V4 fp8 数据/scale 为 576/8，:95-106 的 int8 为 576/32。'
+- 'deepseek_v4_memory_pool.py:369-374 断言 FP8 为 448+128+scale。'
+- '同一 --max-total-tokens 下 int8 池字节大于 fp8，且小页折算值明显高于 608。'
+affected_versions: [cr1, v0522]
+verified_at: '2026-11-26'
+sources: [doc-main-guide, src-metax-docs]
+related: [topic-maca-kv-memory, topic-maca-quant, topic-maca-deploy-checklist]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

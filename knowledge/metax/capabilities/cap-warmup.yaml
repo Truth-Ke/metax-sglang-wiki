@@ -1,0 +1,30 @@
+id: cap-warmup
+knowledge_scope: metax
+title: warmup 输出开关
+type: capability
+status: supported
+public_api:
+- MX_ENABLE_WARMUP_OUTPUT
+internal_implementation: 'PD warmup 时按 DP rank 打印 /generate 响应；单机 warmup 打印 res.text；fake-transfer warmup 提交真实采样的 output_id[0]，不再用请求 ID 哈希出的合成 token（_generate_fake_prefill_handoff_output_id）。'
+model_support: '所有模型；语义变化只落在 fake-transfer warmup（FAKE_BOOTSTRAP_HOST=2.2.2.2、max_new_tokens=8）'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '默认 True（environ.py:753）；显式设 0 才回到旧的不打印与合成 token 行为'
+- '默认开会把 warmup 生成文本按 DP rank 写日志，有噪声与内容外泄风险，日志量随 DP rank 放大'
+- '真实 PD 流量不受影响，只影响 warmup'
+- '该 env 是 MetaX 私有，上游没有'
+source_paths:
+- python/sglang/srt/environ.py:753
+- python/sglang/srt/entrypoints/http_server.py:2269-2279
+- python/sglang/srt/entrypoints/http_server.py:2430-2431
+- python/sglang/srt/disaggregation/decode.py:2596-2607
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-server]
+related: [topic-maca-serving, topic-maca-pd-hicache, pitfall-warmup-output-change]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

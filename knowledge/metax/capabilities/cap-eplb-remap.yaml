@@ -1,0 +1,31 @@
+id: cap-eplb-remap
+knowledge_scope: metax
+title: EPLB int32 表与融合 remap
+type: capability
+status: supported
+public_api:
+- SGLANG_EPLB_FUSED_REMAP
+internal_implementation: '物理映射表构建为 int32（expert_location.py:669-680）；topk 后处理调用 try_eplb_remap_mask，一次完成 logical->physical gather 与 padded 行置 -1。模块级 _ENABLED 由裸 os.getenv 读取，另有一次性 _BROKEN 熔断回退参考路径。'
+model_support: '所有走 biased_grouped_topk_postprocess 的 MoE 模型（DeepSeek 系）；只在 ep_dispatch_algorithm=static 且存在 a2a 后端时生效'
+hardware_support: 'MACA 与 NVIDIA 通用（Triton kernel，无平台分支）'
+constraints:
+- '仅 cr1：0522 无 python/sglang/srt/eplb/eplb_remap_fused.py，也没有 SGLANG_EPLB_FUSED_REMAP；0522 仍走 torch.sort(stable=True)+searchsorted（0522 ep_moe_kernels.py:214）'
+- 'SGLANG_EPLB_FUSED_REMAP 默认 0，裸 os.getenv（eplb_remap_fused.py:35），未登记 environ.py，无法用 envs.*.override 切换，改值需重启'
+- '只在 ep_dispatch_algorithm==static 生效；显式 static 但无 a2a 后端时在 parallel_hook.py:718-727 直接 ValueError，而不是静默退回 dynamic'
+- 'Triton kernel 编译或运行失败时一次性熔断并回退参考路径，之后本进程不再尝试'
+- '融合 remap 是逐元素重映射（eplb_remap_fused.py:58-71），不会改变专家内顺序；该顺序由上游 counting-sort 决定（topk.py:1775-1777 注释称 bit-identical）'
+source_paths:
+- python/sglang/srt/eplb/eplb_remap_fused.py:27-41
+- python/sglang/srt/eplb/eplb_remap_fused.py:45-135
+- python/sglang/srt/eplb/expert_location.py:669-680
+- python/sglang/srt/layers/moe/topk.py:1775-1785
+tests: []
+performance: '提交口径：int32 表省掉每层一次 .to(int32) cast，每层 3 个 kernel 降到 2 个（eplb_remap_fused.py 文件头注释）；融合 remap 把 gather+2 cast+mask 共 4 个 kernel 合为 1 个且输出 bit-identical（topk.py 注释）；均未复核，待验证'
+verified_at: '2026-11-26'
+sources: [upstream-metax-moe]
+related: [topic-maca-moe, cap-deepep-normal]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

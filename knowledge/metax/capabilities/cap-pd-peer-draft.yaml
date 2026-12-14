@@ -1,0 +1,30 @@
+id: cap-pd-peer-draft
+knowledge_scope: metax
+title: PD peer draft 数声明
+type: capability
+status: supported
+public_api:
+- SGLANG_PD_PEER_SPECULATIVE_NUM_DRAFT_TOKENS
+internal_implementation: 'PD prefill 不加载 draft，但 c4/c128 压缩状态 ring 与 SWA ring 的形状必须与 decode 端逐字节一致。env 让 prefill 声明 peer 的 draft 数：_pd_peer_num_draft_tokens 读声明值，非 PD 或 decode 返回 0，disagg bag 尚未发布时兜底信任声明。compress-state 的 draft 数取 max(local, declared)，再由 get_compress_state_ring_size 映射实际宽度（c4 投机=16、online c128=1）；SWA ring 取 sliding_window + max(local, declared-1, 0)。'
+model_support: 'DSV4/V4.1 的 PD 分离加投机（DSpark/EAGLE）'
+hardware_support: 'MACA C500/C550/C600U'
+constraints:
+- '必须等于 decode 的 --speculative-num-draft-tokens（=gamma+1）。gamma 的解析顺序：--speculative-dspark-block-size → draft checkpoint 的 block_size → 仅当 --speculative-num-draft-tokens 也未显式设置时回落 DEFAULT_DSPARK_GAMMA=7（dspark_config.py:21、speculative_hook.py:748）。例：gamma=5→6，gamma=7→8'
+- '非投机 PD 必须显式设 0；env 默认 5，而函数 docstring 写 unset 返回 0，部署时以显式设置为准'
+- '只影响 PD prefill；非 PD 与 decode 稳态返回 0'
+- '设 5 在 gamma=5（decode=6）时少 1 个槽，在 gamma=7（decode=8）时少 3 个槽；两种情况都会报 swa item length mismatch'
+- 'cr1 已核实；0522 有同 patch-id 副本，本页行号按 cr1'
+source_paths:
+- python/sglang/srt/environ.py:727-734
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:92-136
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:170-176
+tests: []
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-dspark, upstream-metax-pd]
+related: [topic-maca-pd-hicache, topic-maca-spec, cap-swa-ring, cap-dspark, pitfall-pd-swa-mismatch]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

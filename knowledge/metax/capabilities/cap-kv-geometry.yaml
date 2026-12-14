@@ -1,0 +1,36 @@
+id: cap-kv-geometry
+knowledge_scope: metax
+title: KV 与 index 字节几何
+type: capability
+status: supported
+public_api:
+- --kv-cache-dtype
+- SGLANG_DSV4_INDEX_CACHE_TYPE
+internal_implementation: '主 KV 几何由 kv_cache_bytes_per_token 与 kv_cache_page_bytes 统一计算：FP8 V4 为 576B data 加 8B scale（584 B/token），INT8 为 576B data 加 32B scale（608 B/token），BF16 为 512x2（1024 B/token）；FP8/INT8 页按 576B 对齐，BF16 不对齐。index 行宽由 get_dsv4_indexer_bytes_per_token 决定：int8/fp8 为 head 加 head/128*4（head=128 时 132B），bf16 为 head*2（256B），fp4 为 head/2 加 head/32（68B）。'
+model_support: 'DSV4/V4.1 主 KV 与 index cache；index 几何也适用于 DSA 的 int8/fp8 索引缓存'
+hardware_support: 'MACA C500/C550/C600U；行宽与平台无关'
+constraints:
+- 'INT8 主 KV 比 FP8 更大（608 对 584 B/token），不要按字面理解成省显存'
+- 'FP8/INT8 页按 576B 对齐；页级预算要按实际 page_size 向上取整，小页会放大每 token 折算值（kv_layout.py:162-195）'
+- 'INT8 与 BF16 主 KV 只允许 V4 布局；非 V4 抛 ValueError 或 assert'
+- 'fp4 index 68B 行仅 V4.1 low-ratio 池；bf16 index 只允许整页 HiCache 搬运'
+- '132B = 128B payload 加 4B FP32 scale；68B = 64B fp4 打包加 4B scale；行宽与平台无关'
+source_paths:
+- python/sglang/kernels/ops/attention/dsv4/kv_layout.py:28-76
+- python/sglang/kernels/ops/attention/dsv4/kv_layout.py:94-113
+- python/sglang/kernels/ops/attention/dsv4/kv_layout.py:162-195
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:57-63
+- python/sglang/srt/mem_cache/deepseek_v4_memory_pool.py:337-344
+- python/sglang/srt/model_executor/pool_configurator.py:1398-1404
+tests:
+- test/registered/unit/mem_cache/test_dsv4_int8_layout.py
+- test/registered/unit/model_executor/test_pool_configurator.py
+performance: not measured
+verified_at: '2026-11-26'
+sources: [upstream-metax-memory, upstream-metax-quant]
+related: [topic-maca-kv-memory, cap-int8-kv, cap-index-cache, cap-swa-ring, pitfall-int8-kv-not-smaller]
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []

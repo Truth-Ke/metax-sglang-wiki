@@ -1,0 +1,22 @@
+id: hyp-c550-perf
+knowledge_scope: metax
+title: 'C550 高并发性能劣化的根因与阈值'
+type: hypothesis
+status: open
+tags: [hypothesis, c550, cr1, serving, perf-regression, observability, hardware]
+phenomenon: '硬件指南记录 C550 小模型高并发劣化：并发 50 后 QPS 不升反降，GPU 利用率约 30%、CPU 约 15%（社区报告，数据口径不一致，官方无结论）。该现象在 cr1 + sglang 上是否复现、劣化根因与触发阈值（并发、batch size、上下文长度）未知。'
+suspected_causes:
+  - 'C550 的 SM 与 HBM 带宽和 C600U 不同，高并发下 MoE/attention kernel 的 occupancy 或 L2/带宽先饱和，QPS 进入平台期。'
+  - 'SBO 的 combine-down-GEMM 重叠设备名白名单含 C550/C500（single_batch_overlap.py:123）；--enable-single-batch-overlap 开启后重叠路径可能引入资源竞争。'
+  - 'decode CUDA Graph 默认按显存容量选 max_bs：C550 64 GiB 且 tp≥4 时为 512（memory_hook.py:131-145），capture bucket 由 cuda_graph_hook.py:462-495 生成；高并发下 graph 与 SWA 池按请求数增长，带来额外压力。'
+  - 'DeepEP LL 的 buffer 与专家并行在 bs 增大后出现效率拐点；指南记录的 GPU 与 CPU 利用率都低，也可能指向主机侧调度瓶颈。'
+cheapest_test: '在 C550 单机 TP8、固定输入与输出长度下做并发扫描（1/2/4/8/16/32/50），记录吞吐、TTFT、TPOT、P99、错误率，以及 mx-smi 的 GPU 利用率、功耗与带宽；先确认 cr1 默认配置是否在某个并发出现 QPS 不升反降。然后逐项对照：--cuda-graph-backend-decode disabled、降低 --cuda-graph-max-bs-decode、A 组不传 --enable-single-batch-overlap 而 B 组传该 flag，看拐点是否移动。判据：若某个开关能让拐点消失或后移，即缩小根因范围；若所有开关都无效，优先查主机侧与 DeepEP buffer。'
+impact: '决定 C550 的生产并发上限与是否需要改用 C600U；直接影响 recipe 中 --max-running-requests 与 CUDA Graph 档位的取值。'
+related: [recipe-dspark-pd, hw-c550, topic-maca-serving]
+sources: [doc-main-guide, upstream-metax-misc, src-metax-docs]
+verified_at: '2026-11-26'
+commit_refs:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_pinned:
+- https://github.com/MetaX-MACA/sglang/commit/5e6ce8f91a491df888b9fe07d4339f534c1bfd5e
+commit_refs_corpus: []
